@@ -35,10 +35,8 @@ and delete sr_ronex_ws/sr_ronex
   4. modify generate_messages like so
   generate_messages(DEPENDENCIES std_msgs sensor_msgs)
 
+
 _References_
-
 [http://wiki.ros.org/catkin](http://wiki.ros.org/catkin)
-
 [http://wiki.ros.org/catkin_or_rosbuild](http://wiki.ros.org/catkin_or_rosbuild)
-
 [http://wiki.ros.org/catkin/migrating_from_rosbuild](http://wiki.ros.org/catkin_or_rosbuild)
