@@ -1,3 +1,5 @@
+<html>
+<body>
 <p><b>Description of the steps that were taken to catkinize sr-ronex-dev stack</b></p>
 <p><i>Software used</i><br> - Ubuntu 12.04 LTS<br> - ROS hydro<br> - branched sr-ronex-dev from F-multiple-modules</p>
 <p><i>Steps</i><br>
@@ -21,7 +23,12 @@ and delete sr_ronex_ws/sr_ronex</p>
   catkin_package(CATKIN_DEPENDS message_runtime std_msgs sensor_msgs)<br>
   4. modify generate_messages like so :<br>
   generate_messages(DEPENDENCIES std_msgs sensor_msgs)</p>
-<p>_package.xml_<br>
+<p><i>package.xml</i><br>
  - in all package.xml files modify maintainer field to put email address in quotation marks :<br>
 &lt;maintainer email="software@shadowrobot.com"&gt;Toni Oliver&lt;/maintainer&gt;</p>
-<p><i>References</i><br>http://wiki.ros.org/catkin<br>http://wiki.ros.org/catkin_or_rosbuild<br>http://wiki.ros.org/catkin/migrating_from_rosbuild</p>
+<p><i>References</i><br>
+<a href="http://wiki.ros.org/catkin" target="_blank">Description of catkin</a><br>
+<a href="http://wiki.ros.org/catkin_or_rosbuild" target="_blank">Differences between catkin and rosbuild</a><br>
+<a href="http://wiki.ros.org/catkin/migrating_from_rosbuild" target="_blank">Migrating from rosbuild</a><br>
+<html>
+<body>
