@@ -1,11 +1,10 @@
-**Description of the steps that were taken to catkinize sr-ronex-dev stack**
-
-_Software used_
+<p>**Description of the steps that were taken to catkinize sr-ronex-dev stack**<\p>
+<p>_Software used_
 * Ubuntu 12.04 LTS
 * ROS hydro
-* branched sr-ronex-dev from F-multiple-modules
+* branched sr-ronex-dev from F-multiple-modules<\p>
 
-_Steps_
+<p>_Steps_
 
 * Create a workspace folder to contain all packages of a stack and create a src folder there
  e.g.  sr_ronex_ws/src
@@ -23,9 +22,8 @@ catkinize_stack sr_ronex 1.0.0
 and put there a package.xml that replaces stack.xml. The latter is backed-up on its previous location
 
 * in order to follow the filesystem conventions for catkin move contents of sr_ronex_ws/sr_ronex to sr_ronex_ws/src
-and delete sr_ronex_ws/sr_ronex
-
-_CMakeLists.txt_
+and delete sr_ronex_ws/sr_ronex<\p>
+<p>_CMakeLists.txt_
 
 * since sr_common_msg contains messages edit its CMakeLists.txt like so
 
@@ -40,12 +38,5 @@ _CMakeLists.txt_
 
 _package.xml_
 * in all package.xml files modify maintainer field to put email address in quotation marks :               
-&lt;maintainer email="software@shadowrobot.com"&gt;Toni Oliver&lt;/maintainer&gt;
-
-_References_
-
-http://wiki.ros.org/catkin
-
-http://wiki.ros.org/catkin_or_rosbuild
-
-http://wiki.ros.org/catkin/migrating_from_rosbuild
+&lt;maintainer email="software@shadowrobot.com"&gt;Toni Oliver&lt;/maintainer&gt;<\p>
+<p>_References_<b>http://wiki.ros.org/catkin<b>http://wiki.ros.org/catkin_or_rosbuild<b>http://wiki.ros.org/catkin/migrating_from_rosbuild<\p>
