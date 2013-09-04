@@ -27,6 +27,7 @@ and delete sr_ronex_ws/sr_ronex</p>
  - in all package.xml files modify maintainer field to put email address in quotation marks :<br>
 &lt;maintainer email="software@shadowrobot.com"&gt;Toni Oliver&lt;/maintainer&gt;</p>
 <p><i>References</i><br>
+<a href="http://wiki.ros.org/catkin/conceptual_overview" target="_blank">Catkin conceptual overview</a><br>
 <a href="http://wiki.ros.org/catkin" target="_blank">Description of catkin</a><br>
 <a href="http://wiki.ros.org/catkin_or_rosbuild" target="_blank">Differences between catkin and rosbuild</a><br>
 <a href="http://wiki.ros.org/catkin/migrating_from_rosbuild" target="_blank">Migrating from rosbuild</a><br>
