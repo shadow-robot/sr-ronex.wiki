@@ -78,7 +78,12 @@ also the following changes were required at GeneralIO.cfg file<br>
 Remove "import roslib;roslib.load_manifest(PACKAGE)"<br>
 Change "from dynamic_reconfigure.parameter_generator import *" to<br>
 "from dynamic_reconfigure.parameter_generator_catkin import *"
-</li></ul>
+</li><li>
+for projects using sr_common_msgs, include the dependenct to auto-generated components sr_common_msgs_gencpp<br>
+add_dependencies(sr_ronex_controllers sr_common_msgs_gencpp)<br>
+add_dependencies(sr_ronex_ethercat_drivers sr_common_msgs_gencpp)
+</li>
+</ul>
 </p>
 
 <p>
