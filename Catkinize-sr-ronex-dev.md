@@ -40,7 +40,7 @@ _CMakeLists.txt_
 
 _package.xml_
 * in all package.xml files modify maintainer field to put email address in quotation marks :              
-"<maintainer email="software@shadowrobot.com">Toni Oliver</maintainer>"
+<maintainer email="software@shadowrobot.com">Toni Oliver</maintainer>
 
 
 
