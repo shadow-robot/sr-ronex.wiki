@@ -7,9 +7,7 @@ _Software used_
 
 _Steps_
 * Create a workspace folder to contain all packages of a stack and create a src folder there
-e.g.
-sr_ronex_ws
-sr_ronex_ws/src
+ e.g.  sr_ronex_ws/src
 
 * cd to the main folder (sr_ronex_ws) and run catkin_make. This will create some subfolders and files for cmake
 
