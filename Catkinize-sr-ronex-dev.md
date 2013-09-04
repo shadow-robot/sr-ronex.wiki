@@ -18,7 +18,7 @@
 <li>Create a workspace folder to contain all packages of a stack and create a src folder there<br>e.g.<br>sr_ronex_ws/src<br></li>
 <li>cd to the main folder (sr_ronex_ws) and run catkin_make. This will create some subfolders and files for cmake</li>
 <li>cd to src subfolder, git clone any stack you want to catkinize and run catkinize_stack<br>e.g<br>
-git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex<br>
+<code>git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex<code><br>
 catkinize_stack sr_ronex 1.0.0<br></li>
 <li>catkinize_stack will backup old CMakeLists.txt and manifest.xml and create new CMakeLists.txt files and package.xml</li>
 <li>catkinize_stack will create a subfolder with the same name as the stack's folder e.g. /sr_ronex/sr_ronex
