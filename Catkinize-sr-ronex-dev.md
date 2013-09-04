@@ -70,7 +70,8 @@ modify generate_messages like so :
 <br><code>
 generate_messages(DEPENDENCIES std_msgs sensor_msgs)
 </code></li>
-</ol>
+</ol><br>
+sr_ronex_ethercat_drivers has a cfg file so the followin line was required in its CMakeLists.txt<br>generate_dynamic_reconfigure_options(cfg/GeneralIO.cfg)
 </p>
 
 <p>
