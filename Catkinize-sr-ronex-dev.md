@@ -10,10 +10,19 @@
 <li>
 Ubuntu 12.04 LTS
 </li><li>
-ROS hydro
+ROS hydro version
 </li><li>
-branched sr-ronex-dev from F-multiple-modules
+branched sr-ronex-dev from F-multiple-modules branch
+</li><li>
+ros-hydro-pr2-controller-interface
 </li>
+</li><li>
+ros-hydro-pr2-ethercat-drivers
+</li>
+</li><li>
+ros-hydro-pr2-hardware-interface
+</li>
+
 </ul>
 </p>
 
