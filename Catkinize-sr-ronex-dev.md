@@ -51,6 +51,8 @@ and delete sr_ronex_ws/sr_ronex
 
 <p>
 <i>CMakeLists.txt</i><br>
+<ul>
+<li>
 since sr_common_msg contains messages edit its CMakeLists.txt like so<br>
 <ol>
 <li>
@@ -69,13 +71,14 @@ catkin_package(CATKIN_DEPENDS message_runtime std_msgs sensor_msgs)
 modify generate_messages like so :
 <br><code>
 generate_messages(DEPENDENCIES std_msgs sensor_msgs)
-</code></li>
-</ol><br>
+</code></li></ol><br></li>
+<li>
 sr_ronex_ethercat_drivers has a cfg file so the following line was required in its CMakeLists.txt<br>generate_dynamic_reconfigure_options(cfg/GeneralIO.cfg)<br>
 also the following changes were required at GeneralIO.cfg file<br>
 Remove "import roslib;roslib.load_manifest(PACKAGE)"<br>
 Change "from dynamic_reconfigure.parameter_generator import *" to<br>
 "from dynamic_reconfigure.parameter_generator_catkin import *"
+</li></ul>
 </p>
 
 <p>
