@@ -32,6 +32,7 @@ catkin_package(CATKIN_DEPENDS message_runtime std_msgs sensor_msgs)
 generate_messages(DEPENDENCIES std_msgs sensor_msgs)
 
 References
+
 [http://wiki.ros.org/catkin](http://wiki.ros.org/catkin)
 
 [http://wiki.ros.org/catkin_or_rosbuild](http://wiki.ros.org/catkin_or_rosbuild)
