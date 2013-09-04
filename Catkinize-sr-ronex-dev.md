@@ -27,12 +27,16 @@ and delete sr_ronex_ws/sr_ronex
 
 * since sr_common_msg contains messages edit its CMakeLists.txt like so
   1. add message_generation in find_package
+
   find_package(catkin REQUIRED COMPONENTS message_generation std_msgs sensor_msgs)
   2. modify add_message_files like so
+
   add_message_files(FILES BoolArray.msg GeneralIOState.msg PWM.msg)
   3. modify catkin_package like so 
+
   catkin_package(CATKIN_DEPENDS message_runtime std_msgs sensor_msgs)
   4. modify generate_messages like so
+
   generate_messages(DEPENDENCIES std_msgs sensor_msgs)
 
 
