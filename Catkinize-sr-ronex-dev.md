@@ -71,7 +71,11 @@ modify generate_messages like so :
 generate_messages(DEPENDENCIES std_msgs sensor_msgs)
 </code></li>
 </ol><br>
-sr_ronex_ethercat_drivers has a cfg file so the followin line was required in its CMakeLists.txt<br>generate_dynamic_reconfigure_options(cfg/GeneralIO.cfg)
+sr_ronex_ethercat_drivers has a cfg file so the following line was required in its CMakeLists.txt<br>generate_dynamic_reconfigure_options(cfg/GeneralIO.cfg)<br>
+also the following changes were required at GeneralIO.cfg file<br>
+Remove "import roslib;roslib.load_manifest(PACKAGE)"<br>
+Change "from dynamic_reconfigure.parameter_generator import *" to<br>
+"from dynamic_reconfigure.parameter_generator_catkin import *"
 </p>
 
 <p>
