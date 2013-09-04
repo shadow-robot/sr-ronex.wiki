@@ -18,8 +18,8 @@
 <li>Create a workspace folder to contain all packages of a stack and create a src folder there<br>e.g.<br>sr_ronex_ws/src<br></li>
 <li>cd to the main folder (sr_ronex_ws) and run catkin_make. This will create some subfolders and files for cmake</li>
 <li>cd to src subfolder, git clone any stack you want to catkinize and run catkinize_stack<br>e.g<br>
-<code>git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex<code><br>
-catkinize_stack sr_ronex 1.0.0<br></li>
+<code>git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex</code><br>
+<code>catkinize_stack sr_ronex 1.0.0</code><br></li>
 <li>catkinize_stack will backup old CMakeLists.txt and manifest.xml and create new CMakeLists.txt files and package.xml</li>
 <li>catkinize_stack will create a subfolder with the same name as the stack's folder e.g. /sr_ronex/sr_ronex
 and put there a package.xml that replaces stack.xml. The latter is backed-up on its previous location<br>
@@ -32,13 +32,13 @@ and delete sr_ronex_ws/sr_ronex</li>
 since sr_common_msg contains messages edit its CMakeLists.txt like so<br>
 <ol>
 <li>add message_generation in find_package :<br>
-find_package(catkin REQUIRED COMPONENTS message_generation std_msgs sensor_msgs)</li>
+<code>find_package(catkin REQUIRED COMPONENTS message_generation std_msgs sensor_msgs)</code></li>
 <li>modify add_message_files like so :<br>
-add_message_files(FILES BoolArray.msg GeneralIOState.msg PWM.msg)</li>
+<code>add_message_files(FILES BoolArray.msg GeneralIOState.msg PWM.msg)</code></li>
 <li>modify catkin_package like so :<br>
-catkin_package(CATKIN_DEPENDS message_runtime std_msgs sensor_msgs)</li>
+<code>catkin_package(CATKIN_DEPENDS message_runtime std_msgs sensor_msgs)>/code></li>
 <li>modify generate_messages like so :<br>
-generate_messages(DEPENDENCIES std_msgs sensor_msgs)</li>
+<code>generate_messages(DEPENDENCIES std_msgs sensor_msgs)</code></li>
 </ol>
 </p>
 
