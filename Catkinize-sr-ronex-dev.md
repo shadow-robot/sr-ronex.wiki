@@ -20,6 +20,7 @@ catkinize_stack sr_ronex 1.0.0
 
 * catkinize_stack will create a subfolder with the same name as the stack's folder        
 e.g.          /sr_ronex/sr_ronex
+
 and put there a package.xml that replaces stack.xml. The latter is backed-up on its previous location
 
 * in order to follow the filesystem conventions for catkin move contents of sr_ronex_ws/sr_ronex to sr_ronex_ws/src
