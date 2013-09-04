@@ -6,6 +6,7 @@ _Software used_
 * branched sr-ronex-dev from F-multiple-modules
 
 _Steps_
+
 * Create a workspace folder to contain all packages of a stack and create a src folder there
  e.g.  sr_ronex_ws/src
 
@@ -24,6 +25,8 @@ and put there a package.xml that replaces stack.xml. The latter is backed-up on 
 * in order to follow the filesystem conventions for catkin move contents of sr_ronex_ws/sr_ronex to sr_ronex_ws/src
 and delete sr_ronex_ws/sr_ronex
 
+_CMakeLists.txt_
+
 * since sr_common_msg contains messages edit its CMakeLists.txt like so
 
   1. add message_generation in find_package      :   
@@ -35,6 +38,9 @@ and delete sr_ronex_ws/sr_ronex
   4. modify generate_messages like so    :    
   generate_messages(DEPENDENCIES std_msgs sensor_msgs)   
 
+_package.xml_
+* in all package.xml files modify maintainer field to put email address in quotation marks :              
+<maintainer email="software@shadowrobot.com">Toni Oliver</maintainer>
 
 _References_
 
