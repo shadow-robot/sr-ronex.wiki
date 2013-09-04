@@ -1,42 +1,27 @@
-<p>**Description of the steps that were taken to catkinize sr-ronex-dev stack**</p>
-<p>_Software used_
-* Ubuntu 12.04 LTS
-* ROS hydro
-* branched sr-ronex-dev from F-multiple-modules</p>
-
-<p>_Steps_
-
-* Create a workspace folder to contain all packages of a stack and create a src folder there
- e.g.  sr_ronex_ws/src
-
-* cd to the main folder (sr_ronex_ws) and run catkin_make. This will create some subfolders and files for cmake
-
-* cd to src subfolder, git clone any stack you want to catkinize and run catkinize_stack           
-e.g                                                                     
-git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex                      
-catkinize_stack sr_ronex 1.0.0
-
-* catkinize_stack will backup old CMakeLists.txt and manifest.xml and create new CMakeLists.txt files and package.xml
-
+<p>*Description of the steps that were taken to catkinize sr-ronex-dev stack*</p>
+<p>_Software used_<br>* Ubuntu 12.04 LTS<br>* ROS hydro<br>* branched sr-ronex-dev from F-multiple-modules</p>
+<p>_Steps_<br>
+* Create a workspace folder to contain all packages of a stack and create a src folder there<br>e.g.<br>sr_ronex_ws/src<br>
+* cd to the main folder (sr_ronex_ws) and run catkin_make. This will create some subfolders and files for cmake<br>
+* cd to src subfolder, git clone any stack you want to catkinize and run catkinize_stack<br>e.g<br>
+git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex<br>
+catkinize_stack sr_ronex 1.0.0<br>
+* catkinize_stack will backup old CMakeLists.txt and manifest.xml and create new CMakeLists.txt files and package.xml<br>
 * catkinize_stack will create a subfolder with the same name as the stack's folder e.g. /sr_ronex/sr_ronex
-and put there a package.xml that replaces stack.xml. The latter is backed-up on its previous location
-
+and put there a package.xml that replaces stack.xml. The latter is backed-up on its previous location<br>
 * in order to follow the filesystem conventions for catkin move contents of sr_ronex_ws/sr_ronex to sr_ronex_ws/src
 and delete sr_ronex_ws/sr_ronex</p>
-<p>_CMakeLists.txt_
-
-* since sr_common_msg contains messages edit its CMakeLists.txt like so
-
-  1. add message_generation in find_package :    
-  find_package(catkin REQUIRED COMPONENTS message_generation std_msgs sensor_msgs)
-  2. modify add_message_files like so : 
-  add_message_files(FILES BoolArray.msg GeneralIOState.msg PWM.msg)       
-  3. modify catkin_package like so : 
-  catkin_package(CATKIN_DEPENDS message_runtime std_msgs sensor_msgs)      
-  4. modify generate_messages like so :
+<p>_CMakeLists.txt_<br>
+* since sr_common_msg contains messages edit its CMakeLists.txt like so<br>
+  1. add message_generation in find_package :<br>
+  find_package(catkin REQUIRED COMPONENTS message_generation std_msgs sensor_msgs)<br>
+  2. modify add_message_files like so :<br>
+  add_message_files(FILES BoolArray.msg GeneralIOState.msg PWM.msg)<br>
+  3. modify catkin_package like so :<br>
+  catkin_package(CATKIN_DEPENDS message_runtime std_msgs sensor_msgs)<br>
+  4. modify generate_messages like so :<br>
   generate_messages(DEPENDENCIES std_msgs sensor_msgs)</p>
-
-_package.xml_
-* in all package.xml files modify maintainer field to put email address in quotation marks :               
+<p>_package.xml_<br>
+* in all package.xml files modify maintainer field to put email address in quotation marks :<br>
 &lt;maintainer email="software@shadowrobot.com"&gt;Toni Oliver&lt;/maintainer&gt;</p>
-<p>_References_<b>http://wiki.ros.org/catkin<b>http://wiki.ros.org/catkin_or_rosbuild<b>http://wiki.ros.org/catkin/migrating_from_rosbuild</p>
+<p>_References_<br>http://wiki.ros.org/catkin<br>http://wiki.ros.org/catkin_or_rosbuild<br>http://wiki.ros.org/catkin/migrating_from_rosbuild</p>
