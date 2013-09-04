@@ -68,8 +68,10 @@ generate_messages(DEPENDENCIES std_msgs sensor_msgs)
 
 <p>
 <i>package.xml</i><br>
-in all package.xml files modify maintainer field to put email address in quotation marks :<br>
+in all package.xml files modify maintainer field to put email address in quotation marks :
+<br><code>
 &lt;maintainer email="software@shadowrobot.com"&gt;Toni Oliver&lt;/maintainer&gt;
+</code>
 </p>
 
 <p>
