@@ -82,7 +82,7 @@ Remove "import roslib;roslib.load_manifest(PACKAGE)"<br>
 Change "from dynamic_reconfigure.parameter_generator import *" to<br>
 "from dynamic_reconfigure.parameter_generator_catkin import *"
 </li><li>
-sr_ronex_ethercat_drivers also contains tests that use rostest and depend on gtest. These lines are needed for any package that contains tests.
+sr_ronex_ethercat_drivers also contains tests that use rostest and depend on gtest. These lines are needed for any package that contains tests.<br>
 <code>add_rostest_gtest(test_ethercat_drivers test/test_ethercat_drivers.test test/test_ethercat_drivers.cpp)</code><br>
 <code>target_link_libraries(test_ethercat_drivers ${PROJECT_NAME} ${GTEST_LIBRARIES})</code>
 </li><li>
