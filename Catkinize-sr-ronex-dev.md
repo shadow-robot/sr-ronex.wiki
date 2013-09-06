@@ -19,6 +19,8 @@ ros-hydro-pr2-controller-interface
 ros-hydro-pr2-ethercat-drivers
 </li><li>
 ros-hydro-pr2-hardware-interface
+</li><li>
+ros-hydro-pr2-common
 </li>
 
 </ul>
@@ -80,6 +82,10 @@ Remove "import roslib;roslib.load_manifest(PACKAGE)"<br>
 Change "from dynamic_reconfigure.parameter_generator import *" to<br>
 "from dynamic_reconfigure.parameter_generator_catkin import *"
 </li><li>
+sr_ronex_ethercat_drivers also contains tests that use rostest and depend on gtest. These lines are needed for any package that contains tests.
+<code>add_rostest_gtest(test_ethercat_drivers test/test_ethercat_drivers.test test/test_ethercat_drivers.cpp)</code><br>
+<code>target_link_libraries(test_ethercat_drivers ${PROJECT_NAME} ${GTEST_LIBRARIES})</code>
+</li><li>
 for projects using sr_common_msgs, include the dependency to auto-generated component sr_common_msgs_gencpp<br>
 add_dependencies(sr_ronex_controllers sr_common_msgs_gencpp)<br>
 add_dependencies(sr_ronex_ethercat_drivers sr_common_msgs_gencpp)
@@ -89,10 +95,21 @@ add_dependencies(sr_ronex_ethercat_drivers sr_common_msgs_gencpp)
 
 <p>
 <i>package.xml</i><br>
+<ul>
+<li>
 in all package.xml files modify maintainer field to put email address in quotation marks :
 <br><code>
 &lt;maintainer email="software@shadowrobot.com"&gt;Toni Oliver&lt;/maintainer&gt;
 </code>
+</li><li>
+for any package that uses tests add this line<br>
+<code><test_depend>gtest</test_depend></code>
+<code><build_depend>rostest</build_depend></code>
+</li><li>
+for any package that uses dynamic_reconfigure add these lines<br>
+<code><build_depend>dynamic_reconfigure</build_depend></code>
+<code><run_depend>dynamic_reconfigure</run_depend></code>
+</li>
 </p>
 
 <p>
