@@ -103,12 +103,12 @@ in all package.xml files modify maintainer field to put email address in quotati
 </code>
 </li><li>
 for any package that uses tests add this line<br>
-<code>&lt;test_depend&gtgtest&lt;/test_depend&gt</code>
-<code>&lt;build_depend&gtrostest&lt;/build_depend&gt</code>
+<code>&lt;test_depend&gt;gtest&lt;/test_depend&gt;</code>
+<code>&lt;build_depend&gt;rostest&lt;/build_depend&gt;</code>
 </li><li>
 for any package that uses dynamic_reconfigure add these lines<br>
-<code>&lt;build_depend&gtdynamic_reconfigure&lt;/build_depend&gt</code>
-<code>&lt;run_depend&gtdynamic_reconfigure&lt;/run_depend&gt</code>
+<code>&lt;build_depend&gt;dynamic_reconfigure&lt;/build_depend&gt;</code>
+<code>&lt;run_depend&gt;dynamic_reconfigure&lt;/run_depend&gt;</code>
 </li>
 </p>
 
