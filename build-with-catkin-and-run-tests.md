@@ -31,7 +31,8 @@ switch to the build subfolder of the workspace folder and ran make tests e.g.<br
 <code>make tests</code>
 </li>
 <li>
-the ran make test to actually run the tests
+then ran make test to actually run the tests<br>
+<code>make test</code>
 </li>
 </ol>
 <p>
