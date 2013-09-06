@@ -87,8 +87,8 @@ sr_ronex_ethercat_drivers also contains tests that use rostest and depend on gte
 <code>target_link_libraries(test_ethercat_drivers ${PROJECT_NAME} ${GTEST_LIBRARIES})</code>
 </li><li>
 for projects using sr_common_msgs, include the dependency to auto-generated component sr_common_msgs_gencpp<br>
-add_dependencies(sr_ronex_controllers sr_common_msgs_gencpp)<br>
-add_dependencies(sr_ronex_ethercat_drivers sr_common_msgs_gencpp)
+<code>add_dependencies(sr_ronex_controllers sr_common_msgs_gencpp)</code><br>
+<code>add_dependencies(sr_ronex_ethercat_drivers sr_common_msgs_gencpp)</code>
 </li>
 </ul>
 </p>
