@@ -2,15 +2,15 @@
 <body>
 
 <p>
-<b>Build sr-ronex-dev with catkin</b><br>
+<b>Build sr-ronex with catkin</b><br>
 </p>
 
 <p>
 <ol>
 
 <li>
-to get sr-ronex-dev git clone there e.g.<br>
-<code>git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex_ws</code><br>
+to get sr-ronex git clone there e.g.<br>
+<code>git clone https://github.com/shadow-robot/sr-ronex.git sr_ronex_ws</code><br>
 </li>
 <li>
 switch to the workspace directory sr_ronex_ws and ran catkin_make
