@@ -1,7 +1,7 @@
 <html>
 <body>
 
-<h3>Build sr-ronex with catkin</h3><br>
+<h3>Build sr-ronex with catkin</h3>
 <p>
  <ol>
   <li>to get sr-ronex git clone there and checkout R_hydro branch e.g.<br>
