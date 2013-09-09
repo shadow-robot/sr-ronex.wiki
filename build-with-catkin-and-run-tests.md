@@ -1,10 +1,7 @@
 <html>
 <body>
 
-<p>
- <b>Build sr-ronex with catkin</b><br>
-</p>
-
+<h1>Build sr-ronex with catkin</h1><br>
 <p>
  <ol>
   <li>to get sr-ronex git clone there and checkout R_hydro branch e.g.<br>
@@ -15,10 +12,7 @@
  </ol>
 </p>
 
-<p>
- <b>Run Tests</b>
-</p>
-
+<h1>Run Tests</h1>
 <p>
  <ol>
   <li>switch to the build subfolder of the workspace folder and ran make tests e.g.<br>
