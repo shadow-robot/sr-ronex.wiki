@@ -48,7 +48,7 @@
     <code>generate_messages(DEPENDENCIES std_msgs sensor_msgs)</code></li>
   </ol><br></li>
   <li>sr_ronex_ethercat_drivers has a cfg file so the following line was required<br>
-   generate_dynamic_reconfigure_options(cfg/GeneralIO.cfg)<br>
+   <code>generate_dynamic_reconfigure_options(cfg/GeneralIO.cfg)</code>
    also the following changes were required at GeneralIO.cfg file<br>
    Remove <code>import roslib;roslib.load_manifest(PACKAGE)"</code><br>
    Change <code>from dynamic_reconfigure.parameter_generator import *</code><br>
@@ -60,6 +60,9 @@
   <li>for projects using sr_common_msgs, include the dependency to auto-generated component sr_common_msgs_gencpp<br>
    <code>add_dependencies(sr_ronex_controllers sr_common_msgs_gencpp)</code><br>
    <code>add_dependencies(sr_ronex_ethercat_drivers sr_common_msgs_gencpp)</code></li>
+  <li>make sure that includes and libs include the catkin ones for appropriate targets<br>
+    <code>include_directories(include ${catkin_INCLUDE_DIRS} )</code>
+    <code>target_link_libraries(sr_ronex_ethercat_drivers ${catkin_LIBRARIES})</code>
  </ul>
 </p>
 
