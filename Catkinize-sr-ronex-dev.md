@@ -9,9 +9,9 @@
 
 <body>
 
-<h1><b>Description of the steps that were taken to catkinize sr-ronex-dev stack</b></h1>
+<h2><b>Description of the steps that were taken to catkinize sr-ronex-dev stack</b></h2>
 
-<h2>Software used</h2>
+<h3>Software used</h3>
 <p>
  <ul>
   <li>Ubuntu 12.04 LTS</li>
@@ -24,7 +24,7 @@
 </ul>
 </p>
 
-<h2>Steps taken</h2>
+<h3>Steps taken</h3>
 <p>
  <ul>
   <li>Create a workspace folder to contain all packages of a stack and create a src folder there e.g.<br>
@@ -41,7 +41,7 @@
  </ul>
 </p>
 
-<h2>CMakeLists.txt</h2>
+<h3>CMakeLists.txt</h3>
 <p>
  <ul>
   <li>since sr_common_msg contains messages edit its CMakeLists.txt like so<br>
@@ -71,7 +71,7 @@
  </ul>
 </p>
 
-<h2>package.xml</h2>
+<h3>package.xml</h3>
 <p>
  <ul>
   <li>in all package.xml files modify maintainer field to put email address in quotation marks :<br>
@@ -85,7 +85,7 @@
  </ul>
 </p>
 
-<h2>References</h2>
+<h3>References</h3>
 <p>
  <a href="http://wiki.ros.org/catkin/conceptual_overview" target="_blank">Catkin conceptual overview</a><br>
  <a href="http://wiki.ros.org/catkin" target="_blank">Description of catkin</a><br>
