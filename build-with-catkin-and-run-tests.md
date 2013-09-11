@@ -5,10 +5,15 @@
 <p>
  <ol>
   <li>to get sr-ronex git clone there and checkout R_hydro branch e.g.<br>
-   <code>git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex_ws</code><br></li>
-   <code>git checkout R_hydro</code>
+   <code>git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex_ws</code><br>
+   <code>git checkout R_hydro</code></li>
   <li>switch to the workspace directory sr_ronex_ws and ran<br>
    <code>catkin_make</code></li>
+  <li>sudo apt-get install ros-hydro-desktop-full</li>
+  <li>sudo apt-get install ros-hydro-pr2-controller-interface</li>
+  <li>sudo apt-get install ros-hydro-pr2-ethercat-drivers</li>
+  <li>sudo apt-get install ros-hydro-pr2-hardware-interface</li>
+  <li>sudo apt-get install ros-hydro-pr2-common</li>
  </ol>
 </p>
 
