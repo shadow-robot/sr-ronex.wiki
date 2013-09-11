@@ -9,11 +9,11 @@
    <code>git checkout R_hydro</code></li>
   <li>switch to the workspace directory sr_ronex_ws and ran<br>
    <code>catkin_make</code></li>
-  <li>sudo apt-get install ros-hydro-desktop-full</li>
-  <li>sudo apt-get install ros-hydro-pr2-controller-interface</li>
-  <li>sudo apt-get install ros-hydro-pr2-ethercat-drivers</li>
-  <li>sudo apt-get install ros-hydro-pr2-hardware-interface</li>
-  <li>sudo apt-get install ros-hydro-pr2-common</li>
+  <li>download and install dependenciessudo apt-get install ros-hydro-desktop-full<br>
+   <code>sudo apt-get install ros-hydro-pr2-controller-interface</code><br>
+   <code>sudo apt-get install ros-hydro-pr2-ethercat-drivers</code><br>
+   <code>sudo apt-get install ros-hydro-pr2-hardware-interface</code><br>
+   <code>sudo apt-get install ros-hydro-pr2-common</code><br></li>
  </ol>
 </p>
 
