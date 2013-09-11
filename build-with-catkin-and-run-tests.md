@@ -13,7 +13,7 @@
    <code>sudo apt-get install ros-hydro-pr2-ethercat-drivers</code><br>
    <code>sudo apt-get install ros-hydro-pr2-hardware-interface</code><br>
    <code>sudo apt-get install ros-hydro-pr2-common</code><br></li>
-  <li>switch to the workspace directory sr_ronex_ws and ran<br>
+  <li>switch to the workspace directory sr_ronex_ws and run<br>
    <code>catkin_make</code></li>
  </ol>
 </p>
