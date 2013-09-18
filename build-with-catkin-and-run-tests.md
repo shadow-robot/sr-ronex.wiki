@@ -4,17 +4,18 @@
 <h3>Build sr-ronex with catkin</h3>
 <p>
  <ol>
-  <li>to get sr-ronex git clone there and checkout R_hydro branch e.g.<br>
-   <code>git clone https://github.com/shadow-robot/sr-ronex-dev.git sr_ronex_ws</code><br>
-   <code>git checkout R_hydro</code></li>
+  <li>make a workspace directory<br><code>mkdir sr_ronex_ws</code>
+  <li>to get sr-ronex git clone in an src subfolder and checkout development branch e.g.<br>
+   <code>git clone https://github.com/shadow-robot/sr-ronex-dev.git src</code><br>
+   <code>git checkout development</code></li>
   <li>download and install dependencies<br>
    <code>sudo apt-get install ros-hydro-desktop-full</code><br>
    <code>sudo apt-get install ros-hydro-pr2-controller-interface</code><br>
    <code>sudo apt-get install ros-hydro-pr2-ethercat-drivers</code><br>
    <code>sudo apt-get install ros-hydro-pr2-hardware-interface</code><br>
    <code>sudo apt-get install ros-hydro-pr2-common</code><br></li>
-  <li>switch to the workspace directory sr_ronex_ws and run<br>
-   <code>catkin_make</code></li>
+  <li>switch to the workspace directory sr_ronex_ws and for a debug build type<br>
+   <code>catkin_make -DCMAKE_BUILD_TYPE=Debug</code></li>
  </ol>
 </p>
 
