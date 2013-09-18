@@ -27,6 +27,8 @@
    <code>make tests</code></li>
   <li>then ran make test to actually run the tests<br>
    <code>make test</code></li>
+  <li>alternatively, the above commands are consolidated in the following<br>
+   <code>make run_tests</code></li>
  </ol>
 <p>
 
