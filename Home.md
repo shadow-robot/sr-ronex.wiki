@@ -24,4 +24,4 @@ Due to some changes to the pr2 code base that were integrated in ROS Hydro only,
 
 ## Working with the RoNeX
 
-Please go to the [Tutorials](Tutorials) wiki page for examples on how to interact with the RoNeX.
+Please go to the [[Tutorials|Tutorials]] wiki page for examples on how to interact with the RoNeX.
