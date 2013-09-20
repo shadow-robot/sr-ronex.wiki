@@ -1,1 +1,1 @@
-Welcome to the sr-ronex-dev wiki!
+The goal of this wiki is to help you get started using your RoNeX. If you can't find the information you are looking for, [please let us know](https://github.com/shadow-robot/sr-ronex/issues?state=open "RoNeX Issues")!
