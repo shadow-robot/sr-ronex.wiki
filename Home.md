@@ -29,7 +29,13 @@ By default the driver is looking for the RoNeX on **eth0**. If you want to start
  > ETHERCAT_PORT=eth1 roslaunch sr_ronex_launch sr_ronex.launch
 ```
 
-## Where is the data?
+## Overview of the system
+### Available parameters
+
+### Available topics
+#### Published topics
+
+#### Subscribed topics
 
 ## Working with the RoNeX
 
