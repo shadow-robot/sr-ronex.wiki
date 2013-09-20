@@ -1,6 +1,10 @@
 This wiki contains documentation about your RoNeX. If you can't find the information you are looking for, [please let us know](https://github.com/shadow-robot/sr-ronex/issues?state=open "RoNeX Issues")!
 
 ##### Table of Contents
+ - [Setting up your environment]
+ - [Launching the RoNeX driver]
+ - [Overview of the system]
+ - [Working with the RoNeX]
 
 ## Setting up your environment
 The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recommend installing the [ROS Hydro](http://wiki.ros.org/hydro/Installation/Ubuntu "Installing ROS Hydro") on Ubuntu Linux.
