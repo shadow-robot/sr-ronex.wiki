@@ -27,7 +27,7 @@
  > source ~/catkin_ws/devel/setup.bash
 ```
 
- - If you want the workspace to be sourced each time you open a terminal, then you can source it in your `~/.bashrc.`. To do this run:
+ - If you want the workspace to be sourced each time you open a terminal, then you can source it in your `~/.bashrc`. To do this run:
 
 ```
  > echo "source ~/catkin_ws/devel/setup.bash" >> ~/.bashrc
