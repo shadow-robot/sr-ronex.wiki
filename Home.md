@@ -16,6 +16,18 @@ This is the **easiest and recommended way** to install the RoNeX drivers. To ins
 Due to some changes to the pr2 code base that were integrated in ROS Hydro only, if you want to use RoNeX with ROS Groovy, you'll have to install it from sources. This is a more time consuming approach. If you need to go down this route, please follow [[these instructions|Groovy Install]].
 
 ## Launching the RoNeX driver
+To start the driver, you'll need elevated permissions. Run:
+
+```
+ > sudo -s #type your password when prompted
+ > roslaunch sr_ronex_launch sr_ronex.launch
+```
+
+By default the driver is looking for the RoNeX on **eth0**. If you want to start it another interface, you can prefix the launch command with the correct ethercat port:
+
+```
+ > ETHERCAT_PORT=eth1 roslaunch sr_ronex_launch sr_ronex.launch
+```
 
 ## Where is the data?
 
