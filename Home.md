@@ -19,7 +19,7 @@ Due to some changes to the pr2 code base that were integrated in ROS Hydro only,
 To start the driver, you'll need elevated permissions. Run:
 
 ```
- > sudo -s #type your password when prompted
+ > sudo -s
  > roslaunch sr_ronex_launch sr_ronex.launch
 ```
 
