@@ -1,14 +1,16 @@
 This wiki contains documentation about your RoNeX. If you can't find the information you are looking for, [please let us know](https://github.com/shadow-robot/sr-ronex/issues?state=open "RoNeX Issues")!
 
-# Setting up your environment
+##### Table of Contents
 
-# Launching the RoNeX driver
+## Setting up your environment
 
-# Where is the data?
+## Launching the RoNeX driver
 
-# Working with the RoNeX
-## Direct access to the data
+## Where is the data?
 
-## In a joint based robot
+## Working with the RoNeX
+### Direct access to the data
 
-# Getting further
+### In a joint based robot
+
+## Getting further
