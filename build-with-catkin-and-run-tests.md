@@ -9,7 +9,7 @@
    <code>cd sr_ronex_ws/src</code><br>
    <code>git clone https://github.com/shadow-robot/sr-ronex-dev.git</code><br>
   <li>download and install dependencies<br>
-   <code>sudo apt-get install ros-hydro-desktop-full ros-hydro-pr2-controller-interface ros-hydro-pr2-ethercat-drivers ros-hydro-pr2-hardware-interface ros-hydro-pr2-common</code><br>
+   <code>sudo apt-get install ros-hydro-desktop-full ros-hydro-pr2-controller-interface ros-hydro-pr2-ethercat-drivers ros-hydro-pr2-hardware-interface ros-hydro-pr2-common ros-hydro-pr2_ethercat</code><br>
   <li>switch to the workspace directory sr_ronex_ws and for a debug build type<br>
    <code>cd ..</code><br>
    <code>catkin_make -DCMAKE_BUILD_TYPE=Debug</code></li>
