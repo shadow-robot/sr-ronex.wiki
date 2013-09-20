@@ -13,7 +13,7 @@ This is the **easiest and recommended way** to install the RoNeX drivers. To ins
 ```
 
 ### Installing the drivers for ROS Groovy
-Due to some changes to the pr2 code base that were integrated in ROS Hydro only, if you want to use RoNeX with ROS Groovy, you'll have to install it from sources. This is a more time consuming approach. If you need to go down this route, please follow [[these instructions|Groovy Install.md]].
+Due to some changes to the pr2 code base that were integrated in ROS Hydro only, if you want to use RoNeX with ROS Groovy, you'll have to install it from sources. This is a more time consuming approach. If you need to go down this route, please follow [[these instructions|Groovy Install]].
 
 ## Launching the RoNeX driver
 
