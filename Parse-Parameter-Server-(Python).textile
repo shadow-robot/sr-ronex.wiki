@@ -103,6 +103,16 @@ if __name__ == "__main__":
     SrRonexParseParamExample()
 </code></pre>
 
-<code>rospy.init_node(NAME)</code> is very important as it tells rospy the name of your node -- until rospy has this information, it cannot start communicating with the ROS Master. In this case, your node will take on the name __sr_ronex_parse_parameter_server__. 
+@rospy.init_node(NAME)@ is very important as it tells rospy the name of your node -- until rospy has this information, it cannot start communicating with the ROS Master. In this case, your node will take on the name __sr_ronex_parse_parameter_server__. 
 
-The next line <code>SrRonexParseParamExample()</code> launches the demo by creating an object of class __SrRonexExample__.
+The next line @SrRonexParseParamExample()@ launches the demo by creating an object of class __SrRonexExample__.
+
+<pre><code>
+  while True:
+            try:
+                rospy.get_param("/ronex/devices/0/ronex_id")
+                break
+            except:
+                rospy.loginfo("Waiting for the General I/O module to be loaded properly.")
+                sleep(0.1)
+</code></pre>
