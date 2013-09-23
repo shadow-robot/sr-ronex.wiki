@@ -192,3 +192,15 @@ ros::NodeHandle n;
 </code></pre>
 
 Create a handle to this process' node. The first NodeHandle created will actually do the initialization of the node, and the last one destructed will cleanup any resources the node was using.
+
+<pre><code>
+    ros::Rate loop_rate(10);
+    std::string param;
+    while ( ros::param::get("/ronex/devices/0/ronex_id", param ) == false )
+    {
+      ROS_INFO( "Waiting for General I/O module to be loaded properly." );
+      loop_rate.sleep();
+    }
+</code></pre>
+
+Loop until at least one General I/O module has been properly loaded.
