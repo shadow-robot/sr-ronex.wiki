@@ -1,6 +1,6 @@
-== The code ==
+h1. The code 
 
-Change directories to your '''sr_ronex_examples''' package.
+Change directories to your __sr_ronex_examples__ package.
 
 <pre>
 $ roscd sr_ronex_examples/
@@ -8,9 +8,9 @@ $ cd src
 $ pwd
 </pre>
 
-Python file ''sr_ronex_parse_parameter_server.py'' is located inside the src directory.
+Python file __sr_ronex_parse_parameter_server.py__ is located inside the src directory.
 
-<pre>
+<pre><code>
 #!/usr/bin/env python
 
 # ####################################################################
@@ -79,10 +79,10 @@ if __name__ == "__main__":
     SrRonexExample()
 
 #--------------------------------------------------------------------------------
-</pre>
+</code></pre>
 
-=== The Code Explained ===
+h2. The Code Explained
 
-<pre>
+<pre><code>
 rospy.init_node("sr_ronex_parse_parameter_server")
-</pre>
+</code></pre>
