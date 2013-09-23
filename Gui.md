@@ -1,12 +1,19 @@
 ### Configure a ronex module using the GUI
 
-* Run the GUI:
+* The dynamic reconfigure GUI can be run directly:
+
+```
+rosrun rqt_reconfigure rqt_reconfigure
+```
+
+
+* Or load it through the main GUI:
 
 ```
 > rosrun rqt_gui rqt_gui
 ```
 
-* Open the Dynamic Reconfigure plugin: Plugins->Dynamic Reconfigure
+ant then open the Dynamic Reconfigure plugin: Plugins->Dynamic Reconfigure
 
 * Select the ronex device you want to configure from the list on the left.
 
