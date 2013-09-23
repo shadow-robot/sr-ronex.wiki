@@ -115,7 +115,7 @@ The next line @SrRonexParseParamExample()@ launches the demo by creating an obje
                 sleep(0.1)
 </code></pre>
 
-Loop until there is at least one General I/O module is loaded properly.
+Loop until at least one General I/O module has been properly loaded.
 
 <pre><code>
        devices = rospy.get_param("/ronex/devices")
