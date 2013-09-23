@@ -89,5 +89,7 @@ if __name__ == "__main__":
     SrRonexExample()
 </code></pre>
 
-<pre>rospy.init_node(NAME)</pre>, is very important as it tells rospy the name of your node -- until rospy has this information, it cannot start communicating with the ROS Master. In this case, your node will take on the name __sr_ronex_parse_parameter_server__. 
+<code>rospy.init_node(NAME)</code> is very important as it tells rospy the name of your node -- until rospy has this information, it cannot start communicating with the ROS Master. In this case, your node will take on the name __sr_ronex_parse_parameter_server__. 
+
+The next line <code>SrRonexExample()</code> launches the demo by creating an object of class __SrRonexExample__.
 
