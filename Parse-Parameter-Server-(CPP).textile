@@ -225,3 +225,36 @@ Loop until at least one General I/O module has been properly loaded.
 Note that this C++ version is more complicated than the Python version, because parameters are NOT stored in a dictionary as in Python. Consequently, we loop through all possible values of ronex_id, and check whether corresponding General I/O modules exist.
 
 Note that if ronex_id (its type is string) has not been set to an alias name, its value is equal to the value of serial. And serial is an integer that starts from 1. Furthermore, the maximum number of General I/O modules that can be connect to the Bridge (IN) module is 5.
+
+<pre><code>
+	// Retrieve the values of all parameters related to the current module.
+	std::string product_id;
+	std::string product_id_key = get_key_( ronex_parameter_id, std::string("product_id") );
+	ros::param::get( product_id_key, product_id );
+	
+	std::string product_name;
+	std::string product_name_key = get_key_( ronex_parameter_id, std::string("product_name") );
+	ros::param::get( product_name_key, product_name );
+	
+	// Note that ronex_id is equal to curr_ronex_id.
+	std::string ronex_id;
+	std::string ronex_id_key = get_key_( ronex_parameter_id, std::string("ronex_id") );
+	ros::param::get( ronex_id_key, ronex_id );
+	
+	std::string path;
+	std::string path_key = get_key_( ronex_parameter_id, std::string("path") );
+	ros::param::get( path_key, path );
+	
+	std::string serial;
+	std::string serial_key = get_key_( ronex_parameter_id, std::string("serial") );
+	ros::param::get( serial_key, serial );
+	
+	ROS_INFO( "*** General I/O module %d ***",  ronex_parameter_id );
+	ROS_INFO( "product_id   = %s", product_id.c_str() );
+	ROS_INFO( "product_name = %s", product_name.c_str() );
+	ROS_INFO( "ronex_id     = %s", ronex_id.c_str() );
+	ROS_INFO( "path         = %s", path.c_str() );
+	ROS_INFO( "serial       = %s", serial.c_str() );
+</code></pre>
+
+If a General I/O module is found, we retrieve the values of all parameters (i.e., product_id, product_name, ronex_id, path, and serial) related to that module, and output the data to console.
