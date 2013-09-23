@@ -10,7 +10,7 @@ $ pwd
 
 Python file ''sr_ronex_parse_parameter_server.py'' is located inside the src directory.
 
-<pre><code>
+<pre>
 #!/usr/bin/env python
 
 # ####################################################################
@@ -79,10 +79,10 @@ if __name__ == "__main__":
     SrRonexExample()
 
 #--------------------------------------------------------------------------------
-</code></pre>
+</pre>
 
 === The Code Explained ===
 
-<pre><code>
+<pre>
 rospy.init_node("sr_ronex_parse_parameter_server")
-</code></pre>
+</pre>
