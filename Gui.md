@@ -1,13 +1,13 @@
 ### Configure a ronex module using the GUI
 
-* The dynamic reconfigure GUI can be run directly:
+* Run the dynamic reconfigure GUI directly:
 
 ```
 rosrun rqt_reconfigure rqt_reconfigure
 ```
 
 
-* Or loaded through the main GUI:
+* Or load it through the main GUI:
 
 ```
 > rosrun rqt_gui rqt_gui
