@@ -185,7 +185,7 @@ h2. The Code Explained
 ros::init(argc, argv, "sr_ronex_parse_parameter_server");
 </code></pre>
 
-Initialize ROS. This allows ROS to do name remapping through the command line -- not important for now. This is also where we specify the name of our node. Node names must be unique in a running system. The name used here must be a base name, ie. it cannot have a / in it.
+Initialize ROS. This allows ROS to do name remapping through the command line -- not important here. This is also where we specify the name of our node. Node names must be unique in a running system. The name used here must be a base name (i.e., it cannot have a / in it).
 
 <pre><code>
 ros::NodeHandle n;
