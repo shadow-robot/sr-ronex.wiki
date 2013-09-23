@@ -204,3 +204,24 @@ Create a handle to this process' node. The first NodeHandle created will actuall
 </code></pre>
 
 Loop until at least one General I/O module has been properly loaded.
+
+<pre><code>
+    for (int k = 1; k <= 5; k++)
+      {
+	// Assume that alias has not been set, and hence ronex_id is equal to serial.
+	// Note that serial starts from 1.
+	std::string curr_ronex_id = to_string_(k);
+
+	// When -1 is returned, the module with the given id is not present on the parameter server.
+	int ronex_parameter_id = ronex::get_ronex_param_id(curr_ronex_id);
+	if ( ronex_parameter_id == -1 )
+	  continue;
+
+      // ...
+
+      }
+</code></pre>
+
+Note that this C++ version is more complicated than the Python version, because parameters are NOT stored in a dictionary as in Python. Consequently, we loop through all possible values of ronex_id, and check whether corresponding General I/O modules exist.
+
+Note that if ronex_id (its type is string) has not been set to an alias name, its value is equal to the value of serial. And serial is an integer that starts from 1. Furthermore, the maximum number of General I/O modules that can be connect to the Bridge (IN) module is 5.
