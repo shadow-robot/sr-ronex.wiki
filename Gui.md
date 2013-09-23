@@ -7,7 +7,7 @@ rosrun rqt_reconfigure rqt_reconfigure
 ```
 
 
-* Or load it through the main GUI:
+* Or loaded through the main GUI:
 
 ```
 > rosrun rqt_gui rqt_gui
