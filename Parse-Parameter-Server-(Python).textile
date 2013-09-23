@@ -103,7 +103,7 @@ if __name__ == "__main__":
 
 @rospy.init_node(NAME)@ is very important as it tells rospy the name of your node -- until rospy has this information, it cannot start communicating with the ROS Master. In this case, your node will take on the name __sr_ronex_parse_parameter_server__. 
 
-The next line @SrRonexParseParamExample()@ launches the demo by creating an object of class __SrRonexExample__.
+The next line @SrRonexParseParamExample()@ launches the demo by creating an object of class __SrRonexParseParamExample__.
 
 <pre><code>
   while True:
