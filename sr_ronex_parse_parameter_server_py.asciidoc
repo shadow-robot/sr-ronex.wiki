@@ -1,7 +1,3 @@
-
-
-
-<code>
 /*
 * Copyright (c) 2013, Shadow Robot Company, All rights reserved.
 * 
@@ -166,4 +162,3 @@ int main(int argc, char **argv)
 }
 
 //-------------------------------------------------------------------------------
-</code>
