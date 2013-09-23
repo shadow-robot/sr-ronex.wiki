@@ -10,7 +10,7 @@ $ cd src
 $ pwd
 </pre>
 
-Python file __sr_ronex_parse_parameter_server.py__ is located inside the src directory.
+Python file __sr_ronex_parse_parameter_server.py__ is located inside the __src__ directory.
 
 <pre><code>
 #!/usr/bin/env python
