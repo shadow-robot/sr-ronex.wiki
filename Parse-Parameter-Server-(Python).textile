@@ -84,5 +84,10 @@ if __name__ == "__main__":
 h2. The Code Explained
 
 <pre><code>
-rospy.init_node("sr_ronex_parse_parameter_server")
+if __name__ == "__main__":
+    rospy.init_node("sr_ronex_parse_parameter_server")
+    SrRonexExample()
 </code></pre>
+
+<pre>rospy.init_node(NAME)</pre>, is very important as it tells rospy the name of your node -- until rospy has this information, it cannot start communicating with the ROS Master. In this case, your node will take on the name __sr_ronex_parse_parameter_server__. 
+
