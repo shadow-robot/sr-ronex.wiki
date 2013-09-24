@@ -5,3 +5,4 @@
  - Working with a [[joint based robot|Joint-based-robot]]
  - Accessing the RoNeX data directly from a controller
  - Creating a package to interact with RoNeX
+ - Using an alias for your RoNeX
