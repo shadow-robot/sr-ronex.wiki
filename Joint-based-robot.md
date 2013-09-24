@@ -6,7 +6,7 @@ You can find this example in the **sr_ronex_examples** package. The files used a
  - *config/joint_position_controller.yaml*: the parameter settings.
 
 ## Set an alias for your RoNeX module
-To be able to run this example, you'll need to setup an alias for your RoNeX module. To do this, simpley follow [[the instruction|Using-aliases-with-your-RoNeX]].
+To be able to run this example, you'll need to setup an alias for your RoNeX module. To do this, simply follow [[the instruction|Using-aliases-with-your-RoNeX]].
 
 ## Creating your urdf
 There are [extensive Tutorials](http://wiki.ros.org/urdf/Tutorials) on the ROS wiki, covering how to write a urdf. We'll assume you're familiar with urdf for this tutorial.
