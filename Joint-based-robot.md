@@ -5,6 +5,19 @@ You can find this example in the **sr_ronex_examples** package. The files used a
  - *launch/sr_ronex_urdf.launch*: a launch file to start the drivers, the controllers, and a few utils.
  - *config/joint_position_controller.yaml*: the parameter settings.
 
+## Set an alias for your RoNeX
+To be able to run this example, you'll need to setup an alias for your RoNeX. This alias will be used as a unique identifier for your RoNeX instead of its serial number. For this, start a roscore in an opened terminal:
+
+```
+ > roscore
+```
+
+Then in another terminal, set your RoNeX to use the alias "test_ronex". In the following command, we use `1234` as the serial number - replace it with your own.
+
+```
+rosparam set /ronex/mapping/1234 "my_ronex"
+```
+
 ## Creating your urdf
 There are [extensive Tutorials](http://wiki.ros.org/urdf/Tutorials) on the ROS wiki, covering how to write a urdf. We'll assume you're familiar with urdf for this tutorial.
 
@@ -48,7 +61,7 @@ Let's say that a **position sensor** is plugged into the **analogue pin 6** of y
 ```xml
   <transmission type="sr_ronex_transmissions/RonexTransmission" name="my_ronex_transmission">
     <joint name="head_swivel"/>
-    <mapping ronex="/ronex/general_io/0" property="position" analogue_pin="6" scale="0.001" offset="0.0"/>
+    <mapping ronex="/ronex/general_io/test_ronex" property="position" analogue_pin="6" scale="0.001" offset="0.0"/>
   </transmission>
 ```
 
@@ -59,8 +72,8 @@ Let's now assume that you've also got a **servo**. It is plugged into the **PWM 
 ```xml
   <transmission type="sr_ronex_transmissions/RonexTransmission" name="my_ronex_transmission">
     <joint name="head_swivel"/>
-    <mapping ronex="/ronex/general_io/0" property="position" analogue_pin="6" scale="0.001" offset="0.0"/>
-    <mapping ronex="/ronex/general_io/0" property="command" pwm_module="1" pwm_pin="0" direction_pin="0"/>
+    <mapping ronex="/ronex/general_io/test_ronex" property="position" analogue_pin="6" scale="0.001" offset="0.0"/>
+    <mapping ronex="/ronex/general_io/test_ronex" property="command" pwm_module="1" pwm_pin="0" direction_pin="0"/>
   </transmission>
 ```
 
@@ -70,9 +83,9 @@ If you have an effort sensor (on analogue pin 7 for example), you could also map
 ```xml
   <transmission type="sr_ronex_transmissions/RonexTransmission" name="my_ronex_transmission">
     <joint name="head_swivel"/>
-    <mapping ronex="/ronex/general_io/0" property="position" analogue_pin="6" scale="0.001" offset="0.0"/>
-    <mapping ronex="/ronex/general_io/0" property="effort"   analogue_pin="7" scale="1.0" offset="0.0"/>
-    <mapping ronex="/ronex/general_io/0" property="command" pwm_module="1" pwm_pin="0" direction_pin="0"/>
+    <mapping ronex="/ronex/general_io/test_ronex" property="position" analogue_pin="6" scale="0.001" offset="0.0"/>
+    <mapping ronex="/ronex/general_io/test_ronex" property="effort"   analogue_pin="7" scale="1.0" offset="0.0"/>
+    <mapping ronex="/ronex/general_io/test_ronex" property="command" pwm_module="1" pwm_pin="0" direction_pin="0"/>
   </transmission>
 ```
 
@@ -149,7 +162,7 @@ The last thing we need to do is to change the mode of the pins we use for the se
 ```xml
   <!-- setting the corresponding pins to output mode on the RoNeX -->
   <node pkg="dynamic_reconfigure" type="dynparam" name="dynparam_i2"
-	args="set /ronex/general_io/0 input_mode_2 false" />
+	args="set /ronex/general_io/test_ronex input_mode_2 false" />
   <node pkg="dynamic_reconfigure" type="dynparam" name="dynparam_i5"
-	args="set /ronex/general_io/0 input_mode_5 false" />
+	args="set /ronex/general_io/test_ronex input_mode_5 false" />
 ```
