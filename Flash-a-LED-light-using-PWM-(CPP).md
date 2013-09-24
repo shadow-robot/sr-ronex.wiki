@@ -256,7 +256,7 @@ Note that ronex id is defined as a string. Here we assume that an alias name has
   }
 ```
 
-Once the ronex id is given (as an integer), it is converted back to string, and the attmept to find the General I/O module with that ronex id is made. If it fails, function `ronex::get_ronex_param_id` returns `-1`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the ronex id) is set. 
+Once the ronex id is given (as an integer), it is converted back to string, and the attempt to find the General I/O module with that ronex id is made. If it fails, function `ronex::get_ronex_param_id` returns `-1`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the ronex id) is set. 
 
 Note that in the main function, the topic of messages that we will send to the LED light in order to flash it is set by
 
