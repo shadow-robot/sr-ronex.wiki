@@ -1,12 +1,14 @@
-# Set an alias for your RoNeX
+You can give aliases (i.e., pseudonyms) to your RoNeX modules (such as General I/O modules). An alias will be used as a unique identifier for one specific RoNeX module instead of its serial number.
 
-To be able to run this example, you'll need to setup an alias for your RoNeX. This alias will be used as a unique identifier for your RoNeX instead of its serial number. For this, start a roscore in an opened terminal:
+# Set an alias for a RoNeX module
+
+Start a roscore in a terminal:
 
 ```
 $ roscore
 ```
 
-Then in another terminal, set your RoNeX to use the alias `test_ronex`. In the following command, we use `1234` as the serial number - replace it with your own.
+Then in another terminal, set the RoNeX module to use the alias `test_ronex`. In the following command, we use `1234` as the serial number - replace it with your own.
 
 ```
 $ rosparam set /ronex/mapping/1234 "test_ronex"
