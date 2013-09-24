@@ -219,3 +219,5 @@ Let's run it:
 ```
 $ rosrun sr_ronex_examples sr_ronex_read_analog_data.py
 ```
+
+Now you should to able to see the analogue data on the console. 
