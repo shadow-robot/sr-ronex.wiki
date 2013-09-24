@@ -115,7 +115,6 @@ private:
 
 //-------------------------------------------------------------------------------
 
-[[Parse Parameter Server (CPP)|Parse Parameter Server (CPP)]]
 /**
  * Flash a LED light with PWM.
  *
