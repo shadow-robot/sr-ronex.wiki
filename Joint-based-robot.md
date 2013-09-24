@@ -5,7 +5,7 @@ You can find this example in the **sr_ronex_examples** package. The files used a
  - *launch/sr_ronex_urdf.launch*: a launch file to start the drivers, the controllers, and a few utils.
  - *config/joint_position_controller.yaml*: the parameter settings.
 
-## Set an alias for your RoNeX
+## Set an alias for your RoNeX module
 To be able to run this example, you'll need to setup an alias for your RoNeX module. To do this, simpley follow [[the instruction|Using-aliases-with-your-RoNeX]]
 
 ## Creating your urdf
