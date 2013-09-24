@@ -1,5 +1,9 @@
 [PWM (Pulse Width Modulation)](http://www.acroname.com/robotics/info/concepts/pwm.html) refers to the concept of rapidly pulsing the digital signal of a wire to simulate a varying voltage on the wire.  This method is commonly used for driving motors, heaters, or lights in varying intensities or speeds. This example demonstrates how to flash a LED light by varying duty cycle (i.e., the amount of time in the period that the pulse is active or high).
 
+Note that General I/O (GIO) module consists of one GIO Node board and one GIO Peripheral board, and hence there are 12 General purpose digital I/O channels (a GIO Node board has 6 digital I/O channels, a GIO Peripheral board has also 6 digital I/O channels). PWM is on all 12 digital channels.
+
+For this example, we assume that the LED light is connected to the first digital I/O channel (i.e., LED is connected to the GIO Node board).
+
 # The code
 
 Change directories to your __sr_ronex_examples__ package.
@@ -186,6 +190,27 @@ int main(int argc, char **argv)
 }
 
 //-------------------------------------------------------------------------------
+```
+
+## The Code Explained
+
+```c++
+  // Get the path of the General I/O module with the given ronex id.
+  // Note that you may have to set the value of ronex_id,
+  // depending on which General I/O board the LED is connected to.
+  short unsigned int ronex_id; 
+  std::cout << "Please enter the ronex id: ";
+  std::cin >> ronex_id;
+  std::string path;
+  SrRonexFindGeneralIOModule findModule;
+  if ( findModule.get_path_( ronex_id, path ) ) 
+  {
+    // Always use the first digital I/O channel to flash the LED light.
+    // For example "/ronex/general_io/1" + "/command/pwm/0".
+    std::string topic = path + "/command/pwm/0"; 
+    ROS_INFO_STREAM( "Topic = " << topic << "\n" );
+    flash_LED( n, topic );
+  }
 ```
 
 [[Parse Parameter Server (CPP)|Parse Parameter Server (CPP)]]
