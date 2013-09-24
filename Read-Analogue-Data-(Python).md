@@ -169,7 +169,7 @@ Note that ronex id is defined as a string. Here we assume that an alias name has
                 return path
 ```
 
-The attempt to find the General I/O module with that ronex id is made. If it fails, method `get_path` returns `None`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the serial id) is set. 
+The attempt to find the General I/O module with that ronex id is made. If it fails, method `get_path` returns `None`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the ronex id) is set. 
 
 Note that in the main function, the topic of messages that we will want to receive from for example the potentiometer is set by 
 
