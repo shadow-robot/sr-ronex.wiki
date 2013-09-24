@@ -85,21 +85,11 @@ private:
     std::string empty_ronex_id("");
     int next_ronex_parameter_id = ronex::get_ronex_param_id(empty_ronex_id);
     
+    // ronex_parameter_id contains the id on which the module is stored on the parameter server.
     for (int ronex_parameter_id = 0; 
          ronex_parameter_id < next_ronex_parameter_id;
          ronex_parameter_id++)
-    { 
-      std::string ronex_id;
-      std::string ronex_id_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("ronex_id") );
-      ros::param::get( ronex_id_key, ronex_id );
-      
-      // When -1 is returned, the module with the given id is not present on the parameter server.
-      if ( ronex::get_ronex_param_id(ronex_id) == -1 )
-        continue;
-      
-      // The module is present on the parameter server and ronex_parameter_id
-      // contains the id on which the module is stored on the parameter server.
-      
+    {  
       // Retrieve the values of all parameters related to the current module.
       std::string product_id;
       std::string product_id_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("product_id") );
@@ -114,6 +104,10 @@ private:
       std::string path_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("path") );
       ros::param::get( path_key, path );
       
+      std::string ronex_id;
+      std::string ronex_id_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("ronex_id") );
+      ros::param::get( ronex_id_key, ronex_id );
+
       std::string serial;
       std::string serial_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("serial") );
       ros::param::get( serial_key, serial );
@@ -188,30 +182,18 @@ Loop until at least one General I/O module has been properly loaded.
 ```c++
     std::string empty_ronex_id("");
     int next_ronex_parameter_id = ronex::get_ronex_param_id(empty_ronex_id);
-    
-    for (int ronex_parameter_id = 0; 
-         ronex_parameter_id < next_ronex_parameter_id;
-         ronex_parameter_id++)
-    { 
-      std::string ronex_id;
-      std::string ronex_id_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("ronex_id") );
-      ros::param::get( ronex_id_key, ronex_id );
-      
-      // When -1 is returned, the module with the given id is not present on the parameter server.
-      if ( ronex::get_ronex_param_id(ronex_id) == -1 )
-        continue;
-      
-      // The module is present on the parameter server and ronex_parameter_id
-      // contains the id on which the module is stored on the parameter server.
 ```
 
 This C++ version is more complicated than the Python version, because parameters are NOT stored in a dictionary as in Python.
 
 Index `ronex_parameter_id` starts from 0. When an empty string is given to `ronex::get_ronex_param_id` as the input argument, it returns the next available `ronex_parameter_id`. 
 
-Note that if ronex_id (its type is string) has not been set to an alias name, its value is equal to the value of serial. And serial is an integer that starts from 1.
-
 ```c++
+  // ronex_parameter_id contains the id on which the module is stored on the parameter server.
+    for (int ronex_parameter_id = 0; 
+         ronex_parameter_id < next_ronex_parameter_id;
+         ronex_parameter_id++)
+    {  
       // Retrieve the values of all parameters related to the current module.
       std::string product_id;
       std::string product_id_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("product_id") );
@@ -226,6 +208,10 @@ Note that if ronex_id (its type is string) has not been set to an alias name, it
       std::string path_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("path") );
       ros::param::get( path_key, path );
       
+      std::string ronex_id;
+      std::string ronex_id_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("ronex_id") );
+      ros::param::get( ronex_id_key, ronex_id );
+
       std::string serial;
       std::string serial_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("serial") );
       ros::param::get( serial_key, serial );
@@ -236,9 +222,12 @@ Note that if ronex_id (its type is string) has not been set to an alias name, it
       ROS_INFO_STREAM( "ronex_id     = " << ronex_id );
       ROS_INFO_STREAM( "path         = " << path );
       ROS_INFO_STREAM( "serial       = " << serial );
+    }
 ```
 
-If a General I/O module is found, we retrieve the values of all parameters (i.e., product_id, product_name, ronex_id, path, and serial) related to that module, and output the data to console.
+We retrieve the values of all parameters (i.e., product_id, product_name, ronex_id, path, and serial) related to the General I/O module, and output the data to console.
+
+Note that if ronex_id (its type is string) has not been set to an alias name, its value is equal to the value of serial. And serial is an integer that starts from 1.
 
 # Running the code
 
@@ -271,4 +260,3 @@ You will see something similar to:
 [ INFO] [1380018712.244087449]: path = /ronex/general_io/2
 [ INFO] [1380018712.244124994]: serial = 2
 ```
-
