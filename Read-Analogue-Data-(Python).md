@@ -139,43 +139,34 @@ First, we have to get the ronex id of the General I/O module that is connected t
 Note that ronex id is defined as a string. Here we assume that an alias name has not been given to it. Simply input the ronex id as an integer on the command line, and it will be converted to a string.
 
 ```python
-  /**
-   * Find the path of the General I/O module with the given ronex_id.
-   *
-   * @param ronex_id_as_int Select the General I/O module.
-   * @param path The path of the module.
-   * @return True if the module is found and the path is set. Otherwise, false.
-   **/ 
-  bool get_path_( const short unsigned int& ronex_id_as_int, std::string& path )
-  {
-    std::string ronex_id = this->to_string_(ronex_id_as_int);
-    
-    // Wait until there's at least one General I/O module.
-    ros::Rate loop_rate(10);
-    std::string param;
-    while ( ros::param::get("/ronex/devices/0/ronex_id", param ) == false )
-    {
-      ROS_INFO_STREAM( "Waiting for General I/O module to be loaded properly.\n" );
-      loop_rate.sleep();
-    }
+    """
+    Get the path of the General I/O module with the given ronex_id.
+    Note that None is returned if the module is not found.
+    """
+    def get_path(self):
+        """
+        Find the ronexes present on the system.
+        """
+        # Wait until there's one ronex.
+        while True:
+            try:
+                rospy.get_param("/ronex/devices/0/ronex_id")
+                break
+            except:
+                rospy.loginfo("Waiting for the ronex to be loaded properly.")
+                sleep(0.1)
 
-    // When -1 is returned, the module with the given id is not present on the parameter server. 
-    // Note that ronex parameter id starts from zero.
-    int ronex_parameter_id = ronex::get_ronex_param_id(ronex_id);
-    if ( ronex_parameter_id == -1 )
-    {
-      ROS_ERROR_STREAM( "Did not find the General I/O module with ronex_id " << ronex_id << ".\n" );
-      return false; // Failed to set path.
-    }
-    
-    // The module is present on the parameter server and ronex_parameter_id
-    // contains the id on which the module is stored on the parameter server.
-    
-    std::string path_key = ronex::get_ronex_devices_string( ronex_parameter_id, std::string("path") );
-    ros::param::get( path_key, path );
-
-    return true; // Path is set.
-  }
+        """
+        Retrieve all the ronex parameter ids from the parameter server.
+        If there are three General I/O modules, then ronex_param_ids is [0,1,2].
+        Note that the id starts from zero. And the size of the returned variable
+        is equal to the number of General I/O modules.
+        """
+        ronex_param_ids = rospy.get_param("/ronex/devices")
+        for key in ronex_param_ids:
+            if self.ronex_id == ronex_param_ids[key]["ronex_id"]:
+                path = ronex_param_ids[key]["path"]
+                return path
 ```
 
 The attempt to find the General I/O module with that ronex id is made. If it fails, method `get_path` returns `None`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the serial id) is set. 
