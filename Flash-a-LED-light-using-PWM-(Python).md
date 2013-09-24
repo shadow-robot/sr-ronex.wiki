@@ -136,3 +136,75 @@ if __name__ == "__main__":
 #--------------------------------------------------------------------------------
 ```
 
+## The Code Explained
+
+```python
+    # Note that you may have to set the value of ronex_id,
+    # depending on which General I/O board the LED is connected to.
+    ronex_id = raw_input( "Please enter the ronex id: " )
+    findModule = SrRonexFindGeneralIOModule( str(ronex_id) )
+    path = findModule.get_path()
+     
+    if path != None:
+        # Always use the first digital I/O channel to flash the LED light.
+        # For example "/ronex/general_io/1" + "/command/pwm/0".
+        topic = path + "/command/pwm/0"
+        rospy.loginfo("topic = %s.", topic)
+        try:
+            flashLED(topic)
+        except rospy.ROSInterruptException:
+            pass
+    else:
+        rospy.loginfo("Failed to find the General I/O module with the given ronex_id %s.", ronex_id)
+```
+
+Before we flash the LED light, we have to get the ronex id of the General I/O module that is connected to the light. Follow simply tutorial [[Parse Parameter Server (Python)|Parse Parameter Server (Python)]] to retrieve the ronex id.
+
+Note that ronex id is defined as a string. Here we assume that an alias name has not been given to it. Simply input the ronex id as an integer on the command line, and it will be converted to a string.
+
+```python
+class SrRonexFindGeneralIOModule(object):
+
+    def __init__(self, ronex_id):
+        self.ronex_id = ronex_id
+        
+    """
+    Get the path of the General I/O module with the given ronex_id.
+    Note that None is returned if the module is not found.
+    """
+    def get_path(self):
+        """
+        Find the ronexes present on the system.
+        """
+        # Wait until there's one ronex.
+        while True:
+            try:
+                rospy.get_param("/ronex/devices/0/ronex_id")
+                break
+            except:
+                rospy.loginfo("Waiting for the ronex to be loaded properly.")
+                sleep(0.1)
+
+        """
+        Retrieve all the ronex parameter ids from the parameter server.
+        If there are three General I/O modules, then ronex_param_ids is [0,1,2].
+        Note that the id starts from zero. And the size of the returned variable
+        is equal to the number of General I/O modules.
+        """
+        ronex_param_ids = rospy.get_param("/ronex/devices")
+        for key in ronex_param_ids:
+            if self.ronex_id == ronex_param_ids[key]["ronex_id"]:
+                path = ronex_param_ids[key]["path"]
+                return path
+```
+
+The attempt to find the General I/O module with that ronex id is made. If it fails, method `get_path` returns `None`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the ronex id) is set. 
+
+Note that in the main function, the topic of messages that we will send to the LED light in order to flash it is set by
+
+```python
+        # Always use the first digital I/O channel to flash the LED light.
+        # For example "/ronex/general_io/1" + "/command/pwm/0".
+        topic = path + "/command/pwm/0"
+```
+
