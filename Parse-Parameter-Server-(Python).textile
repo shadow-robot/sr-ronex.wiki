@@ -12,7 +12,7 @@ $ pwd
 
 Python file __sr_ronex_parse_parameter_server.py__ is located inside the __src__ directory.
 
-<pre><code>
+```python
 #!/usr/bin/env python
 
 # ####################################################################
@@ -87,11 +87,11 @@ if __name__ == "__main__":
     SrRonexParseParamExample()
 
 #--------------------------------------------------------------------------------
-</code></pre>
+```
 
 h2. The Code Explained
 
-<pre><code>
+```python
 if __name__ == "__main__":
 
     rospy.init_node("sr_ronex_parse_parameter_server") 
@@ -99,13 +99,13 @@ if __name__ == "__main__":
     # This class demonstrates how to access the General I/O module(s) 
     # listed in the parameter server. 
     SrRonexParseParamExample()
-</code></pre>
+```
 
 @rospy.init_node(NAME)@ is very important as it tells rospy the name of your node -- until rospy has this information, it cannot start communicating with the ROS Master. In this case, your node will take on the name __sr_ronex_parse_parameter_server__. 
 
 The next line @SrRonexParseParamExample()@ launches the demo by creating an object of class __SrRonexParseParamExample__.
 
-<pre><code>
+```python
   while True:
             try:
                 rospy.get_param("/ronex/devices/0/ronex_id")
@@ -113,11 +113,11 @@ The next line @SrRonexParseParamExample()@ launches the demo by creating an obje
             except:
                 rospy.loginfo("Waiting for the General I/O module to be loaded properly.")
                 sleep(0.1)
-</code></pre>
+```
 
 Loop until at least one General I/O module has been properly loaded.
 
-<pre><code>
+```python
        devices = rospy.get_param("/ronex/devices")
         for ronex_param_id in devices:
             # Retrieve the values of all parameters related to the current General I/O module.
@@ -127,6 +127,6 @@ Loop until at least one General I/O module has been properly loaded.
             rospy.loginfo( "ronex_id     = %s", devices[ronex_param_id]["ronex_id"] );
             rospy.loginfo( "path         = %s", devices[ronex_param_id]["path"]);
             rospy.loginfo( "serial       = %s", devices[ronex_param_id]["serial"] ); 
-</code></pre>
+```
 
 Retrieve information about all loaded General I/O modules stored in a dictionary (with @ronex_param_id@ as its keyword). By iterating through all values of @ronex_param_id@, we can retrieve the information about each General I/O module's product_id, product_name, ronex_id, path, and serial. Note that if @ronex_id@ (its type is string) has not been set to an alias name, its value is equal to the value of @serial@.
