@@ -1,7 +1,7 @@
 ## List of Tutorials
 
  - Getting and sending data [Python]() / [C++]()
- - Changing the configuration [[GUI|Dynamic-Reconfigure-GUI]] / [Python]() / [C++]()
+ - Changing the configuration [[GUI|Dynamic-Reconfigure-GUI]] / [[Python|Dynamic-Reconfigure-Python]] / [[C++|Dynamic-Reconfigure-Cpp]]
  - Working with a [[joint based robot|Joint-based-robot]]
  - Accessing the RoNeX data directly from a controller
  - Creating a package to interact with RoNeX
