@@ -308,3 +308,37 @@ void flash_LED( ros::NodeHandle& n, const std::string& topic )
 ```
 
 Here we flash the LED flight by varying the duty cycle (more specifically `pwm_on_time_0`). Note that `pwm_on_time_1` is for the second digital I/O channel, and it is NOT used.
+
+# Running the code
+
+Make sure that a roscore is up and running:
+
+```
+$ roscore
+```
+
+If you are using catkin, make sure you have sourced your workspace's setup.sh file after calling catkin_make but before trying to use your applications:
+
+```
+# In your catkin workspace
+$ source ./devel/setup.bash
+```
+
+Let's run it:
+
+```
+$ roslaunch sr_ronex_examples sr_ronex_flash_LED_with_PWM.launch
+```
+
+Note that all digital I/O channels are inputs by default. Therefore, in order to flash the LED light, we have to make sure that it is used as an output instead. The easiest way is to use [[GUI|Dynamic Reconfigure GUI]]
+
+```
+rosrun rqt_reconfigure rqt_reconfigure
+```
+
+Configuration parameters of a ronex module can also be set from a user-defined [[launchfile|Ronex params launchfile]].
+
+
+```
+rosrun rqt_reconfigure rqt_reconfigure
+```
