@@ -15,7 +15,7 @@ To be able to run this example, you'll need to setup an alias for your RoNeX. Th
 Then in another terminal, set your RoNeX to use the alias "test_ronex". In the following command, we use `1234` as the serial number - replace it with your own.
 
 ```
-rosparam set /ronex/mapping/1234 "my_ronex"
+rosparam set /ronex/mapping/1234 "test_ronex"
 ```
 
 ## Creating your urdf
