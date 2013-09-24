@@ -12,4 +12,4 @@
 
 5. Creating a package to interact with RoNeX
 
-6. [[Using-aliases-with-your-RoNeX|Using aliases with your RoNeX]]
+6. Using [[aliases|Using-aliases-with-your-RoNeX]] with your RoNeX 
