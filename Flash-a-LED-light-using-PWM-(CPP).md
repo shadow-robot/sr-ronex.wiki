@@ -266,3 +266,45 @@ Note that in the main function, the topic of messages that we will send to the L
     // For example "/ronex/general_io/1" + "/command/pwm/0".
     std::string topic = path + "/command/pwm/0"; 
 ```
+
+```c++
+/**
+ * Flash a LED light with PWM.
+ *
+ * @param n A ROS node handle.
+ * @param topic For example "/ronex/general_io/1/command/0".
+ */
+void flash_LED( ros::NodeHandle& n, const std::string& topic )
+{
+  ros::Publisher pub = n.advertise<sr_ronex_msgs::PWM>( topic, 1000 );
+  
+  short unsigned int pwm_period = 320;
+  // Start with a 100% duty cycle.
+  short unsigned int pwm_on_time_0 = pwm_period;
+  // The second output is not used.
+  short unsigned int pwm_on_time_1 = 0;
+  
+  ros::Rate loop_rate(100); 
+  while ( ros::ok() )
+  {   
+    // Flash the light...
+    pwm_on_time_0 -= 10;
+    if (pwm_on_time_0 == 0 || pwm_on_time_0 > pwm_period)
+      pwm_on_time_0 = pwm_period;
+    
+    sr_ronex_msgs::PWM msg;
+    msg.pwm_period    = pwm_period;
+    msg.pwm_on_time_0 = pwm_on_time_0;
+    msg.pwm_on_time_1 = pwm_on_time_1;
+    
+    // The publish() function sends the message. 
+    // The parameter is the message object.
+    pub.publish(msg);
+    
+    ros::spinOnce();
+    loop_rate.sleep();
+  }
+}
+```
+
+Here we flash the LED flight by varying the duty cycle (more specifically `pwm_on_time_0`). Note that `pwm_on_time_1` is for the second digital I/O channel, and it is NOT used.
