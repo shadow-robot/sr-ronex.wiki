@@ -299,3 +299,5 @@ Let's run it:
 ```
 $ roslaunch sr_ronex_examples sr_ronex_read_analog_data.cpp
 ```
+
+Now you should to able to see the analogue data on the console. 
