@@ -208,7 +208,7 @@ int main(int argc, char **argv)
   }
 ```
 
-First, we have to get the ronex id of the General I/O module that is connected to the light. Follow simply tutorial [[Parse Parameter Server (CPP)|Parse Parameter Server (CPP)]] to retrieve the ronex id. 
+First, we have to get the ronex id of the General I/O module that is connected to the potentiometer. Follow simply tutorial [[Parse Parameter Server (CPP)|Parse Parameter Server (CPP)]] to retrieve the ronex id. 
 
 Note that ronex id is defined as a string. Here we assume that an alias name has not been given to it. Simply input the ronex id as an integer on the command line.
 
@@ -254,7 +254,7 @@ Note that ronex id is defined as a string. Here we assume that an alias name has
 
 Once the ronex id is given (as an integer), it is converted back to string, and the attempt to find the General I/O module with that ronex id is made. If it fails, function `ronex::get_ronex_param_id` returns `-1`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the serial id) is set. 
 
-Note that in the main function, the topic of messages that we will send to the LED light in order to flash it is set by
+Note that in the main function, the topic of messages that we will receive (from the potentiometer) is set by
 
 ```c++
     // For example "/ronex/general_io/1" + "/state"
@@ -299,4 +299,3 @@ Let's run it:
 ```
 $ roslaunch sr_ronex_examples sr_ronex_read_analog_data.cpp
 ```
-
