@@ -14,7 +14,7 @@ $ cd src
 $ pwd
 ```
 
-Python file __sr_ronex_parse_parameter_server.cpp__ is located inside the __src__ directory.
+Python file __sr_ronex_flash_LED_with_PWM.cpp__ is located inside the __src__ directory.
 
 ```c++
 /*
