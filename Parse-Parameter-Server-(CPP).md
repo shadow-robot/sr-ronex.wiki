@@ -239,3 +239,36 @@ Note that if ronex_id (its type is string) has not been set to an alias name, it
 ```
 
 If a General I/O module is found, we retrieve the values of all parameters (i.e., product_id, product_name, ronex_id, path, and serial) related to that module, and output the data to console.
+
+# Running the code
+
+Make sure that a roscore is up and running:
+
+```
+$ roscore
+```
+
+If you are using catkin, make sure you have sourced your workspace's setup.sh file after calling catkin_make but before trying to use your applications:
+
+```
+# In your catkin workspace
+$ source ./devel/setup.bash
+```
+
+Let's run it:
+
+```
+$ roslaunch sr_ronex_examples sr_ronex_parse_parameter_server.launch
+```
+
+You will see something similar to:
+
+```
+[ INFO] [1380018712.243856548]: *** General I/O module 0 ***
+[ INFO] [1380018712.243969375]: product_id = 33554433
+[ INFO] [1380018712.244016969]: product_name = general_io
+[ INFO] [1380018712.244051559]: ronex_id = 2
+[ INFO] [1380018712.244087449]: path = /ronex/general_io/2
+[ INFO] [1380018712.244124994]: serial = 2
+```
+
