@@ -208,3 +208,63 @@ Note that in the main function, the topic of messages that we will send to the L
         topic = path + "/command/pwm/0"
 ```
 
+```python
+# Flash a LED light with PWM.
+def flashLED(topic):
+    pwm_period = 320
+    # Start with a 100% duty cycle.
+    pwm_on_time_0 = pwm_period
+    # The second output is not used.
+    pwm_on_time_1 = 0
+
+    pub = rospy.Publisher( topic, PWM )
+    while not rospy.is_shutdown():
+        # Flash the light...
+        pwm_on_time_0 -= 10
+        if pwm_on_time_0 < 0:
+            pwm_on_time_0 = pwm_period
+
+        # Set the PWM data.
+        pwm = PWM()
+        pwm.pwm_period    = pwm_period
+        pwm.pwm_on_time_0 = pwm_on_time_0
+        pwm.pwm_on_time_1 = pwm_on_time_1
+
+        pub.publish( pwm )
+        rospy.sleep( 0.01 )
+```
+
+Here we flash the LED light by varying the duty cycle (more specifically `pwm_on_time_0`). Note that `pwm_on_time_1` is for the second digital I/O channel, and it is NOT used.
+
+# Running the code
+
+Make sure that a roscore is up and running:
+
+```
+$ roscore
+```
+
+If you are using catkin, make sure you have sourced your workspace's setup.sh file after calling catkin_make but before trying to use your applications:
+
+```
+# In your catkin workspace
+$ source ./devel/setup.bash
+```
+
+Let's run it:
+
+```
+$ rosrun sr_ronex_examples sr_ronex_flash_LED_with_PWM.py
+```
+
+Note that all digital I/O channels are inputs by default. Therefore, in order to flash the LED light, we have to make sure that it is used as an output instead. The easiest way is to use [[GUI|Dynamic Reconfigure GUI]] and set `input_mode_0` to `false`.
+
+```
+$ rosrun rqt_reconfigure rqt_reconfigure
+```
+
+Configuration parameters of a ronex module can also be set from a user-defined [[launchfile|Ronex params launchfile]].
+
+Now you should be able to see the flashing light.
+
+
