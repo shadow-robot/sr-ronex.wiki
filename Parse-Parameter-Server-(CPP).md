@@ -205,7 +205,9 @@ Loop until at least one General I/O module has been properly loaded.
       // contains the id on which the module is stored on the parameter server.
 ```
 
-Note that this C++ version is more complicated than the Python version, because parameters are NOT stored in a dictionary as in Python. Consequently, we loop through all possible values of ronex_id, and check whether corresponding General I/O modules exist.
+This C++ version is more complicated than the Python version, because parameters are NOT stored in a dictionary as in Python.
+
+Index `ronex_parameter_id` starts from 0. When an empty string is given to `ronex::get_ronex_param_id` as the input argument, it returns the next available `ronex_parameter_id`. 
 
 Note that if ronex_id (its type is string) has not been set to an alias name, its value is equal to the value of serial. And serial is an integer that starts from 1.
 
