@@ -134,7 +134,7 @@ if __name__ == "__main__":
         rospy.loginfo("Failed to find the General I/O module with the given ronex_id %s.", ronex_id)
 ```
 
-First, we have to get the ronex id of the General I/O module that is connected to the light. Follow simply tutorial [[Parse Parameter Server (Python)|Parse Parameter Server (Python)]] to retrieve the ronex id.
+First, we have to get the ronex id of the General I/O module that is connected to the potentiometer. Follow simply tutorial [[Parse Parameter Server (Python)|Parse Parameter Server (Python)]] to retrieve the ronex id.
 
 Note that ronex id is defined as a string. Here we assume that an alias name has not been given to it. Simply input the ronex id as an integer on the command line, and it will be converted to a string.
 
