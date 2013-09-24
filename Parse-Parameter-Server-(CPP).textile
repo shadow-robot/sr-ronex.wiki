@@ -12,7 +12,7 @@ $ pwd
 
 Python file __sr_ronex_parse_parameter_server.cpp__ is located inside the __src__ directory.
 
-<pre><code>
+```c++
 /*
 * Copyright (c) 2013, Shadow Robot Company, All rights reserved.
 * 
@@ -177,7 +177,7 @@ int main(int argc, char **argv)
 }
 
 //-------------------------------------------------------------------------------
-</code></pre>
+```
 
 h2. The Code Explained
 
