@@ -187,6 +187,17 @@ Note that in the main function, the topic of messages that we will want to recei
     std::string topic = path + "/state";
 ```
 
+```python
+"""
+The callback function given to the subscribe() call.
+"""
+def generalIOState_callback(data):
+    # Note that the type of data.analogue is tuple.
+    analogue = data.analogue 
+    rospy.loginfo( "analogue = %s", analogue )
+```
+
+The received analogue data is simply outputted to console.
 
 # Running the code
 
