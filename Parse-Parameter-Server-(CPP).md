@@ -1,14 +1,14 @@
 The example demonstrates how to access the General I/O module(s) listed in the parameter server. For each General I/O module, the parameter server stores parameters such as its product_id, product_name, ronex_id, path, and serial. Note that we assume here that RoNeX consists of a Bridge (IN) module, and one or multiple General I/O module(s).
 
-h1. The code
+# The code
 
 Change directories to your __sr_ronex_examples__ package.
 
-<pre>
+```
 $ roscd sr_ronex_examples/
 $ cd src
 $ pwd
-</pre>
+```
 
 Python file __sr_ronex_parse_parameter_server.cpp__ is located inside the __src__ directory.
 
@@ -179,7 +179,7 @@ int main(int argc, char **argv)
 //-------------------------------------------------------------------------------
 ```
 
-h2. The Code Explained
+## The Code Explained
 
 ```c++
 ros::init(argc, argv, "sr_ronex_parse_parameter_server");
