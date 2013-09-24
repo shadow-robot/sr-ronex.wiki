@@ -213,7 +213,7 @@ int main(int argc, char **argv)
   }
 ```
 
-Before we flash the LED flight, we have to get the ronex id of the General I/O module that is connected to the light. Follow simply tutorial [[Parse Parameter Server (CPP)|Parse Parameter Server (CPP)]] to retrieve the ronex id. 
+Before we flash the LED light, we have to get the ronex id of the General I/O module that is connected to the light. Follow simply tutorial [[Parse Parameter Server (CPP)|Parse Parameter Server (CPP)]] to retrieve the ronex id. 
 
 Note that ronex id is defined as a string. Here we assume that an alias name has not been given to it. Simply input the ronex id as an integer on the command line.
 
@@ -307,7 +307,7 @@ void flash_LED( ros::NodeHandle& n, const std::string& topic )
 }
 ```
 
-Here we flash the LED flight by varying the duty cycle (more specifically `pwm_on_time_0`). Note that `pwm_on_time_1` is for the second digital I/O channel, and it is NOT used.
+Here we flash the LED light by varying the duty cycle (more specifically `pwm_on_time_0`). Note that `pwm_on_time_1` is for the second digital I/O channel, and it is NOT used.
 
 # Running the code
 
@@ -330,7 +330,7 @@ Let's run it:
 $ roslaunch sr_ronex_examples sr_ronex_flash_LED_with_PWM.launch
 ```
 
-Note that all digital I/O channels are inputs by default. Therefore, in order to flash the LED light, we have to make sure that it is used as an output instead. The easiest way is to use [[GUI|Dynamic Reconfigure GUI]]
+Note that all digital I/O channels are inputs by default. Therefore, in order to flash the LED light, we have to make sure that it is used as an output instead. The easiest way is to use [[GUI|Dynamic Reconfigure GUI]] and set `input_mode_0` to `false`.
 
 ```
 $ rosrun rqt_reconfigure rqt_reconfigure
@@ -338,7 +338,4 @@ $ rosrun rqt_reconfigure rqt_reconfigure
 
 Configuration parameters of a ronex module can also be set from a user-defined [[launchfile|Ronex params launchfile]].
 
-
-```
-$ rosrun rqt_reconfigure rqt_reconfigure
-```
+Now you should be able to see the flashing light. 
