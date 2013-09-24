@@ -131,3 +131,35 @@ Loop until at least one General I/O module has been properly loaded.
 ```
 
 Retrieve information about all loaded General I/O modules stored in a dictionary (with `ronex_param_id` as its keyword). By iterating through all values of `ronex_param_id`, we can retrieve the information about each General I/O module's product_id, product_name, ronex_id, path, and serial. Note that if `ronex_id` (its type is string) has not been set to an alias name, its value is equal to the value of `serial`.
+
+# Running the code
+
+Make sure that a roscore is up and running:
+
+```
+$ roscore
+```
+
+If you are using catkin, make sure you have sourced your workspace's setup.sh file after calling catkin_make but before trying to use your applications:
+
+```
+# In your catkin workspace
+$ source ./devel/setup.bash
+```
+
+Let's run it:
+
+```
+$ rosrun sr_ronex_examples sr_ronex_parse_parameter_server.py
+```
+
+You will see something similar to:
+
+```
+[INFO] [WallTime: 1380010917.786130] *** General I/O Module 0 ***
+[INFO] [WallTime: 1380010917.786482] product_id = 33554433
+[INFO] [WallTime: 1380010917.786716] product_name = general_io
+[INFO] [WallTime: 1380010917.786938] ronex_id = 2
+[INFO] [WallTime: 1380010917.787193] path = /ronex/general_io/2
+[INFO] [WallTime: 1380010917.787444] serial = 2
+```
