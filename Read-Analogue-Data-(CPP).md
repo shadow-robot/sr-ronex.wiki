@@ -175,4 +175,65 @@ int main(int argc, char **argv)
 //-------------------------------------------------------------------------------
 ```
 
+## The Code Explained
+
+```c++
+  // Get the path of the General I/O module with the given ronex id.
+  // Note that you may have to set the value of ronex_id,
+  // depending on which General I/O board the LED is connected to.
+  short unsigned int ronex_id; 
+  std::cout << "Please enter the ronex id: ";
+  std::cin >> ronex_id;
+  std::string path;
+  SrRonexFindGeneralIOModule findModule;
+  if ( findModule.get_path_( ronex_id, path ) )
+  {
+    /**
+     * The subscribe() call is how you tell ROS that you want to receive messages
+     * on a given topic. Messages are passed to a callback function. The second
+     * parameter to the subscribe() function is the size of the message queue.
+     **/
+    // For example "/ronex/general_io/1" + "/state"
+    std::string topic = path + "/state"; 
+    ros::Subscriber sub = n.subscribe( topic.c_str(), 
+                                       1000,
+                                       generalIOState_callback);
+    
+    /**
+     * ros::spin() will enter a loop, pumping callbacks.  With this version, all
+     * callbacks will be called from within this thread (the main one).  ros::spin()
+     * will exit when Ctrl-C is pressed, or the node is shutdown by the master.
+     **/
+    ros::spin();
+  }
+```
+
+First, we have to get the ronex id of the General I/O module that is connected to the light. Follow simply tutorial [[Parse Parameter Server (CPP)|Parse Parameter Server (CPP)]] to retrieve the ronex id. 
+
+Note that ronex id is defined as a string. Here we assume that an alias name has not been given to it. Simply input the ronex id as an integer on the command line.
+
+
+
+# Running the code
+
+Make sure that a roscore is up and running:
+
+```
+$ roscore
+```
+
+If you are using catkin, make sure you have sourced your workspace's setup.sh file after calling catkin_make but before trying to use your applications:
+
+```
+# In your catkin workspace
+$ source ./devel/setup.bash
+```
+
+Let's run it:
+
+```
+$ roslaunch sr_ronex_examples sr_ronex_read_analog_data.cpp
+```
+
+
 
