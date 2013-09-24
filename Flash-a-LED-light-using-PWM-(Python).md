@@ -198,7 +198,7 @@ class SrRonexFindGeneralIOModule(object):
                 return path
 ```
 
-The attempt to find the General I/O module with that ronex id is made. If it fails, method `get_path` returns `None`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the serial id) is set. 
+The attempt to find the General I/O module with that ronex id is made. If it fails, method `get_path` returns `None`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the ronex id) is set. 
 
 Note that in the main function, the topic of messages that we will send to the LED light in order to flash it is set by
 
@@ -266,4 +266,3 @@ $ rosrun rqt_reconfigure rqt_reconfigure
 Configuration parameters of a ronex module can also be set from a user-defined [[launchfile|Ronex params launchfile]].
 
 Now you should be able to see the flashing light.
-
