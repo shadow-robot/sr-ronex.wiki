@@ -213,6 +213,23 @@ First, we have to get the ronex id of the General I/O module that is connected t
 Note that ronex id is defined as a string. Here we assume that an alias name has not been given to it. Simply input the ronex id as an integer on the command line.
 
 
+```c++
+/**
+ * The callback function given to the subscribe() call.
+ *
+ * @param msg A const pointer to a message of type sr_ronex_msgs::GeneralIOState.
+ **/
+void generalIOState_callback(const sr_ronex_msgs::GeneralIOState::ConstPtr& msg)
+{
+  const std::vector<short unsigned int> &analogue = msg->analogue;
+  const size_t len = analogue.size();
+  for (size_t k = 0; k < len; k++)
+    ROS_INFO_STREAM( "analogue[" << k << "] = " << analogue[k] << "\n" );
+}
+```
+
+The received analogue data is simply outputted to console.
+
 
 # Running the code
 
@@ -234,6 +251,5 @@ Let's run it:
 ```
 $ roslaunch sr_ronex_examples sr_ronex_read_analog_data.cpp
 ```
-
 
 
