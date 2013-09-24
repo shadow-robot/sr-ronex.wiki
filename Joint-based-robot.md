@@ -6,17 +6,7 @@ You can find this example in the **sr_ronex_examples** package. The files used a
  - *config/joint_position_controller.yaml*: the parameter settings.
 
 ## Set an alias for your RoNeX
-To be able to run this example, you'll need to setup an alias for your RoNeX. This alias will be used as a unique identifier for your RoNeX instead of its serial number. For this, start a roscore in an opened terminal:
-
-```
- > roscore
-```
-
-Then in another terminal, set your RoNeX to use the alias "test_ronex". In the following command, we use `1234` as the serial number - replace it with your own.
-
-```
-rosparam set /ronex/mapping/1234 "test_ronex"
-```
+To be able to run this example, you'll need to setup an alias for your RoNeX module. To do this, simpley follow [[the instruction|Using-aliases-with-your-RoNeX]]
 
 ## Creating your urdf
 There are [extensive Tutorials](http://wiki.ros.org/urdf/Tutorials) on the ROS wiki, covering how to write a urdf. We'll assume you're familiar with urdf for this tutorial.
