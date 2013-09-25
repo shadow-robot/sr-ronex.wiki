@@ -2,7 +2,7 @@ In this tutorial, we will create a package called __my_first_package__ to intera
 
 # Creating a catkin Package
 
-Change directories to the __src__ directory (i.e., THE SOURCE SPACE) in your RoNeX workspace:
+Change directories to the __src__ folder (i.e., THE SOURCE SPACE) in your RoNeX workspace:
 
 ```
 $ cd ~/ShadowRobot/sr_ronex_ws
