@@ -32,7 +32,7 @@ Add `<run_depend>my_first_package</run_depend>` to __sr_ronex/package.xml__. Aft
 </package>
 ```
 
-Now use [[the __catkin_create_pkg__ script|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage]] to create a new package called __my_first_package__ which depends on std_msgs sr_ronex_msgs sr_ronex_utilities dynamic_reconfigure roscpp rospy:
+Now use [[the catkin_create_pkg script|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage]] to create a new package called __my_first_package__ which depends on std_msgs sr_ronex_msgs sr_ronex_utilities dynamic_reconfigure roscpp rospy:
 
 ```
 $ catkin_create_pkg my_first_package std_msgs sr_ronex_msgs sr_ronex_utilities dynamic_reconfigure roscpp rospy
