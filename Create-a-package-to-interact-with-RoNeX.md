@@ -16,7 +16,7 @@ $ git checkout -b feature9
 Switched to a new branch 'feature9'
 ```
 
-Now use the __catkin_create_pkg__ script to create a new package called __my_first_package__ which depends on std_msgs sr_ronex_msgs sr_ronex_utilities dynamic_reconfigure roscpp rospy:
+Now use the __catkin_create_pkg__ script to create a new package called __my_first_package__ which depends on std_msgs, sr_ronex_msgs, sr_ronex_utilities, dynamic_reconfigure, roscpp, and rospy.
 
 ```
 $ catkin_create_pkg my_first_package std_msgs sr_ronex_msgs sr_ronex_utilities dynamic_reconfigure roscpp rospy
