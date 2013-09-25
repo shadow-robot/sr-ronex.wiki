@@ -53,6 +53,8 @@ $ cd ~/my_first_ws/src/my_first_package
 $ cp ~/ShadowRobot/sr_ronex_ws/src/sr_ronex_examples/src/sr_ronex_flash_LED_with_PWM.cpp src/sr_ronex_flash_LED_with_PWM_2.cpp
 ```
 
+Note that the path to the RoNex workspace on our computer is `~/ShadowRobot/sr_ronex_ws`. 
+
 Edit the file (i.e., __sr_ronex_flash_LED_with_PWM_2.cpp__) and change the node name we give to `ros::init`.
 
 ```c++
