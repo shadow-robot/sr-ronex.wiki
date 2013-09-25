@@ -98,6 +98,8 @@ catkin_package(
 )
 ```
 
+## Customizing the CMakeLists.txt
+
 Add the following lines to the end of __CMakeLists.txt__.
 
 ```
