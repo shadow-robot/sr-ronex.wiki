@@ -1,4 +1,6 @@
-Suppose that you want to create a package called __my_first_package__ to interact with RoNeX.
+Suppose that you want to create a package called __my_first_package__ to interact with RoNeX. Make sure that you read [[this tutorial|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage]] first.
+
+# Creating a catkin Package
 
 Change directories to the __src__ directory (i.e., THE SOURCE SPACE) in your RoNeX workspace:
 
@@ -39,4 +41,6 @@ $ catkin_create_pkg my_first_package std_msgs sr_ronex_msgs sr_ronex_utilities d
 ```
 
 This will create a __my_first_package__ folder which contains a [[package.xml|http://wiki.ros.org/catkin/package.xml]] and a [[CMakeLists.txt|http://wiki.ros.org/catkin/CMakeLists.txt]], which have been partially filled out with the information you gave catkin_create_pkg.
+
+# Customizing Your Package
 
