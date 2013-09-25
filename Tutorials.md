@@ -10,6 +10,6 @@
 
 4. Accessing the RoNeX data directly from a controller
 
-5. Creating a package to interact with RoNeX
+5. [[Creating a package|Create-a-package-to-interact-with-RoNeX]] to interact with RoNeX
 
 6. Using [[aliases|Using-aliases-with-your-RoNeX]] with your RoNeX 
