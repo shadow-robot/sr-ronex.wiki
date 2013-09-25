@@ -55,7 +55,7 @@ Let's say that a **position sensor** is plugged into the **analogue pin 6** of y
   </transmission>
 ```
 
-The first line loads the transmission and gives it the name *my_ronex_transmission*. As you can see, this transmission is acting on the joint *head_swivel* (which has been defined previously in the URDF). The **mapping** line is then mapping one given RoNeX (using it's unique id), to the *position* property of our joint. We're specifying which analogue pin to use (6 in this example), and also scaling the input to a better range by using a scale and offset.
+The first line loads the transmission and gives it the name *my_ronex_transmission*. As you can see, this transmission is acting on the joint *head_swivel* (which has been defined previously in the URDF). The **mapping** line is then mapping one given RoNeX module (using it's RoNeX id), to the *position* property of our joint. We're specifying which analogue pin to use (6 in this example), and also scaling the input to a better range by using a scale and offset.
 
 Let's now assume that you've also got a **servo**. It is plugged into the **PWM module 1 - pin 0** using **digital pin 0** as the direction pin. We now want to control the joint in position. We can refine the previous transmission to add this servo.
 
