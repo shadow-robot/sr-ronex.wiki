@@ -44,3 +44,17 @@ This will create a __my_first_package__ folder which contains a [[package.xml|ht
 
 # Customizing Your Package
 
+## Customizing the package.xml
+
+Specify additional locations of header files. Make sure that folder __include__ is listed before other locations (e.g., `${catkin_INCLUDE_DIRS}`).
+
+```
+include_directories(include)
+include_directories(${catkin_INCLUDE_DIRS})
+```
+
+or simply
+
+```
+include_directories(include ${catkin_INCLUDE_DIRS})
+```
