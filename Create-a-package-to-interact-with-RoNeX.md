@@ -76,7 +76,7 @@ uint16 pwm_on_time_1   # on time for 2nd output of the PWM module
 
 ## Customizing the package.xml
 
-Specify additional locations of header files. Make sure that folder __include__ is listed before other locations (e.g., `${catkin_INCLUDE_DIRS}`).
+Specify additional locations of header files. Make sure that the __include__ folder is listed before other locations (e.g., `${catkin_INCLUDE_DIRS}`).
 
 ```
 include_directories(include)
@@ -131,7 +131,7 @@ $ cd ~/ShadowRobot/sr_ronex_ws/src/my_first_package/
 $ mkdir launch/
 ```
 
-Create launch file __sr_ronex_flash_LED_with_PWM_2.launch__, and place it inside folder __launch__.
+Create launch file __sr_ronex_flash_LED_with_PWM_2.launch__, and place it inside the __launch__ folder.
 
 ```
 <launch>
