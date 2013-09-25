@@ -35,13 +35,6 @@ $ cd ~/ShadowRobot/sr_ronex_ws
 $ cd src
 ```
 
-To create a branch and switch to it at the same time, you can run the git checkout command with the -b switch:
-
-```
-$ git checkout -b feature9
-Switched to a new branch 'feature9'
-```
-
 Now use the __catkin_create_pkg__ script to create a new package called __my_first_package__ which depends on std_msgs, sr_ronex_msgs, sr_ronex_utilities, dynamic_reconfigure, roscpp, and rospy.
 
 ```
@@ -158,5 +151,3 @@ Now you can use __roslaunch__ to run the code.
 ```
 $ roslaunch my_first_package sr_ronex_flash_LED_with_PWM_2.launch
 ```
-
-If you are happy with everything, it is now time to git check in files inside `~/ShadowRobot/sr_ronex_ws/src/my_first_package/` and then merge the new git branch (i.e., branch __feature9__ we created earlier) with the original git branch.
