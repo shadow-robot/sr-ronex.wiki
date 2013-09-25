@@ -38,6 +38,5 @@ Now use [[the catkin_create_pkg script|http://wiki.ros.org/ROS/Tutorials/catkin/
 $ catkin_create_pkg my_first_package std_msgs sr_ronex_msgs sr_ronex_utilities dynamic_reconfigure roscpp rospy
 ```
 
-This will create a beginner_tutorials folder which contains a [[package.xml|http://wiki.ros.org/catkin/package.xml]] and a [[CMakeLists.txt|http://wiki.ros.org/catkin/CMakeLists.txt]], which have been partially filled out with the information you gave catkin_create_pkg.
-
+This will create a __my_first_package__ folder which contains a [[package.xml|http://wiki.ros.org/catkin/package.xml]] and a [[CMakeLists.txt|http://wiki.ros.org/catkin/CMakeLists.txt]], which have been partially filled out with the information you gave catkin_create_pkg.
 
