@@ -78,24 +78,10 @@ Follow [[this instruction|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPacka
 
 ## Customizing the CMakeLists.txt
 
-Specify additional locations of header files. Make sure that the __include__ folder is listed before other locations (e.g., `${catkin_INCLUDE_DIRS}`).
-
-```
-include_directories(include)
-include_directories(${catkin_INCLUDE_DIRS})
-```
-
-or simply
-
-```
-include_directories(include ${catkin_INCLUDE_DIRS})
-```
-
-Next, declare things to be passed to dependent projects. You must invoke catkin_package() before adding any targets (libraries and executables). The reason is because catkin_package() will change the location where the targets are built.
+Declare things to be passed to dependent projects. You must invoke catkin_package() before adding any targets (libraries and executables). The reason is because catkin_package() will change the location where the targets are built.
 
 ```
 catkin_package(
-  INCLUDE_DIRS include
   CATKIN_DEPENDS dynamic_reconfigure roscpp rospy sr_ronex_msgs sr_ronex_utilities std_msgs
 )
 ```
