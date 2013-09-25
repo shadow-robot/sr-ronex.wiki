@@ -91,7 +91,7 @@ catkin_package(
 Add the following lines to the end of __CMakeLists.txt__.
 
 ```
-add_executable(sr_ronex_flash_LED_with_PWM_2 ${PROJECT_SOURCE_DIR}/src/sr_ronex_flash_LED_with_PWM.cpp)
+add_executable(sr_ronex_flash_LED_with_PWM_2 ${PROJECT_SOURCE_DIR}/src/sr_ronex_flash_LED_with_PWM_2.cpp)
 add_dependencies(sr_ronex_flash_LED_with_PWM_2 sr_ronex_msgs_gencpp ${PROJECT_NAME}_gencfg)
 target_link_libraries(sr_ronex_flash_LED_with_PWM_2 ${catkin_LIBRARIES})
 ```
