@@ -1,4 +1,4 @@
-If you're working with a joint based robot, thanks to RoNeX, you can control your whole robot with just a few lines of xml (simply adding custom transmissions to the urdf robot model).
+If you're working with a joint based robot, thanks to RoNeX, you can control your whole robot with just a few lines of xml (simply adding custom transmissions to the URDF robot model).
 
 You can find this example in the **sr_ronex_examples** package. The files used are:
  - *model/ronex.urdf*: a description of the robot
@@ -8,8 +8,8 @@ You can find this example in the **sr_ronex_examples** package. The files used a
 ## Set an alias for your RoNeX module
 To be able to run this example, you'll need to setup an alias for your RoNeX module. To do this, simply follow [[the instruction|Using-aliases-with-your-RoNeX]].
 
-## Creating your urdf
-There are [extensive Tutorials](http://wiki.ros.org/urdf/Tutorials) on the ROS wiki, covering how to write a urdf. We'll assume you're familiar with urdf for this tutorial.
+## Creating your URDF
+There are [extensive Tutorials](http://wiki.ros.org/urdf/Tutorials) on the ROS wiki, covering how to write a URDF. We'll assume you're familiar with URDF for this tutorial.
 
 Let's use this very simple robot model as a base, with one continuous joint.
 
@@ -46,7 +46,7 @@ Let's use this very simple robot model as a base, with one continuous joint.
 </robot>
 ```
 
-Let's say that a **position sensor** is plugged into the **analogue pin 6** of your General I/O board. We want to map this position sensor to our robot's joint position. To do this, we use a **RonexTransmission**. Add the following after the ```</joint>``` in the previous urdf:
+Let's say that a **position sensor** is plugged into the **analogue pin 6** of your General I/O board. We want to map this position sensor to our robot's joint position. To do this, we use a **RonexTransmission**. Add the following after the ```</joint>``` in the previous URDF:
 
 ```xml
   <transmission type="sr_ronex_transmissions/RonexTransmission" name="my_ronex_transmission">
@@ -55,7 +55,7 @@ Let's say that a **position sensor** is plugged into the **analogue pin 6** of y
   </transmission>
 ```
 
-The first line loads the transmission and gives it the name *my_ronex_transmission*. As you can see, this transmission is acting on the joint *head_swivel* (which has been defined previously in the urdf). The **mapping** line is then mapping one given RoNeX (using it's unique id), to the *position* property of our joint. We're specifying which analogue pin to use (6 in this example), and also scaling the input to a better range by using a scale and offset.
+The first line loads the transmission and gives it the name *my_ronex_transmission*. As you can see, this transmission is acting on the joint *head_swivel* (which has been defined previously in the URDF). The **mapping** line is then mapping one given RoNeX (using it's unique id), to the *position* property of our joint. We're specifying which analogue pin to use (6 in this example), and also scaling the input to a better range by using a scale and offset.
 
 Let's now assume that you've also got a **servo**. It is plugged into the **PWM module 1 - pin 0** using **digital pin 0** as the direction pin. We now want to control the joint in position. We can refine the previous transmission to add this servo.
 
@@ -79,7 +79,7 @@ If you have an effort sensor (on analogue pin 7 for example), you could also map
   </transmission>
 ```
 
-As you can see each mapping line is optional so you can ajust the transmission to your available hardware.
+As you can see each mapping line is optional so you can adjust the transmission to your available hardware.
 
 ## Writing the launch file
 Now that you have a model of your robot which maps the different sensors and motors you have to your RoNeX's inputs, we want to load the robot model and start the driver. To do this you can use this simple launch file.
@@ -100,7 +100,7 @@ Now that you have a model of your robot which maps the different sensors and mot
 You can view your robot using [rviz](http://wiki.ros.org/rviz). If you add a *Robot Model* plugin and use */base_link* as the fixed frame you should see a D2R2 like robot. You can swivel the head around using your analogue "position" sensor.
 
 ## Adding Controllers
-Now that we can both read the position and control a servo, let's start some joint position controllers. To do this, we first need to make the joint *head_swivel* controlable. We'll use the RoNeX fake calibration controllers for that.
+Now that we can both read the position and control a servo, let's start some joint position controllers. To do this, we first need to make the joint *head_swivel* controllable. We'll use the RoNeX fake calibration controllers for that.
 
 ### Setting up the different controller settings
 If you create a *joint_position_controller.yaml* file you can define these simple parameters.
