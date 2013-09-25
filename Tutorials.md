@@ -6,7 +6,7 @@
 
 2. Changing the configuration ([[GUI|Dynamic-Reconfigure-GUI]] / [[Python|Dynamic-Reconfigure-Python]] / [[C++|Dynamic-Reconfigure-Cpp]])
 
-3. Working with a [[joint based robot|Joint-based-robot]]
+3. Working with a [[joint based robot|Controlling-joint-based-robots-with-RoNeX]]
 
 4. Accessing the RoNeX data directly from a controller
 
