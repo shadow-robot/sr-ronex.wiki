@@ -44,10 +44,22 @@ This will create a __my_first_package__ folder which contains a [[package.xml|ht
 
 # Writing the Source Code
 
-For this tutorial, we simply copy __sr_ronex_flash_LED_with_PWM.cpp__ from the __sr_ronex_examples__ package to the __src__ folder.
+For this tutorial, we simply copy __sr_ronex_flash_LED_with_PWM.cpp__ from the __sr_ronex_examples__ package to the __src__ folder, and rename it to __sr_ronex_flash_LED_with_PWM_2.cpp__.
 
 ```
-$ cp ../sr_ronex_examples/src/sr_ronex_flash_LED_with_PWM.cpp src/
+$ cp ../sr_ronex_examples/src/sr_ronex_flash_LED_with_PWM.cpp src/sr_ronex_flash_LED_with_PWM_2.cpp
+```
+
+Edit the file (i.e., __sr_ronex_flash_LED_with_PWM_2.cpp__) and change node name given to `ros::init`.
+
+```c++
+int main(int argc, char **argv)
+{
+  // Initialize ROS with a unique node name.
+  ros::init(argc, argv, "sr_ronex_flash_LED_with_PWM_2");
+  
+  // Create a handle to this process' node. 
+  ros::NodeHandle n;
 ```
 
 # Customizing Your Package
@@ -79,10 +91,9 @@ catkin_package(
 Add the following lines to the end of __CMakeLists.txt__.
 
 ```
-add_executable(sr_ronex_flash_LED_with_PWM ${PROJECT_SOURCE_DIR}/src/sr_ronex_flash_LED_with_PWM.cpp)
-add_dependencies(sr_ronex_flash_LED_with_PWM sr_ronex_msgs_gencpp ${PROJECT_NAME}_gencfg)
-target_link_libraries(sr_ronex_flash_LED_with_PWM ${catkin_LIBRARIES})
+add_executable(sr_ronex_flash_LED_with_PWM_2 ${PROJECT_SOURCE_DIR}/src/sr_ronex_flash_LED_with_PWM.cpp)
+add_dependencies(sr_ronex_flash_LED_with_PWM_2 sr_ronex_msgs_gencpp ${PROJECT_NAME}_gencfg)
+target_link_libraries(sr_ronex_flash_LED_with_PWM_2 ${catkin_LIBRARIES})
 ```
-
 
 
