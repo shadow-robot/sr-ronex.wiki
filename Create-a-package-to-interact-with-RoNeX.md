@@ -84,13 +84,14 @@ Of course, we have to tell the compiler where it can find the definition of `sr_
 #include "sr_ronex_msgs/PWM.h"
 ```
 
-You can find file __PWM.msg__ in the following folder.
+If you want to know about the message PWM, you can use __rosmsg show__.
 
 ```
-$ cat ~/ShadowRobot/sr_ronex_ws/src/sr_ronex_msgs/msg/PWM.msg 
-uint16 pwm_period      #PWM period is pwm_period / clock_speed
-uint16 pwm_on_time_0   # On time is pwm_on_time_0 / clock speed
-uint16 pwm_on_time_1   # on time for 2nd output of the PWM module
+$ rosmsg show sr_ronex_msgs/PWM
+uint16 pwm_period
+uint16 pwm_on_time_0
+uint16 pwm_on_time_1
+
 ```
 
 # Customizing Your Package
