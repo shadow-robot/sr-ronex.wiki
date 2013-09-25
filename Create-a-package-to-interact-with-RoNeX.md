@@ -1,4 +1,4 @@
-Suppose that you want to create a package called __my_first_package__ to interact with RoNeX. Make sure that you read [[this tutorial|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage]] first.
+In this tutorial, we will create a package called __my_first_package__ to interact with RoNeX. Make sure that you read [[this tutorial|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage]] first.
 
 # Creating a catkin Package
 
