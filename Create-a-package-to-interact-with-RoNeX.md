@@ -87,7 +87,7 @@ $ cd ~/ShadowRobot/sr_ronex_ws
 $ catkin_make
 ```
 
-Now use __rosrun__ to run the code.
+Now use __rosrun__ to run the code (after starting __roscore__ in another terminal).
 
 ```
 $ source devel/setup.bash
@@ -96,3 +96,24 @@ $ rosrun my_first_package sr_ronex_flash_LED_with_PWM_2
 
 Check [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)]] for more information about how to set the experiment etc.
 
+If you want to use __roslaunch__ instead of __rosrun__, create a launch file.
+
+```
+$ cd ~/ShadowRobot/sr_ronex_ws/
+$ cd src/my_first_package/
+$ mkdir launch/
+```
+
+Create launch file __sr_ronex_flash_LED_with_PWM_2.launch__, and place it inside folder __launch__.
+
+```
+<launch>
+  <node name="sr_ronex_flash_LED_with_PWM_2" pkg="my_first_package" type="sr_ronex_flash_LED_with_PWM_2" output="screen"/>
+</launch>
+```
+
+Now you can use __roslaunch__ to run the code.
+
+```
+$ roslaunch my_first_package sr_ronex_flash_LED_with_PWM_2.launch
+```
