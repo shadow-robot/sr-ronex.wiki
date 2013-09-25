@@ -16,24 +16,6 @@ $ git checkout -b feature9
 Switched to a new branch 'feature9'
 ```
 
-Add `<run_depend>my_first_package</run_depend>` to __sr_ronex/package.xml__. Afterwards, the xml file should looks like this.
-
-```xml
-  <!-- Dependencies needed after this package is compiled. -->
-  <run_depend>sr_ronex_launch</run_depend>
-  <run_depend>sr_ronex_transmissions</run_depend>
-  <run_depend>sr_ronex_msgs</run_depend>
-  <run_depend>sr_ronex_controllers</run_depend>
-  <run_depend>sr_ronex_drivers</run_depend>
-  <run_depend>sr_ronex_hardware_interface</run_depend>
-  <run_depend>sr_ronex_external_protocol</run_depend>
-  <run_depend>sr_ronex_examples</run_depend>
-  <run_depend>my_first_package</run_depend>
-
-  <!-- Dependencies needed only for running tests. -->
-</package>
-```
-
 Now use the __catkin_create_pkg__ script to create a new package called __my_first_package__ which depends on std_msgs sr_ronex_msgs sr_ronex_utilities dynamic_reconfigure roscpp rospy:
 
 ```
