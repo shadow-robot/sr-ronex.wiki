@@ -96,4 +96,21 @@ add_dependencies(sr_ronex_flash_LED_with_PWM_2 sr_ronex_msgs_gencpp ${PROJECT_NA
 target_link_libraries(sr_ronex_flash_LED_with_PWM_2 ${catkin_LIBRARIES})
 ```
 
+# Running the code
+
+Change directories to your RoNeX workspace, and compile the code.
+
+```
+$ cd ~/ShadowRobot/sr_ronex_ws
+$ catkin_make
+```
+
+Now use __rosrun__ to run the code.
+
+```
+$ source devel/setup.bash
+$ rosrun my_first_package sr_ronex_flash_LED_with_PWM_2
+```
+
+Check [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)] for more information about how to set the experiment etc.
 
