@@ -46,14 +46,12 @@ This will create a __my_first_package__ folder which contains a [[package.xml|ht
 
 # Writing the Source Code
 
-For this tutorial, we simply copy __sr_ronex_flash_LED_with_PWM.cpp__ from the __sr_ronex_examples__ package (inside the RoNeX workspace) to the __src__ folder, and rename it to __sr_ronex_flash_LED_with_PWM_2.cpp__.
+For this tutorial, we simply copy __sr_ronex_flash_LED_with_PWM.cpp__ from the __sr_ronex_examples__ package to the __src__ folder, and rename it to __sr_ronex_flash_LED_with_PWM_2.cpp__. You can find the source code in [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)]].
 
 ```
-$ cd ~/my_first_ws/src/my_first_package
-$ cp ~/ShadowRobot/sr_ronex_ws/src/sr_ronex_examples/src/sr_ronex_flash_LED_with_PWM.cpp src/sr_ronex_flash_LED_with_PWM_2.cpp
+$ ls ~/my_first_ws/src/my_first_package/src
+sr_ronex_flash_LED_with_PWM_2.cpp
 ```
-
-Note that the path to the RoNex workspace on our computer is `~/ShadowRobot/sr_ronex_ws`. 
 
 Edit the file (i.e., __sr_ronex_flash_LED_with_PWM_2.cpp__) and change the node name we give to `ros::init`.
 
