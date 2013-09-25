@@ -100,8 +100,7 @@ Check [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)]] for more informatio
 If you want to use __roslaunch__ instead of __rosrun__, create a launch file.
 
 ```
-$ cd ~/ShadowRobot/sr_ronex_ws/
-$ cd src/my_first_package/
+$ cd ~/ShadowRobot/sr_ronex_ws/src/my_first_package/
 $ mkdir launch/
 ```
 
