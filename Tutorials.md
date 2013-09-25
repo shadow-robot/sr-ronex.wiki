@@ -6,10 +6,11 @@
 
 2. Changing the configuration ([[GUI|Dynamic-Reconfigure-GUI]] / [[Python|Dynamic-Reconfigure-Python]] / [[C++|Dynamic-Reconfigure-Cpp]])
 
-3. Working with a [[joint based robot|Control-a-Joint-Based-Robot-with-RoNeX]]
+3. Using [[aliases|Using-aliases-with-your-RoNeX]] with your RoNeX 
 
-4. Accessing the RoNeX data directly from a controller
+4. Working with a [[joint based robot|Control-a-Joint-Based-Robot-with-RoNeX]]
 
-5. [[Creating a package|Create-a-package-to-interact-with-RoNeX]] to interact with RoNeX
+5. Accessing the RoNeX data directly from a controller
 
-6. Using [[aliases|Using-aliases-with-your-RoNeX]] with your RoNeX 
+6. [[Creating a package|Create-a-package-to-interact-with-RoNeX]] to interact with RoNeX
+
