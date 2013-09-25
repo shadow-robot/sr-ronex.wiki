@@ -93,6 +93,13 @@ uint16 pwm_on_time_1   # on time for 2nd output of the PWM module
 
 # Customizing Your Package
 
+```
+$ ls ~/my_first_ws/src/my_first_package
+CMakeLists.txt  include  package.xml  src
+```
+
+## Customizing the package.xml
+
 Follow [[this instruction|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage#Customizing_the_package.xml]] to customize the package.xml.
 
 ## Customizing the CMakeLists.txt
