@@ -117,3 +117,6 @@ Now you can use __roslaunch__ to run the code.
 ```
 $ roslaunch my_first_package sr_ronex_flash_LED_with_PWM_2.launch
 ```
+
+If you are happy with everything, it is now time to git check in files inside `~/ShadowRobot/sr_ronex_ws/src/my_first_package/` and then merge the new git branch with the original git branch.
+
