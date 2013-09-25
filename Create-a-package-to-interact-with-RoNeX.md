@@ -28,16 +28,10 @@ $ source devel/setup.bash
 
 # Creating a catkin Package
 
-```
-$ cd ShadowRobot/sr_ronex_ws/
-$ source devel/setup.bash
-```
-
-Change directories to the __src__ folder (i.e., THE SOURCE SPACE) in your RoNeX workspace:
+Change directories to the __src__ folder (i.e., THE SOURCE SPACE) in your workspace:
 
 ```
-$ cd ~/ShadowRobot/sr_ronex_ws
-$ cd src
+$ cd ~/my_first_ws/src
 ```
 
 Now use the __catkin_create_pkg__ script to create a new package called __my_first_package__ which depends on std_msgs, sr_ronex_msgs, sr_ronex_utilities, dynamic_reconfigure, roscpp, and rospy.
@@ -53,8 +47,8 @@ This will create a __my_first_package__ folder which contains a [[package.xml|ht
 For this tutorial, we simply copy __sr_ronex_flash_LED_with_PWM.cpp__ from the __sr_ronex_examples__ package to the __src__ folder, and rename it to __sr_ronex_flash_LED_with_PWM_2.cpp__.
 
 ```
-$ cd ~/ShadowRobot/sr_ronex_ws/src/my_first_package
-$ cp ../sr_ronex_examples/src/sr_ronex_flash_LED_with_PWM.cpp src/sr_ronex_flash_LED_with_PWM_2.cpp
+$ cd ~/my_first_ws/src/my_first_package
+$ cp ~/ShadowRobot/sr_ronex_ws/src/sr_ronex_examples/src/sr_ronex_flash_LED_with_PWM.cpp src/sr_ronex_flash_LED_with_PWM_2.cpp
 ```
 
 Edit the file (i.e., __sr_ronex_flash_LED_with_PWM_2.cpp__) and change the node name we give to `ros::init`.
@@ -89,8 +83,7 @@ Of course, we have to tell the compiler where it can find the definition of `sr_
 You can find file __PWM.msg__ in the following folder.
 
 ```
-$ cd ~/ShadowRobot/sr_ronex_ws/src/sr_ronex_msgs/msg
-$ cat PWM.msg 
+$ cat ~/ShadowRobot/sr_ronex_ws/src/sr_ronex_msgs/msg/PWM.msg 
 uint16 pwm_period      #PWM period is pwm_period / clock_speed
 uint16 pwm_on_time_0   # On time is pwm_on_time_0 / clock speed
 uint16 pwm_on_time_1   # on time for 2nd output of the PWM module
