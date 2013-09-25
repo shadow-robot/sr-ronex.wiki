@@ -82,7 +82,7 @@ Of course, we have to tell the compiler where it can find the definition of `sr_
 #include "sr_ronex_msgs/PWM.h"
 ```
 
-If you want to know about the message PWM, you can use __rosmsg show__.
+If you want to know more about `sr_ronex_msgs::PWM`, you can use __rosmsg show__.
 
 ```
 $ rosmsg show sr_ronex_msgs/PWM
