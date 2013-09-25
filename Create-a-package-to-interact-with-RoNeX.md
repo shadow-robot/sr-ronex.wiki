@@ -58,3 +58,14 @@ or simply
 ```
 include_directories(include ${catkin_INCLUDE_DIRS})
 ```
+
+Next, declare things to be passed to dependent projects. You must invoke catkin_package() before adding any targets (libraries and executables). The reason is because catkin_package() will change the location where the targets are built.
+
+```
+catkin_package(
+  INCLUDE_DIRS include
+  CATKIN_DEPENDS dynamic_reconfigure roscpp rospy sr_ronex_msgs sr_ronex_utilities std_msgs
+)
+```
+
+
