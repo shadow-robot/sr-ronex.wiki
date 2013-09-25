@@ -17,7 +17,7 @@ Let's create a catkin workspace:
 $ mkdir -p ~/my_first_ws/src
 $ cd ~/my_first_ws/src
 $ catkin_init_workspace
-Creating symlink "/home/liyi/my_first_ws/src/CMakeLists.txt" pointing to "/opt/ros/hydro/share/catkin/cmake/toplevel.cmake"
+Creating symlink "~/my_first_ws/src/CMakeLists.txt" pointing to "/opt/ros/hydro/share/catkin/cmake/toplevel.cmake"
 
 ```
 
