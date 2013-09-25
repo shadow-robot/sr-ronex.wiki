@@ -142,8 +142,7 @@ Check [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)]] for more informatio
 If you want to use __roslaunch__ instead of __rosrun__, create a launch file.
 
 ```
-$ cd ~/ShadowRobot/sr_ronex_ws/src/my_first_package/
-$ mkdir launch/
+$ mkdir ~/my_first_ws/src/my_first_package/launch/
 ```
 
 Create launch file __sr_ronex_flash_LED_with_PWM_2.launch__, and place it inside the __launch__ folder.
