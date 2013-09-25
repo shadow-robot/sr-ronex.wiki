@@ -28,6 +28,11 @@ $ source devel/setup.bash
 
 # Creating a catkin Package
 
+```
+$ cd ShadowRobot/sr_ronex_ws/
+$ source devel/setup.bash
+```
+
 Change directories to the __src__ folder (i.e., THE SOURCE SPACE) in your RoNeX workspace:
 
 ```
