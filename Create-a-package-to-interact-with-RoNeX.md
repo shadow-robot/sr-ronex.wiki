@@ -3,6 +3,12 @@ In this tutorial, we will create a package called __my_first_package__ (inside w
 1. [[Creating a workspace for catkin|http://wiki.ros.org/catkin/Tutorials/create_a_workspace]]
 2. [[Creating a catkin package|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage]]
 
+This tutorial assumes that you have installed catkin and sourced your environment.
+
+```
+$ source /opt/ros/hydro/setup.bash 
+```
+
 # Creating a catkin workspace
 
 Let's create a catkin workspace:
