@@ -45,6 +45,33 @@ int main(int argc, char **argv)
   ros::NodeHandle n;
 ```
 
+In __sr_ronex_flash_LED_with_PWM_2.cpp__, we use the advertise() function to tell ROS that we want to publish on a given topic name. Note that this version of advertise is a templated convenience function.
+
+```c++
+void flash_LED( ros::NodeHandle& n, const std::string& topic )
+{
+  ros::Publisher pub = n.advertise<sr_ronex_msgs::PWM>( topic, 1000 );
+
+  // .........
+}
+```
+
+Of course, we have to tell the compiler where it can find the definition of `sr_ronex_msgs::PWM`.
+
+```c++
+#include "sr_ronex_msgs/PWM.h"
+```
+
+You can find file __PWM.msg__ in the following folder.
+
+```
+$ cd ~/ShadowRobot/sr_ronex_ws/src/sr_ronex_msgs/msg
+$ cat PWM.msg 
+uint16 pwm_period      #PWM period is pwm_period / clock_speed
+uint16 pwm_on_time_0   # On time is pwm_on_time_0 / clock speed
+uint16 pwm_on_time_1   # on time for 2nd output of the PWM module
+```
+
 # Customizing Your Package
 
 ## Customizing the package.xml
