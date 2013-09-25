@@ -1,11 +1,30 @@
-In this tutorial, we will create a package called __my_first_package__ to interact with RoNeX. Make sure that you read the following tutorials first.
+In this tutorial, we will create a package called __my_first_package__ (inside workspace __my_first_ws__) to interact with RoNeX. Make sure that you read the following tutorials first.
 
 1. [[Creating a workspace for catkin|http://wiki.ros.org/catkin/Tutorials/create_a_workspace]]
 2. [[Creating a catkin package|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage]]
 
 # Creating a catkin workspace
 
+Let's create a catkin workspace:
 
+```
+$ mkdir -p ~/my_first_ws/src
+$ cd ~/my_first_ws/src
+$ catkin_init_workspace
+```
+
+Even though the workspace is empty (there are no packages in the 'src' folder, just a single CMakeLists.txt link) you can still "build" the workspace:
+
+```
+$ cd ~/my_first_ws/
+$ catkin_make
+```
+
+Before continuing source your new setup.*sh file:
+
+```
+$ source devel/setup.bash
+```
 
 # Creating a catkin Package
 
