@@ -15,7 +15,7 @@ Creating symlink "/home/liyi/my_first_ws/src/CMakeLists.txt" pointing to "/opt/r
 
 ```
 
-Even though the workspace is empty (there are no packages in the 'src' folder, just a single CMakeLists.txt link) you can still "build" the workspace:
+Even though the workspace is empty (there are no packages in the __src__ folder, just a single CMakeLists.txt link) you can still "build" the workspace:
 
 ```
 $ cd ~/my_first_ws/
