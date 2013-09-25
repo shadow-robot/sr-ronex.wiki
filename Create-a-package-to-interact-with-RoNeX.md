@@ -74,7 +74,9 @@ uint16 pwm_on_time_1   # on time for 2nd output of the PWM module
 
 # Customizing Your Package
 
-## Customizing the package.xml
+Follow [[this instruction|http://wiki.ros.org/ROS/Tutorials/catkin/CreatingPackage#Customizing_the_package.xml]] to customize the package.xml.
+
+## Customizing the CMakeLists.txt
 
 Specify additional locations of header files. Make sure that the __include__ folder is listed before other locations (e.g., `${catkin_INCLUDE_DIRS}`).
 
@@ -97,8 +99,6 @@ catkin_package(
   CATKIN_DEPENDS dynamic_reconfigure roscpp rospy sr_ronex_msgs sr_ronex_utilities std_msgs
 )
 ```
-
-## Customizing the CMakeLists.txt
 
 Add the following lines to the end of __CMakeLists.txt__.
 
