@@ -335,6 +335,14 @@ Note that all digital I/O channels are inputs by default. Therefore, in order to
 $ rosrun rqt_reconfigure rqt_reconfigure
 ```
 
-Configuration parameters of a ronex module can also be set from a user-defined [[launchfile|Ronex params launchfile]].
+Configuration parameters of a ronex module can also be set from a user-defined [[launchfile|Ronex params launchfile]]. For example, the following code turns on the output mode for the digital I/O pin number 0 on the General I/O module with ronex id 2.
 
-Now you should be able to see the flashing light. 
+```
+<launch>
+...
+<node pkg="dynamic_reconfigure" type="dynparam" name="dynparam_i2" args="set /ronex/general_io/2 input_mode_0 false" />
+...
+</launch>
+```
+
+Now you should be able to see the flashing light.
