@@ -112,5 +112,5 @@ $ source devel/setup.bash
 $ rosrun my_first_package sr_ronex_flash_LED_with_PWM_2
 ```
 
-Check [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)] for more information about how to set the experiment etc.
+Check [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)]] for more information about how to set the experiment etc.
 
