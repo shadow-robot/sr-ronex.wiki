@@ -143,7 +143,7 @@ $ source ~/my_first_ws/devel/setup.bash
 $ rosrun my_first_package sr_ronex_flash_LED_with_PWM_2
 ```
 
-Check [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)]] for more information about how to set the experiment etc.
+Check [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)]] for more information about how to set up the experiment etc.
 
 If you want to use __roslaunch__ instead of __rosrun__, create a launch file.
 
