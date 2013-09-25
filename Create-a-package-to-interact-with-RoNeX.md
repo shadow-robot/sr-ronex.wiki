@@ -1,6 +1,6 @@
 Suppose that you want to create a package called `my_first_package` to interact with RoNeX.
 
-Change directories to the __src__ directory in your RoNeX workspace:
+Change directories to the __src__ directory (i.e., THE SOURCE SPACE) in your RoNeX workspace:
 
 ```
 $ cd ~/ShadowRobot/sr_ronex_ws
