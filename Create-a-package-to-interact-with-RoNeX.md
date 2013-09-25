@@ -126,7 +126,6 @@ target_link_libraries(sr_ronex_flash_LED_with_PWM_2 ${catkin_LIBRARIES})
 Change directories to your RoNeX workspace, and compile the code.
 
 ```
-$ source ~/ShadowRobot/sr_ronex_ws/devel/setup.bash
 $ cd ~/my_first_ws
 $ catkin_make
 ```
