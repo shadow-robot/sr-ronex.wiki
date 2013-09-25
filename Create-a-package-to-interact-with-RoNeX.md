@@ -42,6 +42,14 @@ $ catkin_create_pkg my_first_package std_msgs sr_ronex_msgs sr_ronex_utilities d
 
 This will create a __my_first_package__ folder which contains a [[package.xml|http://wiki.ros.org/catkin/package.xml]] and a [[CMakeLists.txt|http://wiki.ros.org/catkin/CMakeLists.txt]], which have been partially filled out with the information you gave catkin_create_pkg.
 
+# Writing the Source Code
+
+For this tutorial, we simply copy __sr_ronex_flash_LED_with_PWM.cpp__ from the __sr_ronex_examples__ package to the __src__ folder.
+
+```
+$ cp ../sr_ronex_examples/src/sr_ronex_flash_LED_with_PWM.cpp src/
+```
+
 # Customizing Your Package
 
 ## Customizing the package.xml
@@ -67,5 +75,4 @@ catkin_package(
   CATKIN_DEPENDS dynamic_reconfigure roscpp rospy sr_ronex_msgs sr_ronex_utilities std_msgs
 )
 ```
-
 
