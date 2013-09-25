@@ -139,8 +139,7 @@ $ catkin_make
 Now use __rosrun__ to run the code (after starting __roscore__ in another terminal).
 
 ```
-$ cd ~/my_first_ws
-$ source devel/setup.bash
+$ source ~/my_first_ws/devel/setup.bash
 $ rosrun my_first_package sr_ronex_flash_LED_with_PWM_2
 ```
 
