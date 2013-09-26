@@ -201,3 +201,16 @@ void SrRoNeXSimpleController::update()
   }
 }
 ```
+
+Note that class SrRoNeXSimpleController inherits from class pr2_controller_interface::Controller.
+
+```c++
+namespace ronex
+{
+  class SrRoNeXSimpleController 
+    : public pr2_controller_interface::Controller
+  {
+  public:
+    SrRoNeXSimpleController();
+    virtual ~SrRoNeXSimpleController();
+```
