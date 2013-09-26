@@ -229,7 +229,7 @@ Now, run terminal in __sudo__ mode.
 $ sudo -s
 ```
 
-Launch the controller.
+Launch the controller (it was compiled to a library: __libsr_ronex_simple_controller.so__).
 
 ```
 # roslaunch sr_ronex_examples sr_ronex_simple_controller.launch
