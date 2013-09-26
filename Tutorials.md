@@ -10,7 +10,6 @@
 
 4. Working with a [[joint based robot|Control-a-Joint-Based-Robot-with-RoNeX]]
 
-5. Accessing the RoNeX data directly from a controller
+5. [[Accessing the RoNeX data directly from a controller|Accessing-the-RoNeX-data-directly-from-a controller]]
 
 6. [[Creating a package|Create-a-package-to-interact-with-RoNeX]] to interact with RoNeX
-
