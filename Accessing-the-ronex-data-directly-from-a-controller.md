@@ -169,7 +169,7 @@ void SrRoNeXSimpleController::stopping()
 
 # The Code Explained
 
-First we look for General I/O module "test_ronex".
+First, we look for General I/O module "test_ronex".
 
 ```c++
 bool SrRoNeXSimpleController::init(pr2_mechanism_model::RobotState* robot, ros::NodeHandle &n)
