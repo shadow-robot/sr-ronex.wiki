@@ -23,6 +23,29 @@ $ pwd
 C++ file __sr_ronex_simple_controller.cpp__ is located inside the src directory.
 
 ```c++
+/*
+ * Copyright (c) 2013, Shadow Robot Company, All rights reserved.
+ * 
+ * This library is free software; you can redistribute it and/or
+ * modify it under the terms of the GNU Lesser General Public
+ * License as published by the Free Software Foundation; either
+ * version 3.0 of the License, or (at your option) any later version.
+ * 
+ * This library is distributed in the hope that it will be useful,
+ * but WITHOUT ANY WARRANTY; without even the implied warranty of
+ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
+ * Lesser General Public License for more details.
+ * 
+ * You should have received a copy of the GNU Lesser General Public
+ * License along with this library.
+ */
+
+/**
+ * @file   sr_ronex_simple_controller.cpp
+ * @author Yi Li <yi@shadowrobot.com>
+ * @brief  Access RoNeX data directly from the controller.
+ **/
+
 #include "sr_ronex_examples/sr_ronex_simple_controller.hpp"
 #include "pluginlib/class_list_macros.h"
 
@@ -74,6 +97,37 @@ void SrRoNeXSimpleController::stopping()
   // Do nothing.
 } 
 
+}
+```
+
+# The Code Explained
+
+```c++
+bool SrRoNeXSimpleController::init(pr2_mechanism_model::RobotState* robot, ros::NodeHandle &n)
+{
+  assert (robot);
+  
+  std::string path("/ronex/general_io/test_ronex");
+  general_io_ = static_cast<ronex::GeneralIO*>( robot->model_->hw_->getCustomHW(path) );
+  if( general_io_ == NULL)
+  {
+    ROS_ERROR_STREAM("Could not find RoNeX module (i.e., test_ronex). The controller is not loaded.");
+    return false;
+  }
+  
+  return true;
+}
+```
+
+```c++
+void SrRoNeXSimpleController::update()
+{
+  double position = general_io_->state_.analogue_[0];
+  if (loop_count_++ % 100 == 0)
+  {
+    ROS_INFO_STREAM( "Position = " << position );
+    loop_count_ = 0;
+  }
 }
 ```
 
