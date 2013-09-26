@@ -229,6 +229,12 @@ Launch the controller.
 # roslaunch sr_ronex_examples sr_ronex_simple_controller.launch
 ```
 
+Note that if you are using __eth0__ instead __eth1__, please update the following line in the launch file.
+
+```
+ <arg name="ethercat_port" default="$(optenv ETHERCAT_PORT eth1)" />
+```
+
 Now you should to able to see the analogue data on the console.
 
 ```
