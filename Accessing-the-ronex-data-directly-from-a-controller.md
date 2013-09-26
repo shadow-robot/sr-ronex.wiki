@@ -214,3 +214,28 @@ namespace ronex
     SrRoNeXSimpleController();
     virtual ~SrRoNeXSimpleController();
 ```
+
+# Running the code
+
+Run terminal in sudo mode.
+
+```
+$ sudo -s
+```
+
+Launch the controller.
+
+```
+# roslaunch sr_ronex_examples sr_ronex_simple_controller.launch
+```
+
+Now you should to able to see the analogue data on the console.
+
+```
+[ INFO] [1380207765.910351751]: Position = 4095
+[ INFO] [1380207765.911347629]: Position = 4095
+[ INFO] [1380207765.912353727]: Position = 4095
+[ INFO] [1380207765.913331810]: Position = 4095
+[ INFO] [1380207765.914350895]: Position = 4095
+[ INFO] [1380207765.915329345]: Position = 4095
+```
