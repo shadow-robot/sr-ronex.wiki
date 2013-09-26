@@ -217,7 +217,13 @@ namespace ronex
 
 # Running the code
 
-Run terminal in sudo mode.
+First, if you are using __eth0__ instead __eth1__, please update the following line in the launch file.
+
+```
+ <arg name="ethercat_port" default="$(optenv ETHERCAT_PORT eth1)" />
+```
+
+Now, run terminal in __sudo__ mode.
 
 ```
 $ sudo -s
@@ -227,12 +233,6 @@ Launch the controller.
 
 ```
 # roslaunch sr_ronex_examples sr_ronex_simple_controller.launch
-```
-
-Note that if you are using __eth0__ instead __eth1__, please update the following line in the launch file.
-
-```
- <arg name="ethercat_port" default="$(optenv ETHERCAT_PORT eth1)" />
 ```
 
 Now you should to able to see the analogue data on the console.
