@@ -4,7 +4,7 @@ As input, we use here a potentiometer (a three-terminal resistor with a sliding 
 
 Files belonging to this tutorial can be found in the **sr_ronex_examples** package.
 
- - *model/simple_robot.urdf*: a description of the robot
+ - *model/simple_robot.urdf*: a description of the robot.
  - *launch/sr_ronex_simple_controller.launch*: a launch file to start the drivers, the controller, and a few utils.
  - *config/data_access_controller.yaml*: the parameter settings.
  - *controller_plugins.xml*: the plugin settings.
