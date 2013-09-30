@@ -13,3 +13,5 @@
 5. [[Accessing the RoNeX data directly from a controller|Accessing-the-RoNeX-data-directly-from-a controller]]
 
 6. [[Creating a package|Create-a-package-to-interact-with-RoNeX]] to interact with RoNeX
+
+7. [[Running the RoNeX driver without being superuser|RoNeX-driver-without_sudo]]
