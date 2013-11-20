@@ -2,7 +2,13 @@ The example demonstrates how to access the General I/O module(s) listed in the p
 
 # The code 
 
-Change directories to your __sr_ronex_examples__ package.
+If you followed the standard installation process (deb package through apt-get install) the python code will be found by doing:
+
+```
+$ cd /opt/ros/hydro/lib/sr_ronex_examples
+```
+
+If you installed the package from source, change directories to your __sr_ronex_examples__ package.
 
 ```
 $ roscd sr_ronex_examples/
