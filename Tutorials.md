@@ -5,6 +5,7 @@
   3. Read data from analogue input device(s) ([[C++|Read-Analogue-Data-(CPP)]] / [[Python|Read-Analogue-Data-(Python)]])
 
 2. Changing the configuration ([[GUI|Dynamic-Reconfigure-GUI]] / [[Python|Dynamic-Reconfigure-Python]] / [[C++|Dynamic-Reconfigure-Cpp]])
+
   The I/O state and the PWM period can be changed from here. By default I/O are set as inputs.
 
 3. Using [[aliases|Using-aliases-with-your-RoNeX]] with your RoNeX 
