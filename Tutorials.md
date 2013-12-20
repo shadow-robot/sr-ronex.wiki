@@ -6,7 +6,7 @@
 
 2. Changing the configuration ([[GUI|Dynamic-Reconfigure-GUI]] / [[Python|Dynamic-Reconfigure-Python]] / [[C++|Dynamic-Reconfigure-Cpp]])
 
-       The I/O state and the PWM period can be changed from here. By default I/O are configured as inputs.
+       The I/O state, PWM period and PWM clock divider can be changed from here. By default I/O are           configured as inputs.
 
 3. Using [[aliases|Using-aliases-with-your-RoNeX]] with your RoNeX 
 
