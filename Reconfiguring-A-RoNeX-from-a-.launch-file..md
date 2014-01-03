@@ -1,0 +1,3 @@
+The easiest way to configure a RoNeX is from a launch file. This will allow you to set io channels as inputs/outputs as well as set any other relevant parameters, such as pwm clock speed, clock divider etc.
+
+...
