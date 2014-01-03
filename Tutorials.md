@@ -1,6 +1,6 @@
 1. Receiving / sending data
  
-  1. Flash a LED light using PWM (i.e., digital output) ([[C++|Flash-a-LED-light-using-PWM-(CPP)]] / [[Python|Flash-a-LED-light-using-PWM-(Python)]])
+  1. Flash an LED light using PWM (i.e., digital output) ([[C++|Flash-an-LED-light-using-PWM-(CPP)]] / [[Python|Flash-a-LED-light-using-PWM-(Python)]])
   2. Read data from analogue input device(s) ([[C++|Read-Analogue-Data-(CPP)]] / [[Python|Read-Analogue-Data-(Python)]])
   3. Access the General I/O module(s) listed in the parameter server ([[C++|Parse-Parameter-Server-(CPP)]] / [[Python|Parse-Parameter-Server-(Python)]])
 
