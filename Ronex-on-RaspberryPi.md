@@ -40,6 +40,8 @@ then edit
 arm_freq=800
 ```
 
+All these changes require a reboot to take effect.
+
 
 ### Install ROS and the necessary packages for Ronex
 
