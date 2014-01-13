@@ -1,5 +1,5 @@
 ### References
-The main install procedure has been take from:
+The main install procedure has been taken from:
 
 [Setting up Hydro on RaspberryPi](http://wiki.ros.org/ROSberryPi/Setting%20up%20Hydro%20on%20RaspberryPi)
 
