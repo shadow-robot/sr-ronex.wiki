@@ -20,7 +20,7 @@ On a 256 MB RAM board, we will need to maximise the available RAM and increase t
 ```
 sudo nano /boot/config.txt
 
-then edit
+then add or edit:
 gpu_mem=16
 ```
 
