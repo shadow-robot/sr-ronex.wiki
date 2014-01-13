@@ -70,13 +70,13 @@ $ cd setuptools-1.1.6
 $ sudo python setup.py install
 ```
 
-- Install stdeb:
+* Install stdeb:
 
 ```
 $ sudo apt-get install python-stdeb
 ```
 
-Install dependencies
+* Install dependencies
 
 ```
 $ sudo pip install rosdep
@@ -87,13 +87,13 @@ $ pypi-install rospkg
 $ sudo apt-get install python-rosdep python-rosinstall-generator build-essential
 ```
 
-Now continue from the Hyrdo install from source page. This downloads all the packages, and takes a couple hours.
+* Now continue from the Hydro install from source page. This downloads all the packages, and takes a couple hours.
 
 ```
 $ mkdir ~/ros_catkin_ws
 $ cd ~/ros_catkin_ws
-$ rosinstall_generator ros_comm --rosdistro hydro --deps --wet-only > hydro-ros_comm-wet.rosinstall
-$ wstool init -j8 src hydro-ros_comm-wet.rosinstall
+$ rosinstall_generator ros_comm sr_ronex --rosdistro hydro --deps --wet-only > hydro-sr_ronex-wet.rosinstall
+$ wstool init -j8 src hydro-sr_ronex-wet.rosinstall
 $ sudo rosdep init
 $ rosdep update
 $ rosdep install  --from-paths src --ignore-src --rosdistro hydro -y --os=debian:wheezy
@@ -124,9 +124,21 @@ $
 $ rosdep install  --from-paths src --ignore-src --rosdistro hydro -y --os=debian:wheezy
 ```
 
-That worked! Now it's time to try building it:
+That worked! Now check that the ethercat_hardware package is at least in the version 1.8.6:
 
 ```
+$ cd ~/ros_catkin_ws/src
+$ wstool info ethercat_hardware
+
+If it's not (i.e it is in 1.8.5-0) then do:
+$ wstool set ethercat_hardware -v release/hydro/ethercat_hardware/1.8.6-0
+$ wstool up ethercat_hardware
+```
+
+* Now it's time to try building it:
+
+```
+$ cd ~/ros_catkin_ws
 $ ./src/catkin/bin/catkin_make_isolated --install
 ```
 
@@ -135,6 +147,7 @@ Success!!!!
 Make sure you reference the newly created install:
 
 ```
+$ cd ~
 $ echo "source ~/ros_catkin_ws/install_isolated/setup.bash" >> .bashrc
 $ source .bashrc
 ```
