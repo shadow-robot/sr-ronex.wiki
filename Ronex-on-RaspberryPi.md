@@ -137,6 +137,15 @@ $ wstool set ethercat_hardware -v release/hydro/ethercat_hardware/1.8.6-0
 $ wstool up ethercat_hardware
 ```
 
+* For a Raspberry Pi it is recommended to reduce the realtime loop frequency from the default 1 KHz to 250 Hz. An easy way to do it is to download and apply this patch:
+
+```
+$ cd ~/Downloads
+$ wget -O reduced_loop_freq.patch "https://doc-0o-2c-docs.googleusercontent.com/docs/securesc/ha0ro937gcuc7l7deffksulhg5h7mbp1/9lnv6nmdd4evkvbbkf1ltgt35dhackgh/1389636000000/00764167951976606724/*/0B7wJhvk4Ba2NLVhJSGw3ZUF5M0E?h=16653014193614665626&e=download"
+$ cd ~/ros_catkin_ws/src/pr2_ethercat
+$ patch -p1 < ~/Downloads/reduced_loop_freq.patch
+```
+
 * Now it's time to try building it:
 
 ```
