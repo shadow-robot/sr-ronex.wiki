@@ -1,3 +1,6 @@
+## Using pre-built image
+
+## Building step by step
 ### References
 The main install procedure has been taken from:
 
