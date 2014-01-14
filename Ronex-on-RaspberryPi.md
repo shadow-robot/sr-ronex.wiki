@@ -1,5 +1,11 @@
 ## Using pre-built image
 
+You can download a pre-built and ready to use image, that can be copied to a 16GB (or bigger) SD card.
+
+```
+
+```
+
 ## Building step by step
 ### References
 The main install procedure has been taken from:
