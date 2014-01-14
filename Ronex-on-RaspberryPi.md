@@ -32,7 +32,7 @@ On a 256 MB RAM board, we will need to maximise the available RAM and increase t
 * Reduce GPU memory size to allow more ram:
 
 ```
-sudo nano /boot/config.txt
+$ sudo nano /boot/config.txt
 
 then add or edit:
 gpu_mem=16
@@ -41,14 +41,14 @@ gpu_mem=16
 * Change the size of the swap space in /etc/dphys-swapfile to 500MB (for compilation at least. It could be set back to 100 MB afterwards)
 
 ```
-sudo nano /etc/dphys-swapfile
+$ sudo nano /etc/dphys-swapfile
 ```
 
 
 * It is also possible to overclock the arm processor:
 
 ```
-sudo nano /boot/config.txt
+$ sudo nano /boot/config.txt
 
 then edit
 arm_freq=800
