@@ -2,8 +2,13 @@
 
 You can download a pre-built and ready to use image, that can be copied to a 16GB (or bigger) SD card.
 
+The following commands show a way to do it. sdx should be replaced with the name that your system assigns to the SD card.
+
 ```
-sasda
+$ cd ~/Downloads
+$ wget -O rPi_ronex.gz ""
+$ gunzip rPi_ronex.gz
+$ sudo dd if=~/Downloads/rPi_ronex of=/dev/sdx bs=1M
 ```
 
 ## Building step by step
