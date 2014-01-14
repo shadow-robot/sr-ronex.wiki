@@ -14,6 +14,8 @@ $ sudo dd if=~/Downloads/rPi_ronex of=/dev/sdx bs=1M
 ```
 
 ## Building step by step
+If you don't want to use the pre-built image, you can install raspbian on your SD card, and install the necessary software for Ronex by following this step by step procedure.
+
 ### References
 The main install procedure has been taken from:
 
