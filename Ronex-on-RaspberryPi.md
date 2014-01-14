@@ -13,6 +13,13 @@ $ gunzip rPi_ronex.gz
 $ sudo dd if=~/Downloads/rPi_ronex of=/dev/sdx bs=1M
 ```
 
+### User and password
+This image has the default user and password for NOOBS install procedure:
+
+```
+user: pi
+pwd: raspberry
+```
 ## Building step by step
 If you don't want to use the pre-built image, you can install raspbian on your SD card, and install the necessary software for Ronex by following this step by step procedure.
 
