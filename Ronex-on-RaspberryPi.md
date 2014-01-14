@@ -3,7 +3,7 @@
 You can download a pre-built and ready to use image, that can be copied to a 16GB (or bigger) SD card.
 
 ```
-
+sasda
 ```
 
 ## Building step by step
