@@ -9,7 +9,7 @@ Files belonging to this tutorial can be found in the **sr_ronex_examples** packa
  - *config/data_access_controller.yaml*: the parameter settings.
  - *controller_plugins.xml*: the plugin settings.
 
-For a detailed desription of how these files are use, please read this tutorial: [[Control a Joint Based Robot with RoNeX|Control-a-Joint-Based-Robot-with-RoNeX]].
+For a detailed desription of how these files are used, please read this tutorial: [[Control a Joint Based Robot with RoNeX|Control-a-Joint-Based-Robot-with-RoNeX]].
 
 # The code
 
