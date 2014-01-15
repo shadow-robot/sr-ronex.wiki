@@ -4,6 +4,7 @@ Note that General I/O (GIO) module consists of one GIO Node board and one GIO P
 
 For this example, we assume that the LED light is connected to the first digital I/O channel (i.e., the light is connected to the GIO Node board).
 
+
 # The code
 
 Change directories to your __sr_ronex_examples__ package.

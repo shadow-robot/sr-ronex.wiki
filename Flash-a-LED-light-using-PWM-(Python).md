@@ -257,6 +257,8 @@ If you are using catkin, make sure you have sourced your workspace's setup.sh fi
 $ source ./devel/setup.bash
 ```
 
+Then run the driver (see [Launch driver](Home#launching-the-ronex-driver) ).
+
 Let's run it:
 
 ```
