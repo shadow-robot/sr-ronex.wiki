@@ -17,19 +17,17 @@ This is the **easiest and recommended way** to install the RoNeX drivers. To ins
  > sudo apt-get install ros-hydro-sr-ronex
 ```
 
-The folder where ROS hydro is installed should be "sourced". The most productive way to do this is to add the source command in the bashrc file. This way it will be "sourced" each time a new terminal window is opened. To do that type in a terminal window :
+The folder where ROS hydro is installed should be "sourced" in each terminal window. If hydro is the only ROS version on the computer this can be done automatically. To achieve this :
 
 ```
-sudo gedit ~/.bashrc
+ > sudo echo "source /opt/ros/hydro/setup.bash" >> ~/.bashrc
 ```
 
-in the editor that opens, go the last line and add :
+Open a new terminal window before continuing. If hydro is installed alongside other versions of ROS then in each new terminal window this must be typed:
 
 ```
-source /opt/ros/hydro/setup.bash
+ > source /opt/ros/hydro/setup.bash
 ```
-
-Save the file and close the editor. Open a new terminal window before continuing.
 
 ### Installing the drivers for ROS Groovy
 Due to some changes to the pr2 code base that were integrated in ROS Hydro only, if you want to use RoNeX with ROS Groovy, you'll have to install it from sources. This is a more time consuming approach. If you need to go down this route, please follow [[these instructions|Groovy Install]].
