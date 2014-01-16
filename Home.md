@@ -23,7 +23,7 @@ The folder where ROS hydro is installed should be "sourced" in each terminal win
  > sudo echo "source /opt/ros/hydro/setup.bash" >> ~/.bashrc
 ```
 
-A new terminal window must be opened before continuing. If hydro is installed alongside other versions of ROS, then the automatic sourcing described above cannot be used. Instead in each new terminal window this must be typed:
+A new terminal window must be opened before continuing. If hydro is installed alongside other versions of ROS, then the automatic sourcing described above cannot be used. Instead, in each new terminal window this must be typed:
 
 ```
  > source /opt/ros/hydro/setup.bash
