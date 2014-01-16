@@ -13,15 +13,15 @@ The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recomme
 ### Installing the drivers for ROS Hydro
 This is the **easiest and recommended way** to install the RoNeX drivers. To install the drivers and their dependencies, simply run:
 
-`> sudo apt-get install ros-hydro-sr-ronex`
+```> sudo apt-get install ros-hydro-sr-ronex```
 
 The folder where ROS hydro is installed should be "sourced". The most productive way to do this is to add the source command in the bashrc file. This way it will be "sourced" each time a new terminal window is opened. To do that type in a terminal window :
 
-`sudo gedit ~/.bashrc`
+```sudo gedit ~/.bashrc```
 
 in the editor that opens, go the last line and add :
 
-`source /opt/ros/hydro/setup.bash`
+```source /opt/ros/hydro/setup.bash```
 
 Save the file and close the editor. Open a new terminal window before continuing.
 
@@ -32,12 +32,12 @@ Due to some changes to the pr2 code base that were integrated in ROS Hydro only,
 ## Launching the RoNeX driver
 To start the driver, you'll need elevated permissions. Run:
 
-`> sudo -s
- > roslaunch sr_ronex_launch sr_ronex.launch`
+```> sudo -s
+ > roslaunch sr_ronex_launch sr_ronex.launch```
 
 By default the driver is looking for the RoNeX on **eth0**. If you want to start it another interface, you can prefix the launch command with the correct ethercat port:
 
-`> ETHERCAT_PORT=eth1 roslaunch sr_ronex_launch sr_ronex.launch`
+```> ETHERCAT_PORT=eth1 roslaunch sr_ronex_launch sr_ronex.launch```
 
 <a name="overview"/>
 ## Overview of the system
