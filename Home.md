@@ -1,14 +1,14 @@
 This wiki contains documentation about your RoNeX. If you can't find the information you are looking for, [please let us know](https://github.com/shadow-robot/sr-ronex/issues?state=open "RoNeX Issues")!
 
 ##### Table of Contents
- - [Setting up your environment](#setup)
+ - [Setting up your computer](#setup)
  - [Launching the RoNeX driver](#launch)
  - [Overview of the system](#overview)
  - [Working with the RoNeX](#working)
 
 <a name="setup"/>
-## Setting up your environment
-The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recommend installing ROS Hydro on Ubuntu Linux using the instructions here: http://wiki.ros.org/hydro/Installation/Ubuntu "Installing ROS Hydro".
+## Setting up your computer
+The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recommend that you use a computer with Ubuntu LTS 12.04 ("Precise" or "Pangolin") installed on it. You will need less than 1GB of additional disk space for all of the ROS components. Follow the  instructions here: ["Installing ROS Hydro"](http://wiki.ros.org/hydro/Installation/Ubuntu) to install ROS Hydro on Ubuntu - we recommend the "ros-hydro-desktop-full" package.
 
 ### Installing the drivers for ROS Hydro
 This is the **easiest and recommended way** to install the RoNeX drivers. To install the drivers and their dependencies, simply run:
@@ -17,7 +17,7 @@ This is the **easiest and recommended way** to install the RoNeX drivers. To ins
  > sudo apt-get install ros-hydro-sr-ronex
 ```
 
-Using ROS is made much easier by setting up the terminal window. If hydro is the only ROS version on the computer this can be done automatically. To achieve this:
+Using ROS is made much easier by setting up the terminal window and its environment. If hydro is the only ROS version on the computer then you should do:
 
 ```
  > sudo echo "source /opt/ros/hydro/setup.bash" >> ~/.bashrc
@@ -25,7 +25,7 @@ Using ROS is made much easier by setting up the terminal window. If hydro is the
 
 Now each new terminal window will have the ROS Hydro environment setup automatically.
 
-If hydro is installed alongside other versions of ROS, then the automatic sourcing described above cannot be used. Instead, in each new terminal window you must type:
+If you need to have multiple versions of ROS installed, then using this method would force everyone to use Hydro! If you don't want to do that, then in each new terminal window you should type:
 
 ```
  > source /opt/ros/hydro/setup.bash
