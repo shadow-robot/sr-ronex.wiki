@@ -8,7 +8,7 @@ This wiki contains documentation about your RoNeX. If you can't find the informa
 
 <a name="setup"/>
 ## Setting up your environment
-The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recommend installing the [ROS Hydro](http://wiki.ros.org/hydro/Installation/Ubuntu "Installing ROS Hydro") on Ubuntu Linux.
+The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recommend installing [ROS Hydro] on Ubuntu Linux using the instructions here: (http://wiki.ros.org/hydro/Installation/Ubuntu "Installing ROS Hydro").
 
 ### Installing the drivers for ROS Hydro
 This is the **easiest and recommended way** to install the RoNeX drivers. To install the drivers and their dependencies, simply run:
@@ -17,13 +17,15 @@ This is the **easiest and recommended way** to install the RoNeX drivers. To ins
  > sudo apt-get install ros-hydro-sr-ronex
 ```
 
-The folder where ROS hydro is installed should be "sourced" in each terminal window. If hydro is the only ROS version on the computer this can be done automatically. To achieve this :
+Using ROS is made much easier by setting up the terminal window. If hydro is the only ROS version on the computer this can be done automatically. To achieve this:
 
 ```
  > sudo echo "source /opt/ros/hydro/setup.bash" >> ~/.bashrc
 ```
 
-A new terminal window must be opened before continuing. If hydro is installed alongside other versions of ROS, then the automatic sourcing described above cannot be used. Instead, in each new terminal window this must be typed:
+Now each new terminal window will have the ROS Hydro environment setup automatically.
+
+If hydro is installed alongside other versions of ROS, then the automatic sourcing described above cannot be used. Instead, in each new terminal window you must type:
 
 ```
  > source /opt/ros/hydro/setup.bash
