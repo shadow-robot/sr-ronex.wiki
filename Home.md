@@ -8,7 +8,7 @@ This wiki contains documentation about your RoNeX. If you can't find the informa
 
 <a name="setup"/>
 ## Setting up your environment
-The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recommend installing [ROS Hydro] on Ubuntu Linux using the instructions here: (http://wiki.ros.org/hydro/Installation/Ubuntu "Installing ROS Hydro").
+The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recommend installing ROS Hydro on Ubuntu Linux using the instructions here: http://wiki.ros.org/hydro/Installation/Ubuntu "Installing ROS Hydro".
 
 ### Installing the drivers for ROS Hydro
 This is the **easiest and recommended way** to install the RoNeX drivers. To install the drivers and their dependencies, simply run:
