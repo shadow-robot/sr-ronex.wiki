@@ -38,7 +38,7 @@ Soem appears to be the best starting point mainly due to its availability in Win
 
 ### Design
 
-It is assumed that Soem will be used as basis. Soem is able to find connected devices that use EtherCAT and read/write data packets. Further details can be found [here](http://soem.berlios.de/). Additional functionality that needs to be implemented.
+It is assumed that Soem will be used as basis. Soem is able to find connected devices that use EtherCAT and read/write data packets. It supports blocking and non-blocking I/O. In the former case no multi-threading is required. Further details can be found [here](http://soem.berlios.de/). Additional functionality that needs to be implemented.
 
 **Basic Ronex wrapper for soem in C**
 
@@ -60,8 +60,22 @@ These functions and data structures can be implemented in a single dynamic linke
 
 **Use the Basic Ronex wrapper in Matlab**
 
-A series of [MEX files](http://www.mathworks.co.uk/help/matlab/create-mex-files.html) will be needed. A MEX file allows a function implemented in C/C++ to be called from Matlab command line as if it was an integral Matlab function. There are [alternative ways](http://www.mathworks.co.uk/help/matlab/using-c-shared-library-functions-in-matlab-.html) that are far less straightforward or popular with customers. MEX files are build from C source that follows the MEX API. The free MS Visual Studio Express with an appropriate SDK will do fine as a compiler but a (non-free) Matlab installation is also needed. A tutorial should be provided for  using ronex from the command line and as an extra feature a Simulink block. There is 30-day trial version available that can be used to make a first term version. A long term solution could be to cooperate with a university that has a MATLAB license for future upgrades and bug fixes.
+The user friendly way is [MEX files](http://www.mathworks.co.uk/help/matlab/create-mex-files.html). A MEX file allows a function implemented in C/C++ to be called from Matlab command line as if it was an integral Matlab function. A DLL can be loaded directrly in MATLAB as described [here](http://www.mathworks.co.uk/help/matlab/using-c-shared-library-functions-in-matlab-.html). That obviously easier to implement but less user-friendly for customers. MEX files are build from C source that follows the MEX API. The free MS Visual Studio Express with an appropriate SDK will do fine as a compiler but a (non-free) Matlab installation is also needed. A tutorial should be provided for using ronex from the MATLAB command line and as an extra feature a Simulink block. There is 30-day trial version available that can be used to make a first term version. A long term solution could be to cooperate with a university that has a MATLAB license for future upgrades and bug fixes. To summarize :
+
+MEX - files
+
+- More development time required
+- Matlab installation required
+- Easy for the user
+
+Directly load DLL 
+- Less Development required
+- No Matlab installation required
+- Less user-friendly
 
 **Use the Basic Ronex wrapper in Labview**
 
 Labview has its own API for creating "drivers", software that communicates to specific hardware. A free Windows application is [available](http://sine.ni.com/nips/cds/view/p/lang/en/nid/211922) that helps in and guides through the generation of such drivers. That is the obvious starting point. A tutorial should be provided for including ronex blocks in a Labview control diagram.
+
+**Use the Basic Ronex wrapper from C++ or Python**
+A customer may use the Ronex wrapper to develop a custom C++ or Python application in either Windows or Linux independently from any other framework like ROS. All that is needed for C++ is a header file with the function declaration and (Doxygen) comments with intended use of these functions. In windows this can include code for dynamically loading a binary DLL. In Linux linking is needed during building. Documentation for these things is abundant in the Internet. Using the Ronex wrapper through Python is similar to dynamically loading a DLL in MATLAB. Instructions are [here](http://docs.python.org/2/library/ctypes.html#module-ctypes).
