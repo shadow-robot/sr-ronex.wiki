@@ -42,20 +42,24 @@ It is assumed that Soem will be used as basis. Soem is able to find connected de
 
 **Basic Ronex wrapper for soem in C**
 
+Required Features
 1. "Ronexes" Data structure with a list of connected ronex modules, their serial numbers and types
 2. Init function that will (re)scan for connected ronexes and (re)initialize the "Ronexes" data structure
-3. Report function that will list the connected ronex modules to the user
-4. "Configuration" Data structure mapping ronex modules (and I/O maybe) to user defined names
-5. Configure function(s) that will initialize the "Configuration" by user supplied info or a disk file
-6. Read and Write functions for individual I/O or ranges
+3. Read and Write functions for individual I/O or ranges of I/O
+4. Report function that will list the connected ronex modules to the user
 
-These functions and data structures may be implemented in a single dynamic linked library file (dll file in windows, so file in Linux). This file will be linked with the binaries produced by compiling soem.
+Useful Features
+5. Constant scanning for Ethercat devices to support hot plugging and unplugging
+6. "Configuration" Data structure mapping ronex modules (and I/O maybe) to user defined names
+7. Configure function(s) that will initialize the "Configuration" by user supplied info or a disk file
+8. Save function to save a user supplied "Configuration"
+
+These functions and data structures can be implemented in a single dynamic linked library file (dll file in windows, so file in Linux). This file will be linked with the binaries produced by compiling soem.
 
 **Use the Basic Ronex wrapper in Matlab**
 
-A [MEX file](http://www.mathworks.co.uk/help/matlab/create-mex-files.html) will be needed. This allows a function implemented in C/C++ to be called from Matlab command line as if it was an integral Matlab function. There are [alternative ways](http://www.mathworks.co.uk/help/matlab/using-c-shared-library-functions-in-matlab-.html) that are far less straightforward or popular with customers. MEX files are build from C source that follows the MEX API. The free MS Visual Studio Express with an appropriate SDK will do fine as a compiler but a non-free Matlab installation is also needed.
+A series of [MEX files](http://www.mathworks.co.uk/help/matlab/create-mex-files.html) will be needed. A MEX file allows a function implemented in C/C++ to be called from Matlab command line as if it was an integral Matlab function. There are [alternative ways](http://www.mathworks.co.uk/help/matlab/using-c-shared-library-functions-in-matlab-.html) that are far less straightforward or popular with customers. MEX files are build from C source that follows the MEX API. The free MS Visual Studio Express with an appropriate SDK will do fine as a compiler but a (non-free) Matlab installation is also needed. A tutorial should be provided for  using ronex from the command line and as an extra feature a Simulink block. There is 30-day trial version available that can be used to make a first term version. A long term solution could be to cooperate with a university that has a MATLAB license for future upgrades and bug fixes.
 
 **Use the Basic Ronex wrapper in Labview**
 
-
-
+Labview has its own API for creating "drivers", software that communicates to specific hardware. A free Windows application is [available](http://sine.ni.com/nips/cds/view/p/lang/en/nid/211922) that helps in and guides through the generation of such drivers. That is the obvious starting point. A tutorial should be provided for including ronex blocks in a Labview control diagram.
