@@ -43,12 +43,14 @@ It is assumed that Soem will be used as basis. Soem is able to find connected de
 **Basic Ronex wrapper for soem in C**
 
 Required Features
+
 1. "Ronexes" Data structure with a list of connected ronex modules, their serial numbers and types
 2. Init function that will (re)scan for connected ronexes and (re)initialize the "Ronexes" data structure
 3. Read and Write functions for individual I/O or ranges of I/O
 4. Report function that will list the connected ronex modules to the user
 
 Useful Features
+
 5. Constant scanning for Ethercat devices to support hot plugging and unplugging
 6. "Configuration" Data structure mapping ronex modules (and I/O maybe) to user defined names
 7. Configure function(s) that will initialize the "Configuration" by user supplied info or a disk file
