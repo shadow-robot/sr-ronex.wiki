@@ -89,7 +89,9 @@ In the callback function the analogue data is retrieved from the message, and a 
     pwm.pwm_on_time_1 = 0
     pub.publish(pwm)   
 ```
-Here a message of format PWM is created, and filled with the required fields. The PWM value is calculated as follows：
+Here a message of format PWM is created, and filled with the required fields. 
+
+<!-- The PWM value is calculated as follows：
 
 ```
 Potentiometer rotational range = 0 - 300°
@@ -111,7 +113,7 @@ Output frequency = 3.2MHz/64000 = 50 Hz
 
 In a 64000 period, 2.5% duty cycle = 64000 * 0.025 = 1600.
 In a 64000 period, 12.5% duty cycle = 64000 * 0.025 = 8000.
-```
+``` -->
 # Running the Code
 
 You can copy this straight into a new ROS package, be sure to make it executable using chmod +x if you want to run it using rosrun.
