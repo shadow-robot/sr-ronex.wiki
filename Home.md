@@ -68,4 +68,4 @@ Please go to the [[Tutorials|Tutorials]] wiki page for examples on how to intera
 <a name="ronextmatlab"/>
 ## RoNex + Matlab
 
-Please go to the [[RoNeX + Matlab|RoNeX + Matlab]] wiki page for examples on how to integrate Matlab with the RoNeX.
+Please go to the [[RoNeX plus Matlab|RoNeX plus Matlab]] wiki page for examples on how to integrate Matlab with the RoNeX.
