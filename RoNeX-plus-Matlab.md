@@ -14,7 +14,7 @@ RoNeX is not supported on Windows.
 
 ### Getting Started
 
-Inside the package, there is one pdf file (ros-io-package-getting-started-guide.pdf). Simply follow the instructions in it to install the MATLAB ROS I/O package.
+Inside the package, there is one pdf file (*ros-io-package-getting-started-guide.pdf*). Simply follow the instructions in it to install the MATLAB ROS I/O package.
 
 In the pdf file, there is one example that explains the basic instructions for creating publishers and subscribers inside MATLAB. Here, we explain how to publish data outside MATLAB and receive it inside MATLAB. 
 
