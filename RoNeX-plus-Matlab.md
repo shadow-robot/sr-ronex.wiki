@@ -1,4 +1,4 @@
-MATLAB now supports direct integration with ROS! Of course one of the first things we did was test this with RoNeX, and happily, it worked great. In this section, we detail how to use RoNeX with MATLAB.
+MATLAB now supports direct integration with [ROS](http://wiki.ros.org/hydro)! Of course one of the first things we did was test this with RoNeX, and happily, it worked great. In this section, we detail how to use RoNeX with MATLAB.
 
 If you don’t already have it, ROS support for MATLAB can be downloaded [here](http://www.mathworks.co.uk/hardware-support/robot-operating-system.html):
 
