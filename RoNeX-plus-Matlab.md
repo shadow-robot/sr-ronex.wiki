@@ -38,16 +38,21 @@ In the following MATLAB code example, we create a ROS node inside MATLAB and the
 % Create a new node and connect it to the master.
 % Type help rosmatlab.node in MATLAB to get more info about it.
 node = rosmatlab.node('my_data_listener_node','http://localhost:11311');
+
 % Add a subscriber to a topic named my_data to the node to receive message of type std_msgs/Int16MultiArray.
 subscriber = rosmatlab.subscriber('/my_data','std_msgs/Int16MultiArray',100,node);
+
 % Set my_function to execute when a valid message is published.
 subscriber.setOnNewMessageListeners({@my_function});
+
 %% Keep the node alive for a while.
 for i = 1:10000
     pause(0.1)
 end
+
 %% Remove the subscriber from the node.
 node.removeSubscriber(subscriber);
+
 %% Clean up workspace.
 clear;
 ```
