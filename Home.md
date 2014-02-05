@@ -5,6 +5,7 @@ This wiki contains documentation about your RoNeX. If you can't find the informa
  - [Launching the RoNeX driver](#launch)
  - [Overview of the system](#overview)
  - [Working with the RoNeX](#working)
+ - [RoNeX + MATLAB](#ronextmatlab)
 
 <a name="setup"/>
 ## Setting up your computer
