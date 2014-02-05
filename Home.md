@@ -64,3 +64,8 @@ By default the driver is looking for the RoNeX on **eth0**. If you want to start
 ## Working with the RoNeX
 
 Please go to the [[Tutorials|Tutorials]] wiki page for examples on how to interact with the RoNeX.
+
+<a name="ronextmatlab"/>
+## RoNex + Matlab
+
+Please go to the [[RoNeX + Matlab|RoNeX + Matlab]] wiki page for examples on how to integrate Matlab with the RoNeX.
