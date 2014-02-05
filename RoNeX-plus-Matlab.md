@@ -8,7 +8,7 @@ http://www.mathworks.co.uk/hardware-support/robot-operating-system.html
 
 ## Requirements
 
-Before you start, make sure that you have MATLAB R2013a or R2013b running on a 64-bit Linux, (ideally Ubuntu, since that is the recommended for ROS). 
+Before you start, make sure that you have MATLAB __R2013a__ or __R2013b__ running on a __64-bit__ Linux, (ideally __Ubuntu__, since that is the recommended for ROS). 
 
 RoNeX is not supported on Windows.
 
