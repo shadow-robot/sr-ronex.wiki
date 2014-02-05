@@ -31,7 +31,7 @@ ROS_HOSTNAME affects the network address of a node, and it is the key environmen
 
 Make sure that you have installed MATLAB, ROS Hydro, RoNeX software on the Linux computer, and the RoNeX hardware is connected to the computer. 
 
-In the following MATLAB code example, we create a ROS node inside MATLAB and then connect it to an existing ROS master (outside MATLAB). The ROS node inside MATLAB will act as the subscriber, whereas the RoNeX software will act as the publisher. Note that the topic name is “my_data” and the message type is “std_msgs/Int16MultiArray” in this example.
+In the following MATLAB code example, we create a ROS node inside MATLAB and then connect it to an existing ROS master (outside MATLAB). The ROS node inside MATLAB will act as the subscriber, whereas the RoNeX software will act as the publisher. Note that the topic name is _my_data_ and the message type is [_std_msgs/Int16MultiArray_](http://docs.ros.org/api/std_msgs/html/msg/Int16MultiArray.html) in this example.
 
 ```
 %% Create a Subscriber.
@@ -57,7 +57,7 @@ node.removeSubscriber(subscriber);
 clear;
 ```
 
-Once an message is sent by the RoNeX software and then received by the ROS node inside MATLAB, we extract the integers stored inside the array data, and output it to the drive. Note that the layout info inside message is not processed here.
+Once an message is sent by the RoNeX software and then received by the ROS node inside MATLAB, we extract the integers stored inside the array _data_, and output it to the drive. Note that the layout info inside message is not processed here.
 
 ```
 function my_function(message)
