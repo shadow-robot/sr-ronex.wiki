@@ -6,13 +6,13 @@ If you don’t already have it, ROS support for MATLAB can be downloaded here:
 http://www.mathworks.co.uk/hardware-support/robot-operating-system.html
 ```
 
-## Requirements
+### Requirements
 
 Before you start, make sure that you have MATLAB __R2013a__ or __R2013b__ running on a __64-bit__ Linux, (ideally __Ubuntu__, since that is the recommended for ROS). 
 
 RoNeX is not supported on Windows.
 
-## Getting Started
+### Getting Started
 
 Inside the package, there is one pdf file (ros-io-package-getting-started-guide.pdf). Simply follow the instructions in it to install the MATLAB ROS I/O package.
 
@@ -27,7 +27,7 @@ $ export ROS_MASTER_URI=http://localhost:11311
 
 ROS_HOSTNAME affects the network address of a node, and it is the key environment variable for this example. The ROS_MASTER_URI is an important environment variable that tells a node where the master is. However, great care should be taken when using localhost in ROS_MASTER_URI, as that can lead to unintended behaviors with remotely launched nodes.
 
-## Example Setup
+### Example Setup
 
 Make sure that you have installed MATLAB, ROS Hydro, RoNeX software on the Linux computer, and the RoNeX hardware is connected to the computer. 
 
