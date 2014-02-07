@@ -17,3 +17,5 @@
 6. [[Creating a package|Create-a-package-to-interact-with-RoNeX]] to interact with RoNeX
 
 7. [[Running the RoNeX driver without being superuser|Ronex-driver-without-sudo]]
+
+8. [[Youtube: Interfacing Video Code|Youtube-interfacing-code]]
