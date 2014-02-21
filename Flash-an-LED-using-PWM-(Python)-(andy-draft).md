@@ -16,9 +16,7 @@ Python file __sr_ronex_flash_LED_with_PWM.py__ is located inside the __src__ dir
 ```python
 #!/usr/bin/env python
 
-import roslib; roslib.load_manifest('sr_ronex_examples')
 import rospy
-from time import sleep
 from sr_ronex_msgs.msg import PWM
 
 #--------------------------------------------------------------------------------
@@ -58,12 +56,11 @@ if __name__ == "__main__":
 Now lets have a look at the code:
 
 ```python
-import roslib; roslib.load_manifest('sr_ronex_examples')
 import rospy
 from time import sleep
 from sr_ronex_msgs.msg import PWM
 ```
-First we load the package manifest and import appropriate modules and messages, including sleep for pauses between flashes and the PWM message format we're going to publish.
+First we load import appropriate modules and messages, including rospy to make us a ros node and get access to the topics, sleep function etc and the PWM message format we're going to publish.
 
 ```python
 if __name__ == "__main__":
