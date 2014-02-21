@@ -1,4 +1,4 @@
-RoNeX is an industrial strength fieldbus for robots, that allows you to connect laptops, workstations or server farms directly to your hardware, in real time. To find out more, head over to the [[RoNeX Homepage|http://www.shadowrobot.com/products/ronex]]
+RoNeX is an industrial strength fieldbus for robots, that allows you to connect laptops, workstations or server farms directly to your hardware, in real time. To find out more, head over to the [[RoNeX Homepage|http://www.shadowrobot.com/products/ronex]].
 
 This wiki contains RoNeX documentation. Please click on one of the links below to get started. If you can't find the information you are looking for, [please let us know](https://github.com/shadow-robot/sr-ronex/issues?state=open "RoNeX Issues")!
 
