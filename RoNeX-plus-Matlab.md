@@ -1,4 +1,4 @@
-MATLAB now supports direct integration with [ROS](http://wiki.ros.org/hydro)! Of course one of the first things we did was test this with RoNeX, and happily, it worked great. In this section, we detail how to use RoNeX with MATLAB.
+MATLAB now supports direct integration with [ROS](http://wiki.ros.org/hydro)! Of course one of the first things we did was test this with RoNeX, and happily, it worked great. In this section, we detail how to use RoNeX with MATLAB (__R2013a__ or __R2013b__).
 
 If you don’t already have it, ROS support for MATLAB can be downloaded [here](http://www.mathworks.co.uk/hardware-support/robot-operating-system.html):
 
@@ -8,9 +8,7 @@ http://www.mathworks.co.uk/hardware-support/robot-operating-system.html
 
 ### Requirements
 
-Before you start, make sure that you have MATLAB __R2013a__ or __R2013b__ running on a __64-bit__ Linux, (ideally [__Ubuntu__](http://www.ubuntu.com), since that is the recommended for ROS). 
-
-RoNeX is not supported on Windows.
+In this example, we are running Matlab and all ROS nodes (including RoNeX nodes) on a single machine. Since RoNeX is not supported on Windows, the example was executed on a __64-bit__ Linux (we used [__Ubuntu__](http://www.ubuntu.com)) machine. However, it is possible to run Matlab on a Windows machine, whereas RoNeX stays on a Linux machine, and let them communicate with each other over network.
 
 ### Getting Started
 

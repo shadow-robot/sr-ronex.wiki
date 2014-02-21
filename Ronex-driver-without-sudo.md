@@ -12,3 +12,4 @@ To use the nice prefix (used in the launchfile) we need:
 sudo setcap cap_sys_nice=eip /usr/bin/nice
 ```
 
+Note: Executing the above commands in a terminal window once will set file capabilities until you next update the pr2_ethercat package, after which you will need to set them again.
