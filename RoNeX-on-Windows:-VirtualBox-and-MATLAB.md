@@ -1,0 +1,41 @@
+ * Install Virtualbox
+ * Download our RoNeX image
+ * Install MATLAB + ROS toolbox
+ * Set both your internet connection network device and Ethercat connection ronex device to bridged adapter mode.
+ * Set ROS hostname and master uri according to the ip set by the virtual machine.
+ * Run RoNeX drivers
+ * Connect potentiometer to Analogue channel 0.
+ * Execute MATLAB code below to receive RoNeX data.
+
+
+
+```matlab
+%% Create a Subscriber.
+% Create a new node and connect it to the master.
+% Type help rosmatlab.node in MATLAB to get more info about it.
+%node = rosmatlab.node('my_data_listener_node','http://localhost:11311');
+node = rosmatlab.node('my_data_listener_node','http://192.168.0.59:11311');
+% Add a subscriber to a topic named my_data to the node to receive message of type std_msgs/Int16MultiArray.
+subscriber = rosmatlab.subscriber('/ronex/general_io/12/state','sr_ronex_msgs/GeneralIOState',10,node);
+% Set my_function to execute when a valid message is published.
+subscriber.setOnNewMessageListeners({@my_function});
+%% Keep the node alive for a while.
+for i = 1:10000
+    pause(0.1)
+end
+
+%% Remove the subscriber from the node.
+node.removeSubscriber(subscriber);
+
+%% Clean up workspace.
+clear;
+```
+
+
+```matlab
+function my_function(message)
+mydata = message.getAnalogue();
+disp (mydata(1));
+end
+```
+
