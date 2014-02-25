@@ -1,4 +1,4 @@
-This tutorial shows how to interact with RoNeX from MATLAB with minimal prior knowledge of Linux and ROS. RoNeX drivers run on Ubuntu within a VirtualBox virtual machine (A pre-configured VM image is available for download) so a native Linux install is not required.
+This tutorial shows how to interact with RoNeX from MATLAB with minimal prior knowledge of Linux and ROS. RoNeX drivers run on Ubuntu within a VirtualBox virtual machine (A pre-configured VM image is available for download) so a native Linux install is not required. We use the MATLAB ROS support package under MATLAB R2013a or R2013b to send/receive data from RoNeX and process it in MATLAB. 
 
 ### Installing VirtualBox + RoNeX Image
 
