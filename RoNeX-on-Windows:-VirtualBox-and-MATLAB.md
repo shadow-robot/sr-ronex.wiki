@@ -1,11 +1,34 @@
 This tutorial shows how to interact with RoNeX from MATLAB with minimal prior knowledge of Linux and ROS. RoNeX drivers run on Ubuntu within a VirtualBox virtual machine (A pre-configured VM image is available for download) so a native Linux install is not required.
 
 ### Installing VirtualBox + RoNeX Image
+
+First download + install virtualbox 
+[[https://www.virtualbox.org/wiki/Downloads]]
+
+Next download our Virtual Machine image, which has Ubuntu, ROS and RoNeX drivers pre-installed.
+[[https://whereweputourimage.com]]
+
+
+### Configure VirtualBox
+
+Import Appliance, OVF image file.
+
+Configure both internet connection network device and Ethercat connection ronex device to bridged adapter mode.
+
 ### Install MATLAB + ROS toolbox
-### Configure VirtualBox Networking
-Set both your internet connection network device and Ethercat connection ronex device to bridged adapter mode.
+
+To interact with ROS you will require MATLAB R2013a or R2013b. If you don't have MATLAB already, you can head over to the Mathworks website to find out how to get it:
+
+[[http://www.mathworks.com/]]
+
+Once MATLAB is set up, you will need to set up ROS support by downloading it from here:
+
+[[http://www.mathworks.com/hardware-support/robot-operating-system.html]]
+
 ### Configure ROS inside Virtual Machine
 Set ROS hostname and master uri according to the ip set by the virtual machine.
+
+
 ### Hardware Configuration
 Connect potentiometer to Analogue channel 0.
 ### MATLAB Code
