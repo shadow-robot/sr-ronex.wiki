@@ -16,14 +16,15 @@ This tutorial shows how to interact with RoNeX from MATLAB with minimal prior kn
 % Create a new node and connect it to the master.
 % Type help rosmatlab.node in MATLAB to get more info about it.
 %node = rosmatlab.node('my_data_listener_node','http://localhost:11311');
-node = rosmatlab.node('my_data_listener_node','http://192.168.0.59:11311');
+node = rosmatlab.node('my_data_listener_node','http://192.168.0.14:11311');
 % Add a subscriber to a topic named my_data to the node to receive message of type std_msgs/Int16MultiArray.
 subscriber = rosmatlab.subscriber('/ronex/general_io/12/state','sr_ronex_msgs/GeneralIOState',10,node);
 % Set my_function to execute when a valid message is published.
 subscriber.setOnNewMessageListeners({@my_function});
 %% Keep the node alive for a while.
-for i = 1:10000
-    pause(0.1)
+i = 'a';
+while i ~= 'q'
+    i = input('q to quit', 's')
 end
 
 %% Remove the subscriber from the node.
