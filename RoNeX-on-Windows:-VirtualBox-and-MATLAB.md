@@ -19,7 +19,7 @@ Once installed, open VirtualBox, go to File > Import Appliance, then find the Ub
 
 The host machine has both Wired and Wireless network cards configured to obtain an IP address automatically using DHCP. Once you have imported the virtual machine, you will need to open Settings > Network for that machine, and update the settings for adapter 1 (wired) and adapter 2 (wireless). By default the network adapter names correspond to those on our test machine, so you will need to select the correct names for your machine from the drop-down list. Ensure both adapters are attached to: "Bridged Adapter". You shouldn't need to adjust the advanced settings.
 
-If you don't have a wireless or second wired card for a network connection, 
+Ensure the machine is connected to your wifi network and has obtained an IP address. If you don't have a wireless or second wired card for a network connection, it is possible to set up static IP's for communication between MATLAB and VirtualBox, but that is beyond the scope of this tutorial.
 
 ### Install MATLAB + ROS toolbox
 
@@ -32,6 +32,17 @@ Once MATLAB is set up, you will need to set up ROS support by downloading it fro
 [[http://www.mathworks.com/hardware-support/robot-operating-system.html]]
 
 ### Configure ROS inside Virtual Machine
+
+With your network adapters correctly configured in VirtualBox, once Ubuntu has booted, it should have obtained a unique IP on your network. You can check this IP by opening a terminal window (ctrl+alt+t) and typing: 
+
+ifconfig
+
+For example 
+
+Under adapter eth1 - inet addr: you should see the IP assigned to the virtual machine, make a note of it.
+
+
+
 Set ROS hostname and master uri according to the ip set by the virtual machine.
 
 
