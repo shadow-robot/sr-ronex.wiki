@@ -103,7 +103,7 @@ subscriber.setOnNewMessageListeners({@my_function});
 ```
 All of the ROS setup is done in these three lines. In the first a ROS node is defined with an appropriate name, in this case 'matlab_ronex_listener', and the address of the ROS master.
 
-Secondly a subscriber is defined to receive messages on the specified topic, in the specified message format. The RoNeX message formats are included in the MATLAB ROS package by default, so we don't have to worry about custom messages. We set a queue size of 10, this may need to be increased on slower machines so they don't miss messages. The subscriber is the bound to the node that we just defined.
+Secondly a subscriber is defined to receive messages on the specified topic, in the specified message format. The RoNeX message formats are included in the MATLAB ROS package by default, so we don't have to worry about custom messages. We set a queue size of 10, this may need to be increased on slower machines so they don't miss messages. The subscriber is then bound to the node that we just defined.
 
 Finally we set the callback function for the subscriber, i.e. whenever a valid message is received on the topic, this function is executed.
 
