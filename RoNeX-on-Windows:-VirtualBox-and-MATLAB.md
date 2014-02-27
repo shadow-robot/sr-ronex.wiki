@@ -19,7 +19,7 @@ Once installed, open VirtualBox, go to File > Import Appliance, then find the Ub
 
 The host machine has both Wired and Wireless network cards configured to obtain an IP address automatically using DHCP. Once you have imported the virtual machine, you will need to open Settings > Network for that machine, and update the settings for adapter 1 (wired) and adapter 2 (wireless). By default the network adapter names correspond to those on our test machine, so you will need to select the correct names for your machine from the drop-down list. Ensure both adapters are attached to: "Bridged Adapter". You shouldn't need to adjust the advanced settings.
 
-Ensure the machine is connected to your wifi network and has obtained an IP address. If you don't have a wireless or second wired card for a network connection, it is possible to set up static IP's for communication between MATLAB and VirtualBox, but that is beyond the scope of this tutorial.
+Ensure the machine is connected to your wifi network and has obtained an IP address. If you don't have a wireless or second wired card for a network connection, it is possible to set up static IPs for communication between MATLAB and VirtualBox, but that is beyond the scope of this tutorial.
 
 ### Install MATLAB + ROS toolbox
 
