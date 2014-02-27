@@ -7,7 +7,7 @@ If you experience problems during this tutorial, [please let us know](https://gi
 
 ### Installing VirtualBox + RoNeX Image
 
-First download + install virtualbox. The latest install file can be downloaded from:
+First download + install VirtualBox. The latest install file can be downloaded from:
 [[https://www.virtualbox.org/wiki/Downloads]]
 
 Next download our ROS_RoNeX.ova Virtual Machine image, which has Ubuntu 12.04, ROS Hydro and RoNeX drivers pre-installed.
@@ -94,29 +94,36 @@ node = rosmatlab.node('my_data_listener_node','http://192.168.0.14:11311');
 
 ### The Code Explained
 
+The MATLAB code we are running is fairly simple, you can find a PDF manual with more information on the various functions in the MATLAB ROS Support package you downloaded. We'll start by looking at rostest.m:
+
 ```matlab
-%% Create a Subscriber.
-% Create a new node and connect it to the master.
-% Type help rosmatlab.node in MATLAB to get more info about it.
-%node = rosmatlab.node('my_data_listener_node','http://localhost:11311');
-node = rosmatlab.node('my_data_listener_node','http://192.168.0.14:11311');
-% Add a subscriber to a topic named my_data to the node to receive message of type std_msgs/Int16MultiArray.
+node = rosmatlab.node('matlab_ronex_listener','http://192.168.0.14:11311');
 subscriber = rosmatlab.subscriber('/ronex/general_io/12/state','sr_ronex_msgs/GeneralIOState',10,node);
-% Set my_function to execute when a valid message is published.
 subscriber.setOnNewMessageListeners({@my_function});
-%% Keep the node alive for a while.
+```
+All of the ROS setup is done in these three lines. In the first a ROS node is defined with an appropriate name, in this case 'matlab_ronex_listener', and the address of the ROS master.
+
+Secondly a subscriber is defined to receive messages on the specified topic, in the specified message format. The RoNeX message formats are included in the MATLAB ROS package by default, so we don't have to worry about custom messages. We set a queue size of 10, this may need to be increased on slower machines so they don't miss messages. The subscriber is the bound to the node that we just defined.
+
+Finally we set the callback function for the subscriber, i.e. whenever a valid message is received on the topic, this function is executed.
+
+```matlab
 i = 'a';
 while i ~= 'q'
     i = input('q to quit', 's')
 end
+```
 
-%% Remove the subscriber from the node.
+This code is to allow us to quit the program cleanly. It loops while waiting for keyboard input, if the received input character is a 'q', it will move on to shutdown the node.
+
+```matlab
 node.removeSubscriber(subscriber);
-
-%% Clean up workspace.
 clear;
 ```
 
+Once the quit message has been received, the subscriber is removed from the node, then everything is removed from the variable workspace using the clear command.
+
+Next we will look at the my_function.m file:
 
 ```matlab
 function my_function(message)
@@ -125,10 +132,14 @@ disp (mydata(1));
 end
 ```
 
+This function is called every time a message is received on the corresponding topic, and is passed the message as an input argument. MATLAB automatically creates a get function for each field in its standard message formats. The RoNeX state message has an analogue field, so we can use the getAnalogue() function to extract this data (we could similarly use getDigital()).
+
+Once we have the data, as the potentiometer is connected to channel 0, we are interested in the first value in the array, so we display this value then wait for the next message.
+
 ### Execute Programs
 
 First make sure ROS and the RoNeX driver are running in the virtual machine, as described in ([Launch driver](launching-the-ronex-driver) ).
 
 Next run the MATLAB script (Either by right clicking on it in the current folder window and clicking run, typing the name of the file in the command window, or pressing f5 in the rostest.m editor window) 
 
-You should see the data from the potentiometer displayed in the command window, as you turn the pot, the values will reflect the angle of the shaft.
+You should see the data from the potentiometer displayed in the command window, as you turn the pot, the values will reflect the angle of the shaft. Press q then enter when you are ready to quit the program.
