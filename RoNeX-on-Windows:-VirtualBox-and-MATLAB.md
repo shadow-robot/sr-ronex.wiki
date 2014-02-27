@@ -1,19 +1,25 @@
 This tutorial shows how to interact with RoNeX from MATLAB with minimal prior knowledge of Linux and ROS. RoNeX drivers run on Ubuntu within a VirtualBox virtual machine (A pre-configured VM image is available for download) so a native Linux install is not required. We use the MATLAB ROS support package under MATLAB R2013a or R2013b to send/receive data from RoNeX and process it in MATLAB. 
 
+For this tutorial we used Windows 8 64 bit install as the host system, although it should work on other versions of Windows without issues. It is running on a Lenovo Notebook computer, with an RoNeX connected to the Ethernet port, and a Wifi card connected to a network using DHCP. 
+
+If you experience problems during this tutorial, [please let us know](https://github.com/shadow-robot/sr-ronex/issues?state=open "RoNeX Issues")!
+
+
 ### Installing VirtualBox + RoNeX Image
 
-First download + install virtualbox 
+First download + install virtualbox. The latest install file can be downloaded from:
 [[https://www.virtualbox.org/wiki/Downloads]]
 
-Next download our Virtual Machine image, which has Ubuntu, ROS and RoNeX drivers pre-installed.
+Next download our ROS_RoNeX.ova Virtual Machine image, which has Ubuntu 12.04, ROS Hydro and RoNeX drivers pre-installed.
 [[https://whereweputourimage.com]]
-
 
 ### Configure VirtualBox
 
-Import Appliance, OVF image file.
+Once installed, open VirtualBox, go to File > Import Appliance, then find the Ubuntu ROS_RoNeX.ova system image you've just downloaded. You can adjust the amount of resources available to the VM here if you like, otherwise click import.
 
-Configure both internet connection network device and Ethercat connection ronex device to bridged adapter mode.
+The host machine has both Wired and Wireless network cards configured to obtain an IP address automatically using DHCP. Once you have imported the virtual machine, you will need to open Settings > Network for that machine, and update the settings for adapter 1 (wired) and adapter 2 (wireless). By default the network adapter names correspond to those on our test machine, so you will need to select the correct names for your machine from the drop-down list. Ensure both adapters are attached to: "Bridged Adapter". You shouldn't need to adjust the advanced settings.
+
+If you don't have a wireless or second wired card for a network connection, 
 
 ### Install MATLAB + ROS toolbox
 
