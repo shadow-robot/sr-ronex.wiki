@@ -34,22 +34,65 @@ Once MATLAB is set up, you will need to set up ROS support by downloading it fro
 ### Configure ROS inside Virtual Machine
 
 With your network adapters correctly configured in VirtualBox, once Ubuntu has booted, it should have obtained a unique IP on your network. You can check this IP by opening a terminal window (ctrl+alt+t) and typing: 
+```
+$ ifconfig
+```
 
-ifconfig
+Under adapter eth1 - inet addr: you should see the IP assigned to the virtual machine, make a note of it. Now in the same terminal we're going to set this IP in our ROS configuration. Open up the .bashrc config file by typing:
 
-For example 
+```
+$ gedit ~/.bashrc
+```
 
-Under adapter eth1 - inet addr: you should see the IP assigned to the virtual machine, make a note of it.
+Scroll to the bottom of the file, and you should see the following lines：
 
+```
+export ROS_HOSTNAME=192.168.0.14
+export ROS_MASTER_URI=http://192.168.0.14:11311
+```
 
-
-Set ROS hostname and master uri according to the ip set by the virtual machine.
-
+change the IP address there to the one obtained from ifconfig. Be sure to leave the "http://" and ":11311" on the ROS_MASTER_URI. 
 
 ### Hardware Configuration
-Connect potentiometer to Analogue channel 0.
+As previously mentioned, RoNeX is connected to the wired Ethernet port on the Laptop, which should now be set as eth0 in the virtual machine. 
+
+Connect one of your pre-made RoNeX GIO cables, to the analogue port on the GIO node, then connect 5V, GND and Channel 0 to your potentiometer, preferably on a solderless breadboard.
+
 ### MATLAB Code
+
 The MATLAB code below starts a RoNeX node and subscriber to receive RoNeX data.
+
+The first section should be copied to a new MATLAB script in your workspace, named rostest.m
+
+```matlab
+node = rosmatlab.node('my_data_listener_node','http://192.168.0.14:11311');
+subscriber = rosmatlab.subscriber('/ronex/general_io/12/state','sr_ronex_msgs/GeneralIOState',10,node);
+subscriber.setOnNewMessageListeners({@my_function});
+i = 'a';
+while i ~= 'q'
+    i = input('q to quit', 's')
+end
+node.removeSubscriber(subscriber);
+clear;
+```
+
+This code should be copied into a file named my_function.m, in the same directory as rostest.m
+
+```matlab
+function my_function(message)
+mydata = message.getAnalogue();
+disp (mydata(1));
+end
+```
+### Modifying the MATLAB Code
+
+You will need to change the first line of the MATLAB script, to ensure the IP address listed for the ROS master, matches that we obtained from Ubuntu in the ROS configuration step.
+
+```matlab
+node = rosmatlab.node('my_data_listener_node','http://192.168.0.14:11311');
+```
+
+### The Code Explained
 
 ```matlab
 %% Create a Subscriber.
@@ -83,6 +126,9 @@ end
 ```
 
 ### Execute Programs
-Start ROS + RoNeX drivers:
 
-Start MATLAB Code:
+First make sure ROS and the RoNeX driver are running in the virtual machine, as described in ([Launch driver](launching-the-ronex-driver) ).
+
+Next run the MATLAB script (Either by right clicking on it in the current folder window and clicking run, typing the name of the file in the command window, or pressing f5 in the rostest.m editor window) 
+
+You should see the data from the potentiometer displayed in the command window, as you turn the pot, the values will reflect the angle of the shaft.
