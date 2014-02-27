@@ -51,7 +51,7 @@ export ROS_HOSTNAME=192.168.0.14
 export ROS_MASTER_URI=http://192.168.0.14:11311
 ```
 
-change the IP address there to the one obtained from ifconfig. Be sure to leave the "http://" and ":11311" on the ROS_MASTER_URI. 
+Change the IP address there to the one obtained from ifconfig. Be sure to leave the "http://" and ":11311" on the ROS_MASTER_URI. 
 
 ### Hardware Configuration
 As previously mentioned, RoNeX is connected to the wired Ethernet port on the Laptop, which should now be set as eth0 in the virtual machine. 
