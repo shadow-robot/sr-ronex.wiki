@@ -119,7 +119,7 @@ At the start of the configureRonex function we define the variables that we will
     int_param.value = 200;
     conf.ints.push_back(int_param);
 ```
-Next we populate the config message with the various parameters. The section of code above shows how we set the name and value for bool and int parameters and push them into the config variable.
+Next we populate the config message with the various parameters. The section of code above shows how we set the name and value for bool and int parameters and push them into the config variable. Here we set configure digital I/O channel 1 as an output, and the period for PWM module 0 to 200.
 
 ```c++
     srv_req.config = conf;
