@@ -74,10 +74,10 @@ $ roscore
 
 Then run the driver (see [Launch driver](Home#launching-the-ronex-driver) ).
 
-Let's run it:
+Now we can execute the example script:
 
 ```
 $ rosrun sr_ronex_examples change_ronex_configuration.py
 ```
 
-Now if you echo the contents of the RoNeX parameter_descriptions topic, you should see that the configuration has been updated accordingly.
+Now if you echo the contents of the parameter_descriptions topic for this module, you should see that the configuration has been updated accordingly.
