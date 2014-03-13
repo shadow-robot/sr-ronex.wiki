@@ -1,9 +1,9 @@
-This tutorial will walk you through the basics of using the dynamic reconfigure client in a C++ script to adjust your RoNeX configuration. If you are often executing different RoNeX scripts that require different module configuration, it may be beneficial adjust the configuration at the start of each script.
+This tutorial will walk you through the basics of calling the RoNeX /set_parameters service in a C++ script to adjust your RoNeX configuration. If you are often executing different RoNeX scripts that require different module configuration, it may be beneficial adjust the configuration at the start of each script.
 
 This example can be found under sr_ronex_examples/src/change_ronex_configuration.cpp
 # The Code
 
-```cpp
+```c++
 
 #include <ros/ros.h>
 #include <ros/console.h>
@@ -70,41 +70,62 @@ int main(int argc, char **argv)
 
 # The Code Explained
 
-Now lets break down the code to make it easier to reuse in other programs:
+Now lets break down the code into manageable bite sized portions and explain each piece: 
 
-```python
-#!/usr/bin/env python
+```c++
+#include <ros/ros.h>
+#include <ros/console.h>
+#include <string>
 
-import rospy
-import dynamic_reconfigure.client
+#include <dynamic_reconfigure/BoolParameter.h>
+#include <dynamic_reconfigure/IntParameter.h>
+#include <dynamic_reconfigure/Reconfigure.h>
+#include <dynamic_reconfigure/Config.h>
 ```
-We need to import the dynamic reconfigure client module at the start of the script.
+First we import the standard ROS headers, plus those for the dynamic reconfigure formats we will be using.
 
-```python
-if __name__ == "__main__":
-    rospy.init_node("change_ronex_configuration_py")
-    ChangeRonexConfigurationExample()
+```c++
+int main(int argc, char **argv)
+{
+  ros::init(argc, argv, "change_ronex_configuration_cpp");
+  ChangeRonexConfigurationExample example;
+  std::string ronex_id = "test_ronex";
+  std::string ronex_path = "/ronex/general_io/" + ronex_id + "/";
+  example.configureRonex(ronex_path);
+  return 0;
+}
 ```
-At the bottom of the script we have the main function where we initialise a node to carry out the config changes. If you've already created a node in your script for other purposes, you can just use that one. We then call the ChangeRonexConfigurationExample class which will execute the config changes.
+At the bottom of the script we have the main function where we first initialise a node to carry out the config changes, then create an instance of the ChangeRonexConfigurationExample class. The path to the RoNeX module of which we want to configure is then defined, using the "test_ronex" alias, which has been defined using the method described in [[this tutorial|Using-aliases-with-your-RoNeX]]. Alternatively you can just use the serial number of your RoNeX module here instead.
 
-```python
-    def __init__(self):
-        ronex_id = "test_ronex"
-        ronex_path = "/ronex/general_io/" + ronex_id + "/"
-        self.configure_ronex(ronex_path)
+We then call the configureRonex function from the instance of the ChangeRonexConfigurationExample class.
+
+```c++
+  void configureRonex(std::string path)
+  {
+    dynamic_reconfigure::ReconfigureRequest srv_req;
+    dynamic_reconfigure::ReconfigureResponse srv_resp;
+    dynamic_reconfigure::BoolParameter bool_param;
+    dynamic_reconfigure::IntParameter int_param;
+    dynamic_reconfigure::Config conf;
 ```
-The class' init function gets called automatically. Here we set the path to the RoNeX module for which we want to change the configuration. This example assumes the alias "test_ronex" has already been set for your module, as described in [[this tutorial|Using-aliases-with-your-RoNeX]]. Alternatively you can just use the serial number of your RoNeX module here instead. This path is then passed to the configure_ronex function.
+At the start of the configureRonex function we define the variables that we will be using to construct the service call message. The request will contain the config which in turn will contain the bool and int parameters. The response will contain the data returned by the service.
 
-```python
-    def configure_ronex(self, path):
-        client = dynamic_reconfigure.client.Client(path)
-        params = { 'input_mode_0' : False, 'input_mode_1' : False, 'pwm_period_0' : 200 , 'pwm_clock_divider' : 3000}
-        config = client.update_configuration(params)
+```c++
+    bool_param.name = "input_mode_1";
+    bool_param.value = false;
+    conf.bools.push_back(bool_param);
+
+    int_param.name = "pwm_period_0";
+    int_param.value = 200;
+    conf.ints.push_back(int_param);
 ```
+Next we populate the config message with the various parameters. The section of code above shows how we set the name and value for bool and int parameters and push them into the config variable.
 
-Here we create a client instance and tell it the path to the RoNeX module to configure. Next we list the parameters than we want to change, here we are setting the first digital I/O channel to output mode,the second channel to input mode, adjusting pwm_period_0 and the PWM clock divider. We then call update_configuration to pass these changes to the dynamic reconfigure server.
-
-The contents of this configure_ronex function (plus the dynamic reconfigure client module import from the top of the script) are all you really need if you want change your configuration from an existing script.
+```c++
+    srv_req.config = conf;
+    ros::service::call(path + "/set_parameters", srv_req, srv_resp);
+```
+Finally we populate the request variable with the config, and call the set_parameters service with the request and response variables as arguments.
 
 # Running the code
 
@@ -119,7 +140,7 @@ Then run the driver (see [Launch driver](Home#launching-the-ronex-driver) ).
 Now we can execute the example script:
 
 ```
-$ rosrun sr_ronex_examples change_ronex_configuration.py
+$ rosrun sr_ronex_examples change_ronex_configuration
 ```
 
 Now if you echo the contents of the parameter_descriptions topic for this module, you should see that the configuration has been updated accordingly.
