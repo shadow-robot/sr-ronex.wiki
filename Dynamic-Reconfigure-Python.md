@@ -1,4 +1,4 @@
-This tutorial will walk you through the basics of using the dynamic reconfigure client from a python script to adjust your RoNeX configuration. If you are often executing different RoNeX scripts that require different module configuration, it may be beneficial adjust the configuration at the start of each script.
+This tutorial will walk you through the basics of using the dynamic reconfigure client in a python script to adjust your RoNeX configuration. If you are often executing different RoNeX scripts that require different module configuration, it may be beneficial adjust the configuration at the start of each script.
 
 This example can be found under sr_ronex_examples/src/change_ronex_configuration.py
 # The Code
