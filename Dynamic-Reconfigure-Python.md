@@ -1,4 +1,4 @@
-This tutorial will walk you through the basics of using the dynamic reconfigure client from a python script to adjust your RoNeX configuration. If you are often executing different RoNeX code that requires different module configuration, it may be beneficial to include the contents of the configure_ronex function in each python script.
+This tutorial will walk you through the basics of using the dynamic reconfigure client from a python script to adjust your RoNeX configuration. If you are often executing different RoNeX scripts that require different module configuration, it may be beneficial adjust the configuration at the start of each script.
 
 This example can be found under sr_ronex_examples/src/change_ronex_configuration.py
 
@@ -66,6 +66,8 @@ The class' init function gets called automatically. Here we set the path to the 
 ```
 
 Here we create a client instance and tell it the path to the RoNeX module to configure. Next we list the parameters than we want to change, here we are setting the first digital I/O channel to output mode,the second channel to input mode, adjusting pwm_period_0 and the PWM clock divider. We then call update_configuration to pass these changes to the dynamic reconfigure server.
+
+The contents of this configure_ronex function (plus the dynamic reconfigure client module import from the top of the script) are all you really need if you want change your configuration from an existing script.
 
 # Running the code
 
