@@ -1,7 +1,6 @@
 This tutorial will walk you through the basics of using the dynamic reconfigure client from a python script to adjust your RoNeX configuration. If you are often executing different RoNeX scripts that require different module configuration, it may be beneficial adjust the configuration at the start of each script.
 
 This example can be found under sr_ronex_examples/src/change_ronex_configuration.py
-
 # The Code
 
 ```python
@@ -10,7 +9,6 @@ This example can be found under sr_ronex_examples/src/change_ronex_configuration
 import rospy
 import dynamic_reconfigure.client
 
-#--------------------------------------------------------------------------------
 class ChangeRonexConfigurationExample(object):
 
     def __init__(self):
@@ -22,13 +20,10 @@ class ChangeRonexConfigurationExample(object):
         client = dynamic_reconfigure.client.Client(path)
         params = { 'input_mode_0' : False, 'input_mode_1' : False, 'pwm_period_0' : 200 , 'pwm_clock_divider' : 3000}
         config = client.update_configuration(params)
-#--------------------------------------------------------------------------------
 
 if __name__ == "__main__":
     rospy.init_node("change_ronex_configuration_py")
     ChangeRonexConfigurationExample()
-
-#--------------------------------------------------------------------------------
 ```
 
 # The Code Explained
