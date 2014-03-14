@@ -57,7 +57,6 @@ Now lets have a look at the code:
 
 ```python
 import rospy
-from time import sleep
 from sr_ronex_msgs.msg import PWM
 ```
 First we load import appropriate modules and messages, including rospy to make us a ros node and get access to the topics, sleep function etc and the PWM message format we're going to publish.
