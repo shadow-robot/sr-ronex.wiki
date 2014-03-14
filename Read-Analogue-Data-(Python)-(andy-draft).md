@@ -14,140 +14,53 @@ Python file __sr_ronex_read_analog_data.py__ is located inside the __src__ direc
 ```python
 #!/usr/bin/env python
 
-import roslib; roslib.load_manifest('sr_ronex_examples')
 import rospy
-from time import sleep
 from sr_ronex_msgs.msg import GeneralIOState
 
 def generalIOState_callback(data):
     analogue = data.analogue 
     rospy.loginfo( "analogue = %s", analogue )
 
-class SrRonexFindGeneralIOModule(object):
-
-    def __init__(self, ronex_id):
-        self.ronex_id = ronex_id
-        
-    def get_path(self):
-        while True:
-            try:
-                rospy.get_param("/ronex/devices/0/ronex_id")
-                break
-            except:
-                rospy.loginfo("Waiting for the ronex to be loaded properly.")
-                sleep(0.1)
-
-        ronex_param_ids = rospy.get_param("/ronex/devices")
-        for key in ronex_param_ids:
-            if self.ronex_id == ronex_param_ids[key]["ronex_id"]:
-                path = ronex_param_ids[key]["path"]
-                return path
-
 if __name__ == "__main__":
     rospy.init_node("sr_ronex_read_analog_data")
-    ronex_id = raw_input( "Please enter the ronex id: " )
-    findModule = SrRonexFindGeneralIOModule( str(ronex_id) )
-    path = findModule.get_path()
-
-    if path != None:
-        topic = path + "/state"
-        rospy.Subscriber( topic, GeneralIOState, generalIOState_callback )
-        rospy.spin()
-    else:
-        rospy.loginfo("Failed to find the General I/O module with the given ronex_id %s.", ronex_id)
+    topic = "/ronex/general_io/12/state
+    rospy.Subscriber( topic, GeneralIOState, generalIOState_callback )
+    rospy.spin()
 
 ```
 
 ## The Code Explained
 
 ```python
-    # Note that you may have to set the value of ronex_id,
-    # depending on which General I/O board the input device is connected to.
-    ronex_id = raw_input( "Please enter the ronex id: " )
-    findModule = SrRonexFindGeneralIOModule( str(ronex_id) )
-    path = findModule.get_path()
-
-    if path != None:
-        # For example "/ronex/general_io/1" + "/state".
-        topic = path + "/state"
-        rospy.Subscriber( topic, GeneralIOState, generalIOState_callback )
-        rospy.spin()
-    else:
-        rospy.loginfo("Failed to find the General I/O module with the given ronex_id %s.", ronex_id)
+import rospy
+from sr_ronex_msgs.msg import GeneralIOState
 ```
+First we load import appropriate modules and messages, including rospy to make us a ros node and get access to the topics, and the GeneralIOState message format we're going to receive from the state topic.
 
-First, we have to get the ronex id of the General I/O module that is connected to the potentiometer. Follow simply tutorial [[Parse Parameter Server (Python)|Parse Parameter Server (Python)]] to retrieve the ronex id.
-
-Note that ronex id is defined as a string. Here we assume that an alias name has not been given to it. Simply input the ronex id as an integer on the command line, and it will be converted to a string.
 
 ```python
-    """
-    Get the path of the General I/O module with the given ronex_id.
-    Note that None is returned if the module is not found.
-    """
-    def get_path(self):
-        """
-        Find the ronexes present on the system.
-        """
-        # Wait until there's one ronex.
-        while True:
-            try:
-                rospy.get_param("/ronex/devices/0/ronex_id")
-                break
-            except:
-                rospy.loginfo("Waiting for the ronex to be loaded properly.")
-                sleep(0.1)
-
-        """
-        Retrieve all the ronex parameter ids from the parameter server.
-        If there are three General I/O modules, then ronex_param_ids is [0,1,2].
-        Note that the id starts from zero. And the size of the returned variable
-        is equal to the number of General I/O modules.
-        """
-        ronex_param_ids = rospy.get_param("/ronex/devices")
-        for key in ronex_param_ids:
-            if self.ronex_id == ronex_param_ids[key]["ronex_id"]:
-                path = ronex_param_ids[key]["path"]
-                return path
+if __name__ == "__main__":
+    rospy.init_node("sr_ronex_read_analog_data")
+    topic = "/ronex/general_io/12/state
+    rospy.Subscriber( topic, GeneralIOState, generalIOState_callback )
+    rospy.spin()
 ```
+In the main function (at the bottom of the file) we initialise the ROS node that will publish the messages, and set up the topic to be subscribed to. We then create the subscriber specifying topic, message format and callback function, then finally the spin() function is called to start listening for messages.
 
-The attempt to find the General I/O module with that ronex id is made. If it fails, method `get_path` returns `None`. Otherwise, a path to the module (e.g., `/ronex/general_io/1`, where the number is the value of the ronex id) is set. 
-
-Note that in the main function, the topic of messages that we will want to receive from for example the potentiometer is set by 
+For simplicity, in this example we hard code the ronex id (12), and you will need to change it to correspond to that of your RoNeX GIO module. To make this example more robust, the path to the first connected device could be retrieved from the parameter server. To learn how to do this you can follow the  [[Parse Parameter Server (Python) Tutorial|Parse Parameter Server (Python)]].
 
 ```python
-    // For example "/ronex/general_io/1" + "/state"
-    std::string topic = path + "/state";
-```
-
-```python
-"""
-The callback function given to the subscribe() call.
-"""
 def generalIOState_callback(data):
-    # Note that the type of data.analogue is tuple.
     analogue = data.analogue 
     rospy.loginfo( "analogue = %s", analogue )
 ```
-
-The received analogue data is simply outputted to console.
+This callback function is called every time a message is received on the state topic. We extract the analogue data from the state message and then output it to screen. The analogue data is in the format tuple.
 
 # Running the code
 
-Make sure that a roscore is up and running:
+First make sure that the RoNeX driver is running (see [Launch driver](Home#launching-the-ronex-driver) ).
 
-```
-$ roscore
-```
-
-If you are using catkin, make sure you have sourced your workspace's setup.sh file after calling catkin_make but before trying to use your applications:
-
-```
-# In your catkin workspace
-$ source ./devel/setup.bash
-```
-
-Let's run it:
+Once this is done we can run our Python script:
 
 ```
 $ rosrun sr_ronex_examples sr_ronex_read_analog_data.py
