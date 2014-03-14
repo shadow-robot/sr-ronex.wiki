@@ -24,3 +24,9 @@ If you need to have multiple versions of ROS installed, then using this method w
 ### Installing the drivers for ROS Groovy
 Due to some changes to the pr2 code base that were integrated in ROS Hydro only, if you want to use RoNeX with ROS Groovy, you'll have to install it from sources. This is a more time consuming approach. If you need to go down this route, please follow [[these instructions|Groovy Install]].
 
+### Setting up a Catkin workspace
+If you're planning on developing code with RoNeX, chances are you'll be using Catkin to build your programs. Therefore you're going to need a Catkin workspace, which can be set up following [[these instructions|http://wiki.ros.org/catkin/Tutorials/create_a_workspace]]
+
+Don't forget to source the workspace devel/setup.bash file in your .bashrc file to add the packages in the workspace to the ROS environment.
+
+
