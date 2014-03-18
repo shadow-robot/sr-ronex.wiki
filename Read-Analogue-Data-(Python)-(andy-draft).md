@@ -23,7 +23,7 @@ def generalIOState_callback(data):
 
 if __name__ == "__main__":
     rospy.init_node("sr_ronex_read_analog_data")
-    topic = "/ronex/general_io/12/state
+    topic = "/ronex/general_io/12/state"
     rospy.Subscriber( topic, GeneralIOState, generalIOState_callback )
     rospy.spin()
 
@@ -41,7 +41,7 @@ First we load import appropriate modules and messages, including rospy to make u
 ```python
 if __name__ == "__main__":
     rospy.init_node("sr_ronex_read_analog_data")
-    topic = "/ronex/general_io/12/state
+    topic = "/ronex/general_io/12/state"
     rospy.Subscriber( topic, GeneralIOState, generalIOState_callback )
     rospy.spin()
 ```
