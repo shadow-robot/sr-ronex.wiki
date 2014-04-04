@@ -8,9 +8,6 @@ Change directories to your sr_ronex_examples package.
 
 ```
 $ roscd sr_ronex_examples/
-$ cd src
-$ pwd
-
 ```
 
 C++ file __sr_ronex_read_analog_data.cpp__ is located inside the __src__ directory.
@@ -37,6 +34,7 @@ int main(int argc, char **argv)
                                        generalIOState_callback);
   ros::spin();
 }
+```
 
 ## The Code Explained
 
@@ -78,7 +76,7 @@ First make sure that the RoNeX driver is running (see [Launch driver](Home#launc
 Once this is done we can run our Python script:
 
 ```
-$ roslaunch sr_ronex_examples sr_ronex_read_analog_data.cpp
+$ rosrun sr_ronex_examples sr_ronex_read_analog_data
 ```
 
 Now you should to able to see the analogue data on the console. 
