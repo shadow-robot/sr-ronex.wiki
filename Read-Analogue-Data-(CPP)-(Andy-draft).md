@@ -13,7 +13,6 @@ $ roscd sr_ronex_examples/
 C++ file __sr_ronex_read_analog_data.cpp__ is located inside the __src__ directory.
 
 ```c++
-#include <string>
 #include <ros/ros.h>
 #include "sr_ronex_msgs/GeneralIOState.h"
 
