@@ -16,46 +16,11 @@ $ pwd
 C++ file __sr_ronex_read_analog_data.cpp__ is located inside the __src__ directory.
 
 ```c++
-/*
-* Copyright (c) 2013, Shadow Robot Company, All rights reserved.
-* 
-* This library is free software; you can redistribute it and/or
-* modify it under the terms of the GNU Lesser General Public
-* License as published by the Free Software Foundation; either
-* version 3.0 of the License, or (at your option) any later version.
-* 
-* This library is distributed in the hope that it will be useful,
-* but WITHOUT ANY WARRANTY; without even the implied warranty of
-* MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
-* Lesser General Public License for more details.
-* 
-* You should have received a copy of the GNU Lesser General Public
-* License along with this library.
-*/
-
-/**
- * @file   sr_ronex_read_analog_data.cpp
- * @author Yi Li <yi@shadowrobot.com>
- * @brief  Demonstrate how to read analogue data with RoNeX.
- **/
-
-//-------------------------------------------------------------------------------
-
 #include <string>
 #include <ros/ros.h>
-//#include <ros/console.h>
-//#include <boost/lexical_cast.hpp>
 
 #include "sr_ronex_msgs/GeneralIOState.h"
-//#include "sr_ronex_utilities/sr_ronex_utilities.hpp"
 
-
-
-/**
- * The callback function given to the subscribe() call.
- *
- * @param msg A const pointer to a message of type sr_ronex_msgs::GeneralIOState.
- **/
 void generalIOState_callback(const sr_ronex_msgs::GeneralIOState::ConstPtr& msg)
 {
   const std::vector<short unsigned int> &analogue = msg->analogue;
@@ -64,43 +29,16 @@ void generalIOState_callback(const sr_ronex_msgs::GeneralIOState::ConstPtr& msg)
     ROS_INFO_STREAM( "analogue[" << k << "] = " << analogue[k] << "\n" );
 }
 
-//-------------------------------------------------------------------------------
-
-/**
- * This class demonstrates how to read analogue data with RoNeX.
- **/
 int main(int argc, char **argv)
 {
-  // Initialize ROS with a unique node name.
   ros::init(argc, argv, "sr_ronex_read_analog_data");
-  
-  // Create a handle to this process' node. 
   ros::NodeHandle n;
-
-  // Get the path of the General I/O module with the given ronex id.
-  // Note that you may have to set the value of ronex_id,
-  // depending on which General I/O board the input device is connected to.
-
-    /**
-     * The subscribe() call is how you tell ROS that you want to receive messages
-     * on a given topic. Messages are passed to a callback function. The second
-     * parameter to the subscribe() function is the size of the message queue.
-     **/
-    // For example "/ronex/general_io/1" + "/state"
-    ros::Subscriber sub = n.subscribe( "/ronex/general_io/12/state", 
+  ros::Subscriber sub = n.subscribe( "/ronex/general_io/12/state", 
                                        1000,
                                        generalIOState_callback);
-    
-    /**
-     * ros::spin() will enter a loop, pumping callbacks.  With this version, all
-     * callbacks will be called from within this thread (the main one).  ros::spin()
-     * will exit when Ctrl-C is pressed, or the node is shutdown by the master.
-     **/
-    ros::spin();
+  ros::spin();
 
 }
-
-//-------------------------------------------------------------------------------```
 
 ## The Code Explained
 
