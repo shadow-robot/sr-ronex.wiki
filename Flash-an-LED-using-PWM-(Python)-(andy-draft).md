@@ -91,7 +91,7 @@ The name of the topic to be published to is passed to the flashLED function from
         if pwm_on_time_0 < 0:
             pwm_on_time_0 = pwm_period
 ```
-Next we have a while loop that runs continuously whilst until ROS is shutdown (or the program is interrupted). For every increment of the loop we subtract 10 from the channel 0 on time, making the LED gradually dimmer. If the on time has reached 0 (i.e. the LED is completely off), we set it equal to PWM period again (full power).
+Next we have a while loop that runs continuously until ROS is shutdown (or the program is interrupted). For every increment of the loop we subtract 10 from the channel 0 on time, making the LED gradually dimmer. If the on time has reached 0 (i.e. the LED is completely off), we set it equal to PWM period again (full power).
 
 ```python
         pwm = PWM()
