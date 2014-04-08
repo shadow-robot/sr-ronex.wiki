@@ -70,9 +70,14 @@ This callback function is called every time a message is received on the state t
 
 # Running the code
 
-First make sure that the RoNeX driver is running (see [Launch driver](Home#launching-the-ronex-driver) ).
+If you're running this code from your own workspace, you'll first need to build it using Catkin, if you're not sure how to do this you can follow the instructions [here](Create-a-package-to-interact-with-RoNeX#running-the-code).
 
-Once this is done we can run our Python script:
+Next sure that a roscore and the RoNeX driver are running (see [Launch driver](Home#launching-the-ronex-driver) ).
+
+Digital i/o channel 0 needs to be configured as an output in order to flash the LED (all digital channels are set to input by default). The easiest way to do this is to use the [[GUI|Dynamic Reconfigure GUI]] and set `input_mode_0` to `false`.
+
+Once this is done we can run our C++ program:
+
 
 ```
 $ rosrun sr_ronex_examples sr_ronex_read_analog_data
