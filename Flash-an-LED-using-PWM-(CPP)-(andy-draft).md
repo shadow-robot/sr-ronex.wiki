@@ -29,7 +29,7 @@ void flash_LED( ros::NodeHandle& n, const std::string& topic )
   while ( ros::ok() )
   {   
     pwm_on_time_0 -= 10;
-    if (pwm_on_time_0 == 0 || pwm_on_time_0 > pwm_period)
+    if (pwm_on_time_0 < 0)
       pwm_on_time_0 = pwm_period;
     sr_ronex_msgs::PWM msg;
     msg.pwm_period    = pwm_period;
@@ -85,41 +85,39 @@ void flash_LED( ros::NodeHandle& n, const std::string& topic )
 ```
 The handle to the node we created in the main function and the name of the topic to be published to is passed to the flash_LED function from the main function. The publisher is then initialised, with message format PWM, the topic name passed from main, and a queue size of 1000. We set the PWM period to 320, and then the on time for channel 0 to the same value. This means corresponds to a 100% duty cycle, meaning the LED will receive full power. Channel 1 is not used, so we set the on time to 0. 
 
+```c++
+  ros::Rate loop_rate(100); 
+  while ( ros::ok() )
+  {   
+    pwm_on_time_0 -= 10;
+    if (pwm_on_time_0 < 0)
+      pwm_on_time_0 = pwm_period;
+```
+Next we create a rate variable which will be used in combination with a sleep to maintain a 100Hz rate for the following loop. We then have a while loop that runs continuously until ROS is shutdown (or the program is interrupted). For every increment of the loop we subtract 10 from the channel 0 on time, making the LED gradually dimmer. If the on time has reached 0 (i.e. the LED is completely off), we set it equal to PWM period again (full power).
+
+```c++
+    sr_ronex_msgs::PWM msg;
+    msg.pwm_period    = pwm_period;
+    msg.pwm_on_time_0 = pwm_on_time_0;
+    msg.pwm_on_time_1 = pwm_on_time_1;
+    pub.publish(msg);   
+    ros::spinOnce();
+    loop_rate.sleep();
+```
+We then create a PWM message and populate it with the values we have just assigned, publish it, call spinOnce() to send out the command, and sleep for the required time to maintain a 100Hz rate before returning to the start of the while loop.
+
 # Running the code
 
-Make sure that a roscore is up and running:
+If you're running this code from your own workspace, you'll first need to build it using Catkin, if you're not sure how to do this you can follow the instructions [here](Create-a-package-to-interact-with-RoNeX#running-the-code).
+
+Next sure that a roscore and the RoNeX driver are running (see [Launch driver](Home#launching-the-ronex-driver) ).
+
+Digital i/o channel 0 needs to be configured as an output in order to flash the LED (all digital channels are set to input by default). The easiest way to do this is to use the [[GUI|Dynamic Reconfigure GUI]] and set `input_mode_0` to `false`.
+
+Once this is done we can run our C++ program:
 
 ```
-$ roscore
+$ rosrun sr_ronex_examples sr_ronex_flash_LED_with_PWM
 ```
 
-If you are using catkin, make sure you have sourced your workspace's setup.sh file after calling catkin_make but before trying to use your applications:
-
-```
-# In your catkin workspace
-$ source ./devel/setup.bash
-```
-
-Let's run it:
-
-```
-$ roslaunch sr_ronex_examples sr_ronex_flash_LED_with_PWM.launch
-```
-
-Note that all digital I/O channels are inputs by default. Therefore, in order to flash the LED light, we have to make sure that it is used as an output instead. The easiest way is to use [[GUI|Dynamic Reconfigure GUI]] and set `input_mode_0` to `false`.
-
-```
-$ rosrun rqt_reconfigure rqt_reconfigure
-```
-
-Configuration parameters of a ronex module can also be set from a user-defined [[launchfile|Ronex params launchfile]]. For example, the following code turns on the output mode for the digital I/O pin number 0 on the General I/O module with ronex id 2.
-
-```
-<launch>
-...
-<node pkg="dynamic_reconfigure" type="dynparam" name="dynparam_i2" args="set /ronex/general_io/2 input_mode_0 false" />
-...
-</launch>
-```
-
-Now you should be able to see the flashing light.
+You should now see your LED flashing. You can try adjusting the pwm_on_time_0 increments and sleep time to achieve different light patterns.
