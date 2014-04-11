@@ -52,7 +52,7 @@ This will create a __my_first_package__ folder which contains a [[package.xml|ht
 
 # Writing the Source Code
 
-For this tutorial, we simply copy __sr_ronex_flash_LED_with_PWM.cpp__ from the __sr_ronex_examples__ package to the __src__ folder, and rename it to __sr_ronex_flash_LED_with_PWM_2.cpp__. You can find the source code in [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)]].
+For this tutorial, we simply copy __sr_ronex_flash_LED_with_PWM.cpp__ from the __sr_ronex_examples__ package to the __src__ folder, and rename it to __sr_ronex_flash_LED_with_PWM_2.cpp__. You can find the source code in [[the PWM tutorial|Flash-an-LED-light-using-PWM-(CPP)]].
 
 ```
 $ ls ~/my_first_ws/src/my_first_package/src
@@ -143,7 +143,7 @@ $ source ~/my_first_ws/devel/setup.bash
 $ rosrun my_first_package sr_ronex_flash_LED_with_PWM_2
 ```
 
-Check [[the PWM tutorial|Flash-a-LED-light-using-PWM-(CPP)]] for more information about how to set up the experiment etc.
+Check [[the PWM tutorial|Flash-an-LED-light-using-PWM-(CPP)]] for more information about how to set up the experiment etc.
 
 If you want to use __roslaunch__ instead of __rosrun__, create a launch file.
 
