@@ -13,7 +13,7 @@ Steps to get the RoNeX driver up and running
 A look at the RoNeX system architecture
 ### [[Tutorials|Tutorials-(andy-draft)]]
 How to start working with RoNeX, including example code.
-### [[RoNeX + MATLAB|RoNeX-plus-Matlab]]
-How to use RoNeX with MATLAB
+### [[RoNeX on Windows with MATLAB|RoNeX-on-Windows:-VirtualBox-and-MATLAB]]
+This guide shows to use RoNeX in a virtual machine under Windows as well as how to interface with MATLAB.
 ### [[Purchase RoNeX|http://store.shadowrobot.com]]
 If you don't already have RoNeX hardware, you can head over to our [[Online Shop|http://store.shadowrobot.com]] to buy it now!
