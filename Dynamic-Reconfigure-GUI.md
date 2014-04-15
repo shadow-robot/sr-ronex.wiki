@@ -3,14 +3,14 @@
 * Run the dynamic reconfigure GUI directly:
 
 ```
-rosrun rqt_reconfigure rqt_reconfigure
+$ rosrun rqt_reconfigure rqt_reconfigure
 ```
 
 
 * Or load it through the main GUI:
 
 ```
-> rosrun rqt_gui rqt_gui
+$ rosrun rqt_gui rqt_gui
 ```
 
 ant then open the Dynamic Reconfigure plugin: Plugins->Dynamic Reconfigure
