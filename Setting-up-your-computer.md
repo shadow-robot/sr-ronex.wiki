@@ -4,13 +4,13 @@ The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recomme
 This is the **easiest and recommended way** to install the RoNeX drivers. To install the drivers and their dependencies, simply run:
 
 ```
- > sudo apt-get install ros-hydro-sr-ronex
+ $ sudo apt-get install ros-hydro-sr-ronex
 ```
 
 Using ROS is made much easier by setting up the terminal window and its environment. If hydro is the only ROS version on the computer then you should do:
 
 ```
- > sudo echo "source /opt/ros/hydro/setup.bash" >> ~/.bashrc
+ $ sudo echo "source /opt/ros/hydro/setup.bash" >> ~/.bashrc
 ```
 
 Now each new terminal window will have the ROS Hydro environment setup automatically.
@@ -18,7 +18,7 @@ Now each new terminal window will have the ROS Hydro environment setup automatic
 If you need to have multiple versions of ROS installed, then using this method would force everyone to use Hydro! If you don't want to do that, then in each new terminal window you should type:
 
 ```
- > source /opt/ros/hydro/setup.bash
+ $ source /opt/ros/hydro/setup.bash
 ```
 
 ### Installing the drivers for ROS Groovy
