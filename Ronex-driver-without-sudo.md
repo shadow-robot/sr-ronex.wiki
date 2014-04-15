@@ -3,13 +3,13 @@ To be able to run the RoNeX driver as a normal Linux user (no superuser privileg
 To run the ethercat driver we need:
 
 ```
-sudo setcap cap_sys_nice,cap_ipc_lock,cap_net_raw,cap_net_admin=eip /opt/ros/hydro/lib/pr2_ethercat/pr2_ethercat
+$ sudo setcap cap_sys_nice,cap_ipc_lock,cap_net_raw,cap_net_admin=eip /opt/ros/hydro/lib/pr2_ethercat/pr2_ethercat
 ```
 
 To use the nice prefix (used in the launchfile) we need:
 
 ```
-sudo setcap cap_sys_nice=eip /usr/bin/nice
+$ sudo setcap cap_sys_nice=eip /usr/bin/nice
 ```
 
 Note: Executing the above commands in a terminal window once will set file capabilities until you next update the pr2_ethercat package, after which you will need to set them again.
