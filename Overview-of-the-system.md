@@ -1,8 +1,8 @@
-This page describes some of the key parameters, topics and services in the RoNeX system.
+This page describes some of the key parameters, services and topics in the RoNeX system.
 
 The serial number of the sample RoNeX GIO module used here was 12. On other systems the number 12 will be replaced with the serial number corresponding to the connected GIO module.
 
-### Available parameters
+### Parameters
 ```
 /robot_description
 /ronex/devices/0/path
@@ -15,14 +15,14 @@ The serial number of the sample RoNeX GIO module used here was 12. On other syst
 /ronex/general_io/12/pwm_period_0 (0-5)
 ```
 
-### Available Services
+### Services
 ```
 /ronex/general_io/12/set_parameters
 /pr2_ethercat/reset_motors
 /pr2_ethercat/halt_motors
 ```
 
-### Available topics
+### Topics
 ```
 /diagnostics [diagnostic_msgs/DiagnosticArray]
 /joint_states [sensor_msgs/JointState]
