@@ -155,11 +155,11 @@ That worked! Now check that the ethercat_hardware package is at least in the ver
 
 ```
 $ cd ~/ros_catkin_ws/src
-$ wstool info ethercat_hardware
+$ wstool info pr2_ethercat_drivers/ethercat_hardware
 
 If it's not (i.e it is in 1.8.5-0) then do:
-$ wstool set ethercat_hardware -v release/hydro/ethercat_hardware/1.8.6-0
-$ wstool up ethercat_hardware
+$ wstool set pr2_ethercat_drivers/ethercat_hardware -v release/hydro/ethercat_hardware/1.8.6-0
+$ wstool up pr2_ethercat_drivers/ethercat_hardware
 ```
 
 * For a Raspberry Pi it is recommended to reduce the realtime loop frequency from the default 1 KHz to 250 Hz. An easy way to do it is to download and apply this patch:
