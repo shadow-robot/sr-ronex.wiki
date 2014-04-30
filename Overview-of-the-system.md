@@ -14,16 +14,16 @@ This parameter will contain a copy of your robot's URDF file, to be used by amon
 The path to the first detected RoNeX device, all parameters, topics and services related to this device will start with this path.
 
 #### /ronex/devices/0/product_id
-For internal use only.
+This parameter tells you the product_id number corresponding to the type of module detected.
 
 #### /ronex/devices/0/product_name
-This parameter tells you the type of module detected.
+This parameter tells you the name corresponding to the type of module detected.
 
 #### /ronex/devices/0/ronex_id
-The pre-programmed id of the RoNeX module, which allows you distinguish between different modules of the same type on the bus.
+This parameter will contain the id of the RoNeX module, which will be the module alias if you have set one (as described [here](Using-aliases-with-your-RoNeX), otherwise it will match the serial number.
 
 #### /ronex/devices/0/serial
-The device serial number, This will be the same as the device id by default.
+The pre-programmed serial number of the RoNeX module, which allows you distinguish between different modules of the same type on the bus.
 
 #### /ronex/general_io/12/input_mode_0 (0-11)
 These parameters (one for each digital io channel) contain the current mode of each digital channel, True for input mode, and False for output mode.
