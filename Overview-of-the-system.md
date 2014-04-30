@@ -111,7 +111,7 @@ Publishing to one of these topics configures the corresponding PWM module. There
 ```
 /ronex/general_io/12/parameter_updates
 ```
-RoNeX publishes information on the current state of the module i/o channels to this topic, including input_mode, clock divider and PWM period. As the name suggests, parameter updates will be reflected in the data published on this topic.
+RoNeX publishes information on the current configuration of the module i/o channels to this topic, including input_mode, clock divider and PWM period. As the name suggests, parameter updates will be reflected in the data published on this topic.
 
 ```
 /ronex/general_io/12/parameter_descriptions
