@@ -1,4 +1,4 @@
-This page describes some of the key parameters, services and topics in the RoNeX system.
+This page describes some of the key parameters, services and topics in the RoNeX system. If you're unfamiliar with these concepts, you can read more about the ROS system architecture [here](http://wiki.ros.org/ROS/Concepts).
 
 The serial number of the sample RoNeX GIO module used here was 12. On other systems the number 12 will be replaced with the serial number corresponding to the connected GIO module.
 
