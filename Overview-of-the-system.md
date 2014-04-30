@@ -3,8 +3,9 @@ This page describes some of the key parameters, services and topics in the RoNeX
 The serial number of the sample RoNeX GIO module used here was 12. On other systems the number 12 will be replaced with the serial number corresponding to the connected GIO module.
 
 ### Parameters
+The parameter server acts as a database of information to be shared between various nodes running within your ROS system.
 
-Any of these parameters can be read using the [rosparam get](http://wiki.ros.org/rosparam#rosparam_get) command. Module parameters such as input modes or click dividers are dynamic parameters, and as such you need to use the dynamic reconfigure interfaces listed in the changing the configuration section of the [tutorials](Tutorials-(andy-draft)) in order for them to update correctly.
+Any of these parameters can be read using the [rosparam get](http://wiki.ros.org/rosparam) command. Module parameters such as input modes or click dividers are dynamic parameters, and as such you need to use the dynamic reconfigure interfaces listed in the changing the configuration section of the [tutorials](Tutorials-(andy-draft)) in order for them to update correctly.
 
 ```
 /robot_description
@@ -52,10 +53,14 @@ The master clock divider, used in configuring PWM output parameters. For more in
 The cycle period for each PWM unit. For more information on using PWM functionality see the [tutorials](Tutorials-(andy-draft)).
 
 ### Services
+ROS Services provide a reliable communication method for operations that require a response or confirmation, such as the updating of system configuration.
+
+Any of these services can be called directly from the command line using [rosservice call](http://wiki.ros.org/rosservice), or from a program as described [here](Dynamic-Reconfigure-Cpp) 
+
 ```
 /ronex/general_io/12/set_parameters
 ```
-This service allows for dynamic reconfiguration of the system parameters. You can call it straight from the command line, or from a C++ program as described [here](Dynamic-Reconfigure-Cpp) 
+This service allows for dynamic reconfiguration of the module parameters listed above. Usage can be found in the [tutorials](Tutorials-(andy-draft)).
 
 ```
 /pr2_ethercat/reset_motors
@@ -68,14 +73,43 @@ Calling this service will reset the motors into operational mode after the halt_
 This service can be used as a safety measure to stop the movement of your robot joints.
 
 ### Topics
+
+ROS Topics provide a flexible, connectionless way to transfer data between nodes.
+
+Topics can be published or subscribed to from the command line or within a program. For more information see the [tutorials](Tutorials-(andy-draft)).
+
 ```
 /diagnostics [diagnostic_msgs/DiagnosticArray]
+```
+
+```
 /joint_states [sensor_msgs/JointState]
+```
+
+```
 /mechanism_statistics [pr2_mechanism_msgs/MechanismStatistics]
+```
+
+```
 /pr2_ethercat/motors_halted
+```
+
+```
 /ronex/general_io/12/command/digital/0 (0-11) [std_msgs/Bool]
+```
+
+```
 /ronex/general_io/12/command/pwm/0 (0-5) [sr_ronex_msgs/PWM]
+```
+
+```
 /ronex/general_io/12/parameter_updates [dynamic_reconfigure/Config]
+```
+
+```
 /ronex/general_io/12/parameter_descriptions [dynamic_reconfigure/ConfigDescription]
+```
+
+```
 /ronex/general_io/12/state [sr_ronex_msgs/GeneralIOState]
 ```
