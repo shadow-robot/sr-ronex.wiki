@@ -30,5 +30,5 @@ Now we're familiar with the basic operation of the GIO module from the command l
 
 1. [[Flash an LED using PWM|Flash-an-LED-using-PWM-(Python)-(andy-draft)]]
 2. [[Read data from analogue input device(s)|Read-Analogue-Data-(Python)-(andy-draft)]]
-3. 【【Access the General I/O module(s) listed in the parameter server|Parse-Parameter-Server-(Python)-(andy-draft)]]
-4. 【【Changing the configuration|Dynamic-Reconfigure-Python]]
+3. [[Access the General I/O module(s) listed in the parameter server|Parse-Parameter-Server-(Python)-(andy-draft)]]
+4. [[Changing the configuration|Dynamic-Reconfigure-Python]]
