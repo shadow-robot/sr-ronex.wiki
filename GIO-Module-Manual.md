@@ -28,7 +28,18 @@ There are a number of tools included in the rqt_gui packages, that allow us to i
 
 Now we're familiar with the basic operation of the GIO module from the command line and GUI, we can take a step to automate the interactions by writing them into a program. This section covers Python scripting, while the following section is for C++. While coding in Python is sometimes simpler, it is mainly down to user preference when selecting which language to use.
 
-1. [[Flash an LED using PWM|Flash-an-LED-using-PWM-(Python)-(andy-draft)]]
-2. [[Read data from analogue input device(s)|Read-Analogue-Data-(Python)-(andy-draft)]]
-3. [[Access the General I/O module(s) listed in the parameter server|Parse-Parameter-Server-(Python)-(andy-draft)]]
-4. [[Changing the configuration|Dynamic-Reconfigure-Python]]
+1. This tutorial shows you how to use a PWM module to to flash an LED connected to your GIO module:
+
+[[Flash an LED using PWM|Flash-an-LED-using-PWM-(Python)-(andy-draft)]]
+
+2. This tutorial shows how to read data from the analogue channels into your program:
+
+[[Read data from analogue input device(s)|Read-Analogue-Data-(Python)-(andy-draft)]]
+
+3. This tutorial shows how to access and adjust various system parameters from your program:
+
+[[Access the General I/O module(s) listed in the parameter server|Parse-Parameter-Server-(Python)-(andy-draft)]]
+
+4. This 
+
+[[Changing the configuration|Dynamic-Reconfigure-Python]]
