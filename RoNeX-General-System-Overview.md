@@ -28,7 +28,7 @@ The pre-programmed serial number of the RoNeX module, which allows you distingui
 ## Services
 ROS Services provide a reliable communication method for operations that require a response or confirmation, such as the updating of system configuration.
 
-Any of these services can be called directly from the command line using [rosservice call](http://wiki.ros.org/rosservice), or from a program as described [here](Dynamic-Reconfigure-Cpp) 
+Any of these services can be called directly from the command line using [rosservice call](http://wiki.ros.org/rosservice), from the ROS GUI or from a program.
 
 #### /pr2_ethercat/reset_motors
 Calling this service will reset the motors into operational mode after the halt_motors service has been called.
