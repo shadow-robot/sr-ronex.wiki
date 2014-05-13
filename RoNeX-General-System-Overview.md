@@ -1,4 +1,4 @@
-This page describes some of the key parameters, services and topics in the RoNeX system. If you're unfamiliar with these concepts, you can read more about the ROS system architecture [here](http://wiki.ros.org/ROS/Concepts).
+This page describes some of the key parameters, services and topics in the RoNeX system. If you're unfamiliar with these concepts, you can read more about the ROS system architecture [here](http://wiki.ros.org/ROS/Concepts). If you're new to ROS you may also find it helpful to run through some of the [ROS Wiki Tutorials](http://wiki.ros.org/ROS/Tutorials).
 
 Most of this information corresponds to the GIO module, an SPI module for example will present different interfaces to the user, and will subsequently be described elsewhere. The serial number of the sample RoNeX GIO module used here was 12. On other systems the number 12 will be replaced with the serial number corresponding to the connected GIO module.
 
@@ -25,22 +25,10 @@ This parameter will contain the id of the RoNeX module, which will be the module
 #### /ronex/devices/0/serial
 The pre-programmed serial number of the RoNeX module, which allows you distinguish between different modules of the same type on the bus.
 
-#### /ronex/general_io/12/input_mode_0 (0-11)
-These parameters (one for each digital io channel) contain the current mode of each digital channel, True for input mode, and False for output mode.
-
-#### /ronex/general_io/12/pwm_clock_divider
-The master clock divider, used in configuring PWM output parameters. For more information on using PWM functionality see the [tutorials](Tutorials-(andy-draft)).
-
-#### /ronex/general_io/12/pwm_period_0 (0-5)
-The cycle period for each PWM unit. For more information on using PWM functionality see the [tutorials](Tutorials-(andy-draft)).
-
 ## Services
 ROS Services provide a reliable communication method for operations that require a response or confirmation, such as the updating of system configuration.
 
 Any of these services can be called directly from the command line using [rosservice call](http://wiki.ros.org/rosservice), or from a program as described [here](Dynamic-Reconfigure-Cpp) 
-
-#### /ronex/general_io/12/set_parameters
-This service allows for dynamic reconfiguration of the module parameters listed above. Usage can be found in the [tutorials](Tutorials-(andy-draft)).
 
 #### /pr2_ethercat/reset_motors
 Calling this service will reset the motors into operational mode after the halt_motors service has been called.
@@ -65,18 +53,3 @@ The controller manager publishes actuator, joint and controller states for each 
 
 #### /pr2_ethercat/motors_halted
 Data on this topic shows whether the joint controllers are in active or halted state.
-
-#### /ronex/general_io/12/command/digital/0 (0-11) [std_msgs/Bool]
-By publishing a Boolean value to one of these topics, you can turn the corresponding digital output on or off (if it has been configured as an ouput using the input_mode parameter).
-
-#### /ronex/general_io/12/command/pwm/0 (0-5) [sr_ronex_msgs/PWM]
-Publishing to one of these topics configures the corresponding PWM module. There are 6 modules in total, each controlling 2 channels. You can configure the period for each module, and the on time for each channel individually.
-
-#### /ronex/general_io/12/parameter_updates
-RoNeX publishes information on the current configuration of the module i/o channels to this topic, including input_mode, clock divider and PWM period. As the name suggests, parameter updates will be reflected in the data published on this topic.
-
-#### /ronex/general_io/12/parameter_descriptions
-RoNeX publishes a short description of the function of each of the module parameters to this topic.
-
-#### /ronex/general_io/12/state
-This topic contains the current state of all of the channels on the RoNeX module, including digital channel values and input_mode configuration, PWM clock divider and analogue input values. If you're looking to monitor the activities of your RoNeX module, this is the place to get the information.

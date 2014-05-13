@@ -1,71 +1,21 @@
-This wiki contains documentation about your RoNeX. If you can't find the information you are looking for, [please let us know](https://github.com/shadow-robot/sr-ronex/issues?state=open "RoNeX Issues")!
+RoNeX is an industrial strength fieldbus for robots, that allows you to connect laptops, workstations or server farms directly to your hardware, in real time. To find out more, head over to the [[RoNeX Homepage|http://www.shadowrobot.com/products/ronex]].
 
-##### Table of Contents
- - [Setting up your computer](#setup)
- - [Launching the RoNeX driver](#launch)
- - [Overview of the system](#overview)
- - [Working with the RoNeX](#working)
- - [RoNeX + MATLAB](#ronextmatlab)
+This wiki contains RoNeX documentation. Please click on one of the links below to get started. If you can't find the information you are looking for, [please let us know](https://github.com/shadow-robot/sr-ronex/issues?state=open "RoNeX Issues")!
 
-<a name="setup"/>
-## Setting up your computer
-The current RoNeX driver is based on [ROS](http://www.ros.org "ROS"). We recommend that you use a computer with Ubuntu LTS 12.04 ("Precise" or "Pangolin") installed on it. You will need less than 1GB of additional disk space for all of the ROS components. Follow the  instructions here: ["Installing ROS Hydro"](http://wiki.ros.org/hydro/Installation/Ubuntu) to install ROS Hydro on Ubuntu - we recommend the "ros-hydro-desktop-full" package.
+<img src="http://www.shadowrobot.com/wp-content/uploads/RoNeX_Stack_Narrow.jpg" 
+alt="RoNeX Stack" width="300" align="center" hspace="100"  />
 
-### Installing the drivers for ROS Hydro
-This is the **easiest and recommended way** to install the RoNeX drivers. To install the drivers and their dependencies, simply run:
+### [[General RoNeX Setup|General-RoNeX-Setup]]
+This section explains how to get started with a RoNeX system, including setting up your computer, launching the drivers and a run through overall layout of the system. This information is universal, regardless of which functional modules you are using.
 
-```
- > sudo apt-get install ros-hydro-sr-ronex
-```
+### [[GIO Module Manual|GIO-Module-Manual]]
+This section will tell you everything you need to know to get started with a GIO module, including the interfaces provided and various ways to interact with the module through said interfaces. 
 
-Using ROS is made much easier by setting up the terminal window and its environment. If hydro is the only ROS version on the computer then you should do:
+### [[SPI Module Manual|SPI-Module-Manual]]
+This section will tell you everything you need to know to get started with an SPI module, including the interfaces provided and various ways to interact with the module through said interfaces. 
 
-```
- > sudo echo "source /opt/ros/hydro/setup.bash" >> ~/.bashrc
-```
+### [[Special Use Cases|Special-Use-Cases]]
+This section explains how to use RoNeX in non standard ways, such as through a virtual machine, on an ARM device or through MATLAB.
 
-Now each new terminal window will have the ROS Hydro environment setup automatically.
-
-If you need to have multiple versions of ROS installed, then using this method would force everyone to use Hydro! If you don't want to do that, then in each new terminal window you should type:
-
-```
- > source /opt/ros/hydro/setup.bash
-```
-
-### Installing the drivers for ROS Groovy
-Due to some changes to the pr2 code base that were integrated in ROS Hydro only, if you want to use RoNeX with ROS Groovy, you'll have to install it from sources. This is a more time consuming approach. If you need to go down this route, please follow [[these instructions|Groovy Install]].
-
-<a name="launch"/>
-## Launching the RoNeX driver
-To start the driver, you'll need elevated permissions. Run:
-
-```
- > sudo -s
- > roslaunch sr_ronex_launch sr_ronex.launch
-```
-
-By default the driver is looking for the RoNeX on **eth0**. If you want to start it another interface, you can prefix the launch command with the correct ethercat port:
-
-```
- > ETHERCAT_PORT=eth1 roslaunch sr_ronex_launch sr_ronex.launch
-```
-
-<a name="overview"/>
-## Overview of the system
-### Available parameters
-
-### Available topics
-#### Published topics
-
-#### Subscribed topics
-
-
-<a name="working"/>
-## Working with the RoNeX
-
-Please go to the [[Tutorials|Tutorials]] wiki page for examples on how to interact with the RoNeX.
-
-<a name="ronextmatlab"/>
-## RoNex + Matlab
-
-Please go to the [[RoNeX plus Matlab|RoNeX plus Matlab]] wiki page for examples on how to integrate Matlab with the RoNeX.
+### [[Purchase RoNeX|http://store.shadowrobot.com]]
+If you don't already have RoNeX hardware, you can head over to our [[Online Shop|http://store.shadowrobot.com]] to buy it now!

@@ -1,4 +1,4 @@
-This page describes some of the key parameters, services and topics you'll need to interact with when using the RoNeX GIO module. The information here builds on that related to the general RoNeX system which can be found [[here|Overview-of-the-system]]
+This page describes some of the key parameters, services and topics you'll need to interact with when using the RoNeX GIO module. The information here builds on that related to the general RoNeX system which can be found [[here|RoNeX-General-System-Overview]]
 
 The serial number of the sample RoNeX GIO module used here was 12. On other systems the number 12 will be replaced with the serial number corresponding to the connected GIO module.
 

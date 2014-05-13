@@ -24,28 +24,6 @@ $ pwd
 C++ header file __sr_ronex_simple_controller.hpp__ is located inside the __include/sr_ronex_examples__ directory.
 
 ```c++
-/*
- * Copyright (c) 2013, Shadow Robot Company, All rights reserved.
- * 
- * This library is free software; you can redistribute it and/or
- * modify it under the terms of the GNU Lesser General Public
- * License as published by the Free Software Foundation; either
- * version 3.0 of the License, or (at your option) any later version.
- * 
- * This library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * Lesser General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public
- * License along with this library.
- */
-
-/**
- * @file   sr_ronex_simple_controller.hpp
- * @author Yi Li <yi@shadowrobot.com>
- * @brief  Access RoNeX data directly from the controller.
- **/
 
 #ifndef _SR_RONEX_SIMPLE_CONTROLLER_HPP_
 #define _SR_RONEX_SIMPLE_CONTROLLER_HPP_
@@ -90,29 +68,6 @@ namespace ronex
 C++ source file __sr_ronex_simple_controller.cpp__ is located inside the __src__ directory.
 
 ```c++
-/*
- * Copyright (c) 2013, Shadow Robot Company, All rights reserved.
- * 
- * This library is free software; you can redistribute it and/or
- * modify it under the terms of the GNU Lesser General Public
- * License as published by the Free Software Foundation; either
- * version 3.0 of the License, or (at your option) any later version.
- * 
- * This library is distributed in the hope that it will be useful,
- * but WITHOUT ANY WARRANTY; without even the implied warranty of
- * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
- * Lesser General Public License for more details.
- * 
- * You should have received a copy of the GNU Lesser General Public
- * License along with this library.
- */
-
-/**
- * @file   sr_ronex_simple_controller.cpp
- * @author Yi Li <yi@shadowrobot.com>
- * @brief  Access RoNeX data directly from the controller.
- **/
-
 #include "sr_ronex_examples/sr_ronex_simple_controller.hpp"
 #include "pluginlib/class_list_macros.h"
 

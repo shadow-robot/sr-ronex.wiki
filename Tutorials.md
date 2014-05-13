@@ -1,8 +1,8 @@
 1. Receiving / sending data
  
-  1. Flash an LED light using PWM (i.e., digital output) ([[C++|Flash-an-LED-light-using-PWM-(CPP)]] / [[Python|Flash-a-LED-light-using-PWM-(Python)]])
-  2. Read data from analogue input device(s) ([[C++|Read-Analogue-Data-(CPP)]] / [[Python|Read-Analogue-Data-(Python)]])
-  3. Access the General I/O module(s) listed in the parameter server ([[C++|Parse-Parameter-Server-(CPP)]] / [[Python|Parse-Parameter-Server-(Python)]])
+  1. Flash an LED light using PWM (i.e., digital output) ([[C++|Flash-an-LED-using-PWM-(CPP)-(andy-draft)]] / [[Python|Flash-an-LED-using-PWM-(Python)-(andy-draft)]])
+  2. Read data from analogue input device(s) ([[C++|Read-Analogue-Data-(CPP)-(andy-draft)]] / [[Python|Read-Analogue-Data-(Python)-(andy-draft)]])
+  3. Access the General I/O module(s) listed in the parameter server ([[C++|Parse-Parameter-Server-(CPP)-(andy-draft)]] / [[Python|Parse-Parameter-Server-(Python)-(andy-draft)]])
 
 2. Changing the configuration ([[GUI|Dynamic-Reconfigure-GUI]] / [[Python|Dynamic-Reconfigure-Python]] / [[C++|Dynamic-Reconfigure-Cpp]])
 
