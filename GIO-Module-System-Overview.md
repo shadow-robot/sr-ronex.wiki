@@ -14,21 +14,21 @@ These parameters (one for each digital io channel) contain the current mode of e
 The master clock divider, used in configuring PWM output parameters. For more information on using PWM functionality see the [tutorials](Tutorials-(andy-draft)).
 
 #### /ronex/general_io/12/pwm_period_0 (0-5)
-The cycle period for each PWM unit. For more information on using PWM functionality see the [tutorials](Tutorials-(andy-draft)).
+The cycle period for each PWM unit. For more information on using PWM functionality see the [tutorials](GIO-Module-Tutorials).
 
 ## Services
 ROS Services provide a reliable communication method for operations that require a response or confirmation, such as the updating of system configuration.
 
-Any of these services can be called directly from the command line using [rosservice call](http://wiki.ros.org/rosservice), or from a program as described [here](Dynamic-Reconfigure-Cpp) 
+Any of these services can be called directly from the command line using [rosservice call](http://wiki.ros.org/rosservice), or from a program as described [here](GIO-Module-Config-(CPP)) 
 
 #### /ronex/general_io/12/set_parameters
-This service allows for dynamic reconfiguration of the module parameters listed above. Usage can be found in the [tutorials](Tutorials-(andy-draft)).
+This service allows for dynamic reconfiguration of the module parameters listed above. Usage can be found in the [tutorials](GIO-Module-Tutorials).
 
 ## Topics
 
 ROS Topics provide a fast, flexible way to transfer data between nodes.
 
-Topics can be published or subscribed to from the command line or within a program. For more information see the [tutorials](Tutorials-(andy-draft)).
+Topics can be published or subscribed to from the command line or within a program. For more information see the [tutorials](GIO-Module-Tutorials).
 
 #### /ronex/general_io/12/command/digital/0 (0-11) [std_msgs/Bool]
 By publishing a Boolean value to one of these topics, you can turn the corresponding digital output on or off (if it has been configured as an ouput using the input_mode parameter).
