@@ -5,7 +5,7 @@ Most of this information corresponds to the GIO module, an SPI module for exampl
 ## Parameters
 The parameter server acts as a database of information to be shared between various nodes running within your ROS system.
 
-Any of these parameters can be read using the [rosparam get](http://wiki.ros.org/rosparam) command. Module parameters such as input modes or click dividers are dynamic parameters, and as such you need to use the dynamic reconfigure interfaces listed in the changing the configuration section of the [tutorials](Tutorials-(andy-draft)) in order for them to update correctly.
+Any of these parameters can be read using the [rosparam get](http://wiki.ros.org/rosparam) command at any time.
 
 #### /robot_description
 This parameter will contain a copy of your robot's URDF file, to be used by amongst other things, joint controllers and visualisation tools. 
