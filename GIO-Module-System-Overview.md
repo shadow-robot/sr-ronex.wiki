@@ -5,13 +5,13 @@ The serial number of the sample RoNeX GIO module used here was 12. On other syst
 ## Parameters
 The parameter server acts as a database of information to be shared between various nodes running within your ROS system.
 
-Any of these parameters can be read using the [rosparam get](http://wiki.ros.org/rosparam) command. Module parameters such as input modes or click dividers are dynamic parameters, and as such you need to use the dynamic reconfigure interfaces listed in the changing the configuration section of the [tutorials](Tutorials-(andy-draft)) in order for them to update correctly.
+Any of these parameters can be read using the [rosparam get](http://wiki.ros.org/rosparam) command. Module parameters such as input modes or click dividers are dynamic parameters, and as such you need to use the dynamic reconfigure interfaces listed in the changing the configuration section of the [tutorials](GIO-Module-Tutorials) in order for them to update correctly.
 
 #### /ronex/general_io/12/input_mode_0 (0-11)
 These parameters (one for each digital io channel) contain the current mode of each digital channel, True for input mode, and False for output mode.
 
 #### /ronex/general_io/12/pwm_clock_divider
-The master clock divider, used in configuring PWM output parameters. For more information on using PWM functionality see the [tutorials](Tutorials-(andy-draft)).
+The master clock divider, used in configuring PWM output parameters. For more information on using PWM functionality see the [tutorials](GIO-Module-Tutorials).
 
 #### /ronex/general_io/12/pwm_period_0 (0-5)
 The cycle period for each PWM unit. For more information on using PWM functionality see the [tutorials](GIO-Module-Tutorials).
