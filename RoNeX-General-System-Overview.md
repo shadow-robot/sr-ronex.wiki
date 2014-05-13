@@ -20,7 +20,7 @@ This parameter tells you the product_id number corresponding to the type of modu
 This parameter tells you the name corresponding to the type of module detected.
 
 #### /ronex/devices/0/ronex_id
-This parameter will contain the id of the RoNeX module, which will be the module alias if you have set one (as described [here](Using-aliases-with-your-RoNeX), otherwise it will match the serial number.
+This parameter will contain the id of the RoNeX module, which will be the module alias if you have set one (as described [here](Using-aliases-with-your-RoNeX), otherwise it will match the serial number.)
 
 #### /ronex/devices/0/serial
 The pre-programmed serial number of the RoNeX module, which allows you distinguish between different modules of the same type on the bus.
@@ -40,7 +40,7 @@ This service can be used as a safety measure to stop the movement of your robot 
 
 ROS Topics provide a fast, flexible way to transfer data between nodes.
 
-Topics can be published or subscribed to from the command line or within a program. For more information see the [tutorials](Tutorials-(andy-draft)).
+Topics can be published or subscribed to from the command line or within a program. For more information see the [tutorials](General-RoNeX-Tutorials).
 
 #### /diagnostics
 RoNeX publishes diagnostics messages containing information on connected modules and communication status to this topic. 
