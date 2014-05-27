@@ -6,6 +6,12 @@ To run the ethercat driver we need:
 $ sudo setcap cap_sys_nice,cap_ipc_lock,cap_net_raw,cap_net_admin=eip /opt/ros/hydro/lib/pr2_ethercat/pr2_ethercat
 ```
 
+Or, if you are using the most recent version of the ronex driver:
+
+```
+$ sudo setcap cap_sys_nice,cap_ipc_lock,cap_net_raw,cap_net_admin=eip /opt/ros/hydro/lib/ros_ethercat_loop/ros_ethercat_loop
+```
+
 To use the nice prefix (used in the launchfile) we need:
 
 ```
