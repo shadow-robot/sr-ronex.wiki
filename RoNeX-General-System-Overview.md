@@ -2,17 +2,6 @@ This page describes some of the key parameters, services and topics in the RoNeX
 
 Most of this information corresponds to the GIO module, an SPI module for example will present different interfaces to the user, and will subsequently be described elsewhere. The serial number of the sample RoNeX GIO module used here was 12. On other systems the number 12 will be replaced with the serial number corresponding to the connected GIO module.
 
-## Services
-ROS Services provide a reliable communication method for operations that require a response or confirmation, such as the updating of system configuration.
-
-Any of these services can be called directly from the command line using [rosservice call](http://wiki.ros.org/rosservice), from the ROS GUI or from a program.
-
-#### /pr2_ethercat/reset_motors
-Calling this service will reset the motors into operational mode after the halt_motors service has been called.
-
-#### /pr2_ethercat/halt_motors
-This service can be used as a safety measure to stop the movement of your robot joints.
-
 ## Topics
 
 ROS Topics provide a fast, flexible way to transfer data between nodes.
