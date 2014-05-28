@@ -11,15 +11,6 @@ Topics can be published or subscribed to from the command line or within a progr
 #### /diagnostics
 RoNeX publishes diagnostics messages containing information on connected modules and communication status to this topic. 
 
-#### /joint_states
-Once you've got some joint controllers up and running this topic will contain the current state of each of the joints, including name, position, velocity and effort data where available.
-
-#### /mechanism_statistics
-The controller manager publishes actuator, joint and controller states for each controlled joint to this topic.
-
-#### /pr2_ethercat/motors_halted
-Data on this topic shows whether the joint controllers are in active or halted state.
-
 ## Parameters
 The parameter server acts as a database of information to be shared between various nodes running within your ROS system.
 
