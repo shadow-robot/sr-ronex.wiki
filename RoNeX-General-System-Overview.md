@@ -2,29 +2,6 @@ This page describes some of the key parameters, services and topics in the RoNeX
 
 Most of this information corresponds to the GIO module, an SPI module for example will present different interfaces to the user, and will subsequently be described elsewhere. The serial number of the sample RoNeX GIO module used here was 12. On other systems the number 12 will be replaced with the serial number corresponding to the connected GIO module.
 
-## Parameters
-The parameter server acts as a database of information to be shared between various nodes running within your ROS system.
-
-Any of these parameters can be read using the [rosparam get](http://wiki.ros.org/rosparam) command at any time.
-
-#### /robot_description
-This parameter will contain a copy of your robot's URDF file, to be used by amongst other things, joint controllers and visualisation tools. 
-
-#### /ronex/devices/0/path
-The path to the first detected RoNeX device, all parameters, topics and services related to this device will start with this path.
-
-#### /ronex/devices/0/product_id
-This parameter tells you the product_id number corresponding to the type of module detected.
-
-#### /ronex/devices/0/product_name
-This parameter tells you the name corresponding to the type of module detected.
-
-#### /ronex/devices/0/ronex_id
-This parameter will contain the id of the RoNeX module, which will be the module alias if you have set one (as described [here](Using-aliases-with-your-RoNeX), otherwise it will match the serial number.)
-
-#### /ronex/devices/0/serial
-The pre-programmed serial number of the RoNeX module, which allows you distinguish between different modules of the same type on the bus.
-
 ## Services
 ROS Services provide a reliable communication method for operations that require a response or confirmation, such as the updating of system configuration.
 
@@ -53,3 +30,26 @@ The controller manager publishes actuator, joint and controller states for each 
 
 #### /pr2_ethercat/motors_halted
 Data on this topic shows whether the joint controllers are in active or halted state.
+
+## Parameters
+The parameter server acts as a database of information to be shared between various nodes running within your ROS system.
+
+Any of these parameters can be read using the [rosparam get](http://wiki.ros.org/rosparam) command at any time.
+
+#### /robot_description
+This parameter will contain a copy of your robot's URDF file, to be used by amongst other things, joint controllers and visualisation tools. 
+
+#### /ronex/devices/0/path
+The path to the first detected RoNeX device, all parameters, topics and services related to this device will start with this path.
+
+#### /ronex/devices/0/product_id
+This parameter tells you the product_id number corresponding to the type of module detected.
+
+#### /ronex/devices/0/product_name
+This parameter tells you the name corresponding to the type of module detected.
+
+#### /ronex/devices/0/ronex_id
+This parameter will contain the id of the RoNeX module, which will be the module alias if you have set one (as described [here](Using-aliases-with-your-RoNeX), otherwise it will match the serial number.)
+
+#### /ronex/devices/0/serial
+The pre-programmed serial number of the RoNeX module, which allows you distinguish between different modules of the same type on the bus.
