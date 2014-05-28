@@ -109,7 +109,7 @@ We then create a PWM message and populate it with the values we have just assign
 
 First make sure that the RoNeX driver is running (see [Launch driver](Home#launching-the-ronex-driver) ).
 
-Digital i/o channel 0 needs to be configured as an output in order to flash the LED (all digital channels are set to input by default). The easiest way to do this is to use the [[GUI|Dynamic Reconfigure GUI]] and set `input_mode_0` to `false`.
+Digital i/o channel 0 needs to be configured as an output in order to flash the LED (all digital channels are set to input by default). The easiest way to do this is to use the [[GUI|GIO Module Config (GUI)]] and set `input_mode_0` to `false`.
 
 Once this is done we can run our Python script:
 
