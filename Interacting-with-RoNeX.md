@@ -6,7 +6,7 @@ We can access these interfaces using ROS's command line tools, which are conveni
 
 #### Python and C++
 
-Once you're familiar with the basic operation of the RoNeX from the command line and GUI, we can take a step to automate the interactions by writing them into a program. This page features examples using both Python and C++. While coding in Python is sometimes simpler, it is mainly down to user preference when selecting which language to use.
+Once you're familiar with the basic operation of the RoNeX from the command line, we can take a step to automate the interactions by writing them into a program. This page features examples using both Python and C++. While coding in Python is sometimes simpler, it is mainly down to user preference when selecting which language to use.
 
 #### ROS GUI
 
