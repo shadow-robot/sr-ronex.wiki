@@ -72,7 +72,7 @@ if __name__ == "__main__":
 
 # The Code Explained
 
-```
+```python
 if __name__ == "__main__":
 
     rospy.init_node("ronex_pot_servo_demo")
@@ -82,7 +82,7 @@ if __name__ == "__main__":
 ```
 In the main function we initialise our ROS node, then setup a subscriber to receive the position of the potentiometer on the state topic. Then an info message is printed to let the user know the program is running, then spin() is called to get the node up and running.
 
-```
+```python
 def callback(data):
 
     analogue = data.analogue 
@@ -91,7 +91,7 @@ def callback(data):
 ```
 In the callback function the analogue data is retrieved from the message, and a publisher is created to send the required PWM command to the appropriate topic.
 
-```
+```python
     pwm = PWM()
     pwm.pwm_period = 64000
     pwm.pwm_on_time_0 = int(2.6042*analogue[0] + 1600)
