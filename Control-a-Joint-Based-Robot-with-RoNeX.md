@@ -82,7 +82,7 @@ If you have an effort sensor (on analogue pin 7 for example), you could also map
 As you can see each mapping line is optional so you can adjust the transmission to your available hardware.
 
 ## Writing the launch file
-Now that you have a model of your robot which maps the different sensors and motors you have to your RoNeX's inputs, we want to load the robot model and start the driver. To do this you can use this simple launch file.
+Now that you have a model of your robot which maps the different sensors and motors you have to your RoNeX's inputs, we want to load the robot model, start the driver, and publish the current joint states (position, effort, velocity) of our bot. To do this you can use this simple launch file.
 
 ```xml
 <launch>
@@ -94,6 +94,9 @@ Now that you have a model of your robot which maps the different sensors and mot
 
   <!-- Start the ronex driver -->
   <node name="ronex" pkg="pr2_ethercat" type="pr2_ethercat" args="-i $(arg ethercat_port) -r /robot_description" output="screen"  launch-prefix="nice -n -20"/>
+
+  <!-- publishes the joint states -->
+  <include file="$(find ros_ethercat_model)/launch/joint_state_publisher.launch"/>
 </launch>
 ```
 
