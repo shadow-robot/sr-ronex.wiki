@@ -30,7 +30,8 @@ C++ header file __sr_ronex_simple_controller.hpp__ is located inside the __inclu
 
 #include <ros/node_handle.h>
 
-#include <pr2_controller_interface/controller.h>
+#include <controller_interface/controller.h>
+#include <ros_ethercat_model/robot_state.hpp>
 #include <sr_ronex_hardware_interface/mk2_gio_hardware_interface.hpp>
 #include <realtime_tools/realtime_publisher.h>
 #include <sr_ronex_utilities/sr_ronex_utilities.hpp>
@@ -40,20 +41,20 @@ C++ header file __sr_ronex_simple_controller.hpp__ is located inside the __inclu
 
 namespace ronex
 {
-  class SrRoNeXSimpleController 
-    : public pr2_controller_interface::Controller
+  class SrRoNeXSimpleController
+    : public controller_interface::Controller<ros_ethercat_model::RobotState>
   {
   public:
     SrRoNeXSimpleController();
     virtual ~SrRoNeXSimpleController();
 
-    virtual bool init(pr2_mechanism_model::RobotState* robot, ros::NodeHandle &n);
+    virtual bool init(ros_ethercat_model::RobotState* robot, ros::NodeHandle &n);
 
-    virtual void starting();
+    virtual void starting(const ros::Time&);
 
-    virtual void update();
+    virtual void update(const ros::Time&, const ros::Duration&);
 
-    virtual void stopping();
+    virtual void stopping(const ros::Time&);
 
   private:
     int loop_count_;
@@ -71,7 +72,7 @@ C++ source file __sr_ronex_simple_controller.cpp__ is located inside the __src__
 #include "sr_ronex_examples/sr_ronex_simple_controller.hpp"
 #include "pluginlib/class_list_macros.h"
 
-PLUGINLIB_EXPORT_CLASS( ronex::SrRoNeXSimpleController, pr2_controller_interface::Controller)
+PLUGINLIB_EXPORT_CLASS( ronex::SrRoNeXSimpleController, controller_interface::ControllerBase)
 
 namespace ronex
 {
@@ -84,12 +85,12 @@ SrRoNeXSimpleController::~SrRoNeXSimpleController()
 {
 }
 
-bool SrRoNeXSimpleController::init(pr2_mechanism_model::RobotState* robot, ros::NodeHandle &n)
+bool SrRoNeXSimpleController::init(ros_ethercat_model::RobotState* robot, ros::NodeHandle &n)
 {
   assert (robot);
   
   std::string path("/ronex/general_io/test_ronex");
-  general_io_ = static_cast<ronex::GeneralIO*>( robot->model_->hw_->getCustomHW(path) );
+  general_io_ = static_cast<ronex::GeneralIO*>( robot->getCustomHW(path) );
   if( general_io_ == NULL)
   {
     ROS_ERROR_STREAM("Could not find RoNeX module (i.e., test_ronex). The controller is not loaded.");
@@ -99,12 +100,12 @@ bool SrRoNeXSimpleController::init(pr2_mechanism_model::RobotState* robot, ros::
   return true;
 }
 
-void SrRoNeXSimpleController::starting()
+void SrRoNeXSimpleController::starting(const ros::Time&)
 {
   // Do nothing.
 }
 
-void SrRoNeXSimpleController::update()
+void SrRoNeXSimpleController::update(const ros::Time&, const ros::Duration&)
 {
   double position = general_io_->state_.analogue_[0];
   if (loop_count_++ % 100 == 0)
@@ -114,7 +115,7 @@ void SrRoNeXSimpleController::update()
   }
 }
 
-void SrRoNeXSimpleController::stopping() 
+void SrRoNeXSimpleController::stopping(const ros::Time&)
 {
   // Do nothing.
 } 
@@ -127,12 +128,12 @@ void SrRoNeXSimpleController::stopping()
 First, we look for General I/O module "test_ronex".
 
 ```c++
-bool SrRoNeXSimpleController::init(pr2_mechanism_model::RobotState* robot, ros::NodeHandle &n)
+bool SrRoNeXSimpleController::init(ros_ethercat_model::RobotState* robot, ros::NodeHandle &n)
 {
   assert (robot);
   
   std::string path("/ronex/general_io/test_ronex");
-  general_io_ = static_cast<ronex::GeneralIO*>( robot->model_->hw_->getCustomHW(path) );
+  general_io_ = static_cast<ronex::GeneralIO*>( robot->getCustomHW(path) );
   if( general_io_ == NULL)
   {
     ROS_ERROR_STREAM("Could not find RoNeX module (i.e., test_ronex). The controller is not loaded.");
@@ -146,7 +147,7 @@ bool SrRoNeXSimpleController::init(pr2_mechanism_model::RobotState* robot, ros::
 If the module is found, we repeatedly read the data from the first analogue sampling channel and output it to the console.
 
 ```c++
-void SrRoNeXSimpleController::update()
+void SrRoNeXSimpleController::update(const ros::Time&, const ros::Duration&)
 {
   double position = general_io_->state_.analogue_[0];
   if (loop_count_++ % 100 == 0)
@@ -157,13 +158,13 @@ void SrRoNeXSimpleController::update()
 }
 ```
 
-Note that class SrRoNeXSimpleController inherits from class pr2_controller_interface::Controller.
+Note that class SrRoNeXSimpleController inherits from the template class controller_interface::Controller<ros_ethercat_model::RobotState>
 
 ```c++
 namespace ronex
 {
   class SrRoNeXSimpleController 
-    : public pr2_controller_interface::Controller
+    : public public controller_interface::Controller<ros_ethercat_model::RobotState>
   {
   public:
     SrRoNeXSimpleController();
@@ -172,7 +173,7 @@ namespace ronex
 
 # Running the code
 
-First, if you are using __eth0__ instead __eth1__, please update the following line in the launch file.
+First, if you are using __eth0__ instead of __eth1__, please update the following line in the launch file.
 
 ```
  <arg name="ethercat_port" default="$(optenv ETHERCAT_PORT eth1)" />
