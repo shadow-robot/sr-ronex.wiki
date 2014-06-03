@@ -2,6 +2,8 @@ RoNeX is an industrial strength fieldbus for robots, that allows you to connect 
 
 This wiki contains RoNeX documentation. Please click on one of the links below to get started. If you can't find the information you are looking for, [please let us know](https://github.com/shadow-robot/sr-ronex/issues?state=open "RoNeX Issues")!
 
+RoNeX user support, feedback and discussions in our Google Groups based forum [RoNeX Sig](https://groups.google.com/forum/#!forum/ronex-sig).
+
 <img src="http://www.shadowrobot.com/wp-content/uploads/RoNeX_Stack_Narrow.jpg" 
 alt="RoNeX Stack" width="300" align="center" hspace="100"  />
 
