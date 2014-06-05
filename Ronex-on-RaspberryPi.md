@@ -13,6 +13,8 @@ $ gunzip rPi_ronex.gz
 $ sudo dd if=~/Downloads/rPi_ronex of=/dev/sdx bs=1M
 ```
 
+If the previous download link doesn't work, please try to download the image from the following link: [rPi_ronex image](https://drive.google.com/file/d/0B7wJhvk4Ba2NSWdTWkVfY05sQjg/edit?usp=sharing).
+
 ### User and password
 This image has the default user and password for NOOBS install procedure:
 
