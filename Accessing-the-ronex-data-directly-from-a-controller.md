@@ -164,7 +164,7 @@ Note that class SrRoNeXSimpleController inherits from the template class control
 namespace ronex
 {
   class SrRoNeXSimpleController 
-    : public public controller_interface::Controller<ros_ethercat_model::RobotState>
+    : public controller_interface::Controller<ros_ethercat_model::RobotState>
   {
   public:
     SrRoNeXSimpleController();
