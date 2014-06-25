@@ -1,6 +1,6 @@
 This section will tell you everything you need to know to get started with a GIO module, including the interfaces provided and various ways to interact with the module through said interfaces. 
 
-Here is a link to the [[GIO datasheet|http://www.shadowrobot.com/wp-content/uploads/2014-06_RoNeX_GIO_Datasheet.pdf]]
+Here is a link to the [[GIO datasheet|http://www.shadowrobot.com/wp-content/uploads/2014-06_RoNeX_GIO_Datasheet.pdf]].
 
 ### Precursor: [[General RoNeX Setup|General-RoNeX-Setup]] 
 
