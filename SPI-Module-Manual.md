@@ -1,5 +1,7 @@
 This section will tell you everything you need to know to get started with an SPI module, including the interfaces provided and various ways to interact with the module through said interfaces. 
 
+Here's a link to the [[SPI datasheet|https://www.shadowrobot.com/wp-content/uploads/2014-06_RoNeX_SPI_Datasheet.pdf]].
+
 ### Precursor: General RoNeX Setup
 
 Before starting with the SPI module, you will need to run through the General RoNeX setup procedures in the sections listed on the [[General RoNeX Setup|General-RoNeX-Setup]] page.
