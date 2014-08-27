@@ -1,6 +1,6 @@
 This page describes some of the key parameters, services and topics in the RoNeX system. If you're unfamiliar with these concepts, you can read more about the ROS system architecture [here](http://wiki.ros.org/ROS/Concepts). If you're new to ROS you may also find it helpful to run through some of the [ROS Wiki Tutorials](http://wiki.ros.org/ROS/Tutorials).
 
-Most of this information corresponds to the GIO module, an SPI module for example will present different interfaces to the user, and will subsequently be described elsewhere. The serial number of the sample RoNeX GIO module used here was 12. On other systems the number 12 will be replaced with the serial number corresponding to the connected GIO module.
+This page mostly describes the GIO module which is a very general module. More specialised modules, like the SPI module, will present additional interfaces or different types of interfaces to the user, so you should review their specific documentation. The serial number of the sample RoNeX GIO module used here was 12. On other systems the number 12 will be replaced with the serial number corresponding to the connected GIO module.
 
 ## Topics
 
