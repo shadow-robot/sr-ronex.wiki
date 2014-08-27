@@ -109,5 +109,5 @@ You will see something similar to:
 [INFO] [WallTime: 1380010917.786716] product_name = general_io
 [INFO] [WallTime: 1380010917.786938] ronex_id = 2
 [INFO] [WallTime: 1380010917.787193] path = /ronex/general_io/2
-[INFO] [WallTime: 1380010917.787444] serial = 2
+[INFO] [WallTime: 1380010917.787444] serial = 12
 ```
