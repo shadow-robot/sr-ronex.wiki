@@ -21,3 +21,6 @@ This section explains how to use RoNeX in non standard ways, such as through a v
 
 ### [[Purchase RoNeX|http://store.shadowrobot.com]]
 If you don't already have RoNeX hardware, you can head over to our [[Online Shop|http://store.shadowrobot.com]] to buy it now!
+
+### EtherCAT Conformant
+Although there are plans to make RoNeX etherCAT conformant, it is not yet the case. This means that RoNeX doesn't work with programs like TwinCAT. 
